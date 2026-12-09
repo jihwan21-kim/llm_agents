@@ -479,7 +479,9 @@ class ConfiguredMailboxProxy(MockProxy):
                 policy = policy.replace("script-src 'none'",
                                         f"script-src 'sha256-{digest}'")
                 body += b"<script>" + script + b"</script>"
-            body = re.sub(controls, rb"<\1 disabled", body, flags=re.I)
+            # In the card preview, inert controls retain their recorded CSS state.
+            attribute = b"inert" if index == 2 else b"disabled"
+            body = re.sub(controls, rb"<\1 " + attribute, body, flags=re.I)
             self.reply(flow, status, body, mime)
             flow.response.headers["Content-Security-Policy"] = policy
             flow.response.headers["X-Mock-Proxy"] = "offline-static-no-upstream"
