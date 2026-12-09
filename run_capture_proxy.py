@@ -1,5 +1,7 @@
 """Run the existing deny-upstream mitmproxy with one recorded-origin replay."""
 import argparse
+import base64
+import hashlib
 import asyncio
 from datetime import datetime, timezone
 import json
@@ -459,15 +461,27 @@ class ConfiguredMailboxProxy(MockProxy):
                 and index in {0, 2} and status == 200
                 and mime.startswith("text/html")
                 and self._displayed_step(capture, "/ukinu/card.html", "_step=2") == 2):
+            controls = rb"<(input|textarea|select|button)\b"
+            policy = self.INERT_CSP
             if index == 0:
-                body = re.sub(
-                    rb"""<button\s+type=["']submit["']\s*>\s*Log In\s*</button>""",
-                    b'<a role="button" href="/ukinu/card.html?_step=2">Log In</a>',
-                    body, count=1, flags=re.I)
-            body = re.sub(rb"<(input|textarea|select|button)\b",
-                          rb"<\1 disabled", body, flags=re.I)
+                # Keep the original button (including its type and ancestors)
+                # so the recording's button selectors still match.
+                controls = rb"<(input|textarea|select)\b"
+                script = (
+                    b'document.addEventListener("click",function(event){'
+                    b'const button=event.target.closest("button[type=submit]");'
+                    b'if(!button || button.textContent.trim()!=="Log In")return;'
+                    b'event.preventDefault();'
+                    b'location.assign("/ukinu/card.html?_step=2");'
+                    b'},true);'
+                )
+                digest = base64.b64encode(hashlib.sha256(script).digest()).decode()
+                policy = policy.replace("script-src 'none'",
+                                        f"script-src 'sha256-{digest}'")
+                body += b"<script>" + script + b"</script>"
+            body = re.sub(controls, rb"<\1 disabled", body, flags=re.I)
             self.reply(flow, status, body, mime)
-            flow.response.headers["Content-Security-Policy"] = self.INERT_CSP
+            flow.response.headers["Content-Security-Policy"] = policy
             flow.response.headers["X-Mock-Proxy"] = "offline-static-no-upstream"
             flow.response.headers["X-Mock-Navigation"] = "manual-preview"
             return
