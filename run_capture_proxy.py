@@ -451,8 +451,27 @@ class ConfiguredMailboxProxy(MockProxy):
             return self.reply(flow, 405, b"Read-only recording", "text/plain")
         query = urlsplit(request.path).query
         status, body, mime = capture.respond(request.method, path, query)
-        self.reply(flow, status, body, mime)
         index = self._displayed_step(capture, path, query)
+        # The operator reconstructed this link from saved screens; it is not
+        # an observed form submission. Both screens are display-only here.
+        if (capture.directory.name == "login-attempt-1791943133586"
+                and capture.host == "kamoguva.home-webserver.de"
+                and index in {0, 2} and status == 200
+                and mime.startswith("text/html")
+                and self._displayed_step(capture, "/ukinu/card.html", "_step=2") == 2):
+            if index == 0:
+                body = re.sub(
+                    rb"""<button\s+type=["']submit["']\s*>\s*Log In\s*</button>""",
+                    b'<a role="button" href="/ukinu/card.html?_step=2">Log In</a>',
+                    body, count=1, flags=re.I)
+            body = re.sub(rb"<(input|textarea|select|button)\b",
+                          rb"<\1 disabled", body, flags=re.I)
+            self.reply(flow, status, body, mime)
+            flow.response.headers["Content-Security-Policy"] = self.INERT_CSP
+            flow.response.headers["X-Mock-Proxy"] = "offline-static-no-upstream"
+            flow.response.headers["X-Mock-Navigation"] = "manual-preview"
+            return
+        self.reply(flow, status, body, mime)
         # Only non-form states can execute our own offline simulator script.
         # Captured original site scripts are stripped by CaptureReplay.
         csp = self.REPLAY_CSP
