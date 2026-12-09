@@ -455,33 +455,28 @@ class ConfiguredMailboxProxy(MockProxy):
         status, body, mime = capture.respond(request.method, path, query)
         index = self._displayed_step(capture, path, query)
         # The operator reconstructed this link from saved screens; it is not
-        # an observed form submission. Both screens are display-only here.
+        # an observed form submission. Only the source screen needs this override.
         if (capture.directory.name == "login-attempt-1791943133586"
                 and capture.host == "kamoguva.home-webserver.de"
-                and index in {0, 2} and status == 200
+                and index == 0 and status == 200
                 and mime.startswith("text/html")
                 and self._displayed_step(capture, "/ukinu/card.html", "_step=2") == 2):
-            controls = rb"<(input|textarea|select|button)\b"
-            policy = self.INERT_CSP
-            if index == 0:
-                # Keep the original button (including its type and ancestors)
-                # so the recording's button selectors still match.
-                controls = rb"<(input|textarea|select)\b"
-                script = (
-                    b'document.addEventListener("click",function(event){'
-                    b'const button=event.target.closest("button[type=submit]");'
-                    b'if(!button || button.textContent.trim()!=="Log In")return;'
-                    b'event.preventDefault();'
-                    b'location.assign("/ukinu/card.html?_step=2");'
-                    b'},true);'
-                )
-                digest = base64.b64encode(hashlib.sha256(script).digest()).decode()
-                policy = policy.replace("script-src 'none'",
-                                        f"script-src 'sha256-{digest}'")
-                body += b"<script>" + script + b"</script>"
-            # In the card preview, inert controls retain their recorded CSS state.
-            attribute = b"inert" if index == 2 else b"disabled"
-            body = re.sub(controls, rb"<\1 " + attribute, body, flags=re.I)
+            # Keep the original button (including its type and ancestors)
+            # so the recording's button selectors still match.
+            controls = rb"<(input|textarea|select)\b"
+            script = (
+                b'document.addEventListener("click",function(event){'
+                b'const button=event.target.closest("button[type=submit]");'
+                b'if(!button || button.textContent.trim()!=="Log In")return;'
+                b'event.preventDefault();'
+                b'location.assign("/ukinu/card.html?_step=2");'
+                b'},true);'
+            )
+            digest = base64.b64encode(hashlib.sha256(script).digest()).decode()
+            policy = self.INERT_CSP.replace("script-src 'none'",
+                                    f"script-src 'sha256-{digest}'")
+            body += b"<script>" + script + b"</script>"
+            body = re.sub(controls, rb"<\1 disabled", body, flags=re.I)
             self.reply(flow, status, body, mime)
             flow.response.headers["Content-Security-Policy"] = policy
             flow.response.headers["X-Mock-Proxy"] = "offline-static-no-upstream"
