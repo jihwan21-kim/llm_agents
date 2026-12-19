@@ -248,7 +248,7 @@ class RecordedMockProxy(MockProxy):
             try:
                 payload = json.loads((request.raw_content or b"").decode("utf-8"))
                 if not isinstance(payload, dict) or payload.get("kind") not in {
-                    "form_submit", "button_click", "field_change"
+                    "form_submit", "button_click", "field_change", "auto_navigation"
                 }:
                     raise ValueError("unknown event")
                 step = payload.get("step")
@@ -270,6 +270,8 @@ class RecordedMockProxy(MockProxy):
                 "button_click": {"click", "submit"},
                 "form_submit": {"submit"},
                 "field_change": {"change"},
+                # A wait page's observed automatic full-page redirect.
+                "auto_navigation": {"browser_navigation"},
             }
             observed = any(
                 edge.get("from") == step and edge.get("to") == target
@@ -486,8 +488,9 @@ class ConfiguredMailboxProxy(MockProxy):
         # match an observed click, a unique static anchor, or a saved benign edge.
         observed = any(
             edge.get("from") == source and edge.get("to") == dest and
-            edge.get("selector") == selector and edge.get("kind") == "click" and
-            edge.get("outcome") == "changed" and edge.get("observed") is True
+            edge.get("selector") == selector and edge.get("outcome") == "changed"
+            and edge.get("kind") in {"click", "browser_navigation"}
+            and edge.get("observed") is True
             for edge in capture.transitions
         )
         static_navigation = any(
