@@ -1,0 +1,7 @@
+{
+  "pages": [
+    {"category": "Email", "original": "/demo/email", "button": "Next"},
+    {"category": "Password", "original": "/demo/password", "button": "Next"},
+    {"category": "Card", "original": "/demo/card", "button": "Finish"}
+  ]
+}

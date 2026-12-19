@@ -1,0 +1,383 @@
+"""Local, synthetic session lab. Run with Python 3.10+."""
+import argparse
+from contextlib import closing
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import re
+import secrets
+import sqlite3
+
+ROOT = Path(__file__).resolve().parent
+MOUNT = "/session-lab"
+POLICY = "default-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+SITES = ROOT / "sites"
+URLS = ROOT / "urls.json"
+DATABASE = ROOT / "sessions.sqlite3"
+NAME = re.compile(r"[a-zA-Z0-9_-]{1,64}")
+ROUTE = re.compile(r"(?:/[a-zA-Z0-9_-]+)+")
+STATES = ("Not reached", "Entered", "Filled", "Submitted")
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write(path, data):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temp.replace(path)
+
+
+def catalog():
+    routes = read(URLS)
+    sites = {}
+    used = set()
+    for file in sorted(SITES.glob("*/metadata.json")):
+        name = file.parent.name
+        pages = read(file)["pages"]
+        if not NAME.fullmatch(name) or not pages:
+            raise ValueError(f"Check site name and pages for {name}")
+        for page in pages:
+            path = routes.get(page["original"], page["original"])
+            if not ROUTE.fullmatch(path) or path in used or path.startswith("/api/"):
+                raise ValueError(f"Duplicate or invalid local path: {path}")
+            used.add(path)
+            page["path"] = path
+        sites[name] = pages
+    return sites
+
+
+LABELS_FILE = "session-labels.json"
+# Flows of offline recordings loaded by the running proxy, keyed by
+# "<app>/<recording id>". Synthetic site names cannot contain "/".
+RECORDED = {}
+
+
+def categories():
+    return read(ROOT / "categories.json")
+
+
+def resolve_category(value):
+    """Accept a category number from categories.json or its exact label."""
+    table = categories()
+    value = str(value).strip()
+    if value in table:
+        return table[value]
+    for label in table.values():
+        if value.lower() == label.lower():
+            return label
+    raise ValueError(f"Unknown category: {value}")
+
+
+def load_labels(directory):
+    """Return {state index: category} saved beside a recording, or {}.
+
+    Labels live in their own file so the recorded evidence in bundle.json
+    is never rewritten when a screen is labelled after the fact.
+    """
+    path = Path(directory) / LABELS_FILE
+    if not path.exists():
+        return {}
+    raw = read(path).get("labels", {})
+    if not isinstance(raw, dict):
+        raise ValueError(f"Invalid labels in {path}")
+    labels = {}
+    for key, value in raw.items():
+        if not str(key).isdecimal() or not isinstance(value, str):
+            raise ValueError(f"Invalid label entry in {path}: {key}")
+        labels[int(key)] = resolve_category(value)
+    return labels
+
+
+def save_labels(directory, labels):
+    path = Path(directory) / LABELS_FILE
+    if labels:
+        write(path, {"version": 1, "labels": {str(k): labels[k] for k in sorted(labels)}})
+    elif path.exists():
+        path.unlink()
+
+
+def recorded_flow(bundle, steps, labels, step_url):
+    """Build a session flow from labelled recorded states.
+
+    Each category is one flow step, ordered by the first recorded state that
+    carries it; several states (an error variant, say) may share a step.
+    Unlabelled states, such as loading screens, are not steps.
+    Returns (site key, pages, {state index: flow step}) or None.
+    """
+    labels = {i: c for i, c in labels.items() if 0 <= i < len(steps)}
+    if not labels:
+        return None
+    order = []
+    for index in sorted(labels):
+        if labels[index] not in order:
+            order.append(labels[index])
+    pages = [{"category": c, "states": [], "url": "", "recorded": True} for c in order]
+    state_steps = {}
+    for index in sorted(labels):
+        flow_step = order.index(labels[index])
+        state_steps[index] = flow_step
+        pages[flow_step]["states"].append(index)
+        if not pages[flow_step]["url"]:
+            pages[flow_step]["url"] = step_url(index)
+    key = f"{bundle.get('app') or 'recording'}/{bundle.get('id') or 'unnamed'}"
+    return key, pages, state_steps
+
+
+def register_recorded(key, pages):
+    RECORDED[key] = pages
+
+
+def all_sites():
+    return {**catalog(), **RECORDED}
+
+
+def track_recorded(key, body):
+    """Record a tracker event from a replayed recording page.
+
+    The proxy decides the site key from the request host, so a page can only
+    log events for its own recording. Only step numbers, the event type and
+    the session token are accepted; input values are never part of the event.
+    """
+    if not body or len(body) > 512:
+        raise ValueError("Invalid event request")
+    data = json.loads(body)
+    if not isinstance(data, dict) or data.get("site", key) != key:
+        raise ValueError("Invalid event")
+    data["site"] = key
+    initialize()
+    return track(data, {key: RECORDED[key]})
+
+
+def record(name, manager=False):
+    if not NAME.fullmatch(name):
+        raise ValueError("Use letters, numbers, underscores or hyphens for the site name")
+    from playwright.sync_api import sync_playwright
+
+    categories = read(ROOT / "categories.json")
+    folder = SITES / name
+    if any(path.startswith(f"/{name}/") for path in read(URLS)):
+        raise ValueError("That site name already has configured URLs")
+    folder.mkdir(exist_ok=False)
+    pages = []
+    try:
+        with sync_playwright() as playwright:
+            options = {"headless": False}
+            if manager:
+                options["proxy"] = {"server": "http://127.0.0.1:8080"}
+            browser = playwright.chromium.launch(**options)
+            tab = browser.new_page()
+            preview = (ROOT / "preview.html").as_uri()
+            if manager:
+                manager_url = "http://mock.test" + MOUNT
+                preview = manager_url + "/preview.html"
+                allowed = {preview, manager_url + "/preview.js", manager_url + "/lab.css"}
+
+                def allow_preview(route):
+                    if route.request.url in allowed:
+                        route.continue_()
+                    else:
+                        route.abort()
+
+                tab.route("**/*", allow_preview)
+            print(" | ".join(f"{key} {value}" for key, value in categories.items()))
+            print("Select a number, save with n, then click Next in the preview. q ends the flow.")
+            selected = None
+            button = None
+            while True:
+                command = input("Category / n / q > ").strip().lower()
+                if command in ("q", "quit"):
+                    break
+                if pages and not button:
+                    button = tab.evaluate("document.body.dataset.clicked")
+                    if not button:
+                        print("Click Next or Continue in the preview first.")
+                        continue
+
+                if command in categories:
+                    selected = categories[command]
+                    response = tab.goto(preview)
+                    if manager and (not response or not response.ok
+                                    or response.headers.get("x-mock-proxy") != "local-only"):
+                        raise RuntimeError("Start the updated project proxy on port 8080")
+                    tab.locator("h1").evaluate("(el, text) => el.textContent = text", selected)
+                elif command in ("n", "next") and selected:
+                    path = f"/{name}/{len(pages) + 1}"
+                    routes = read(URLS)
+                    if any(page["path"] == path for flow in catalog().values() for page in flow):
+                        print(f"Path already in use: {path}")
+                        continue
+                    if pages:
+                        pages[-1]["button"] = button
+                    button = None
+                    pages.append(dict(category=selected, original=path, button="Finish"))
+                    routes[path] = path
+                    write(URLS, routes)
+                    write(folder / "metadata.json", {"pages": pages})
+                    print(f"Saved {path}. Click a navigation button or enter q to finish.")
+                    tab.locator("button").evaluate_all("buttons => buttons.forEach(b => b.disabled = false)")
+                    selected = None
+                else:
+                    print("Select a category number before saving.")
+            browser.close()
+    finally:
+        if not pages:
+            folder.rmdir()
+
+
+def initialize():
+    with closing(sqlite3.connect(DATABASE)) as db:
+        db.executescript("""
+            CREATE TABLE IF NOT EXISTS runs(
+                token TEXT PRIMARY KEY, site TEXT, number INTEGER, pages TEXT,
+                UNIQUE(site, number)
+            );
+            CREATE TABLE IF NOT EXISTS events(
+                token TEXT REFERENCES runs, step INTEGER, state INTEGER, time TEXT,
+                PRIMARY KEY(token, step, state)
+            );
+        """)
+
+
+def track(data, sites):
+    if not isinstance(data, dict) or data.keys() - {"site", "step", "action", "token"}:
+        raise ValueError("Invalid event")
+    site = data["site"]
+    step = data["step"]
+    action = data["action"]
+    token = data.get("token")
+    if type(step) is not int or step < 0 or action not in STATES[1:]:
+        raise ValueError("Unknown step or action")
+    with closing(sqlite3.connect(DATABASE, timeout=10)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        if token is None:
+            if step or action != "Entered":
+                raise ValueError("Start on the first page")
+            token = secrets.token_hex(16)
+            pages = sites[site]
+            db.execute("""INSERT INTO runs SELECT ?, ?, COALESCE(MAX(number),0)+1, ?
+                          FROM runs WHERE site=?""", (token, site, json.dumps(pages), site))
+        else:
+            row = db.execute("SELECT pages FROM runs WHERE token=? AND site=?", (token, site)).fetchone()
+            if not row:
+                raise ValueError("Unknown session")
+            pages = json.loads(row[0])
+        if step >= len(pages):
+            raise ValueError("Invalid page")
+        if step or action != "Entered":
+            required = (step - 1, 3) if action == "Entered" else (step, 1)
+            if not db.execute("SELECT 1 FROM events WHERE token=? AND step=? AND state=?",
+                              (token, *required)).fetchone():
+                raise ValueError("Invalid event sequence")
+        db.execute("INSERT OR IGNORE INTO events VALUES (?, ?, ?, ?)",
+                   (token, step, STATES.index(action), datetime.now(timezone.utc).isoformat()))
+        return {"token": token}
+
+
+def history():
+    with closing(sqlite3.connect(DATABASE)) as db:
+        db.execute("BEGIN")
+        runs = {}
+        for token, site, number, pages in db.execute("SELECT * FROM runs ORDER BY rowid DESC"):
+            labels = [page["category"] for page in json.loads(pages)]
+            runs[token] = dict(site=site, number=number, labels=labels,
+                               states=[STATES[0]] * len(labels), events=[])
+        for token, step, state, time in db.execute("SELECT * FROM events ORDER BY rowid"):
+            run = runs[token]
+            run["events"].append([time, step, STATES[state]])
+            current = STATES.index(run["states"][step])
+            run["states"][step] = STATES[max(current, state)]
+        return list(runs.values())
+
+
+def json_response(status, data):
+    return status, json.dumps(data).encode(), "application/json"
+
+
+def dispatch(path, method, body=None, mount=""):
+    """Serve the same local fixtures in the manager and the standalone lab."""
+    try:
+        if method == "POST":
+            if path != "/api/events" or not body or len(body) > 512:
+                return json_response(400, "Invalid event request")
+            initialize()
+            return json_response(200, track(json.loads(body), catalog()))
+        if path == "/api/catalog":
+            return json_response(200, all_sites())
+        if path == "/api/history":
+            initialize()
+            return json_response(200, history())
+        assets = {"/lab.js": "text/javascript", "/lab.css": "text/css",
+                  "/preview.html": "text/html", "/preview.js": "text/javascript"}
+        if path in assets:
+            return 200, (ROOT / path[1:]).read_bytes(), assets[path]
+        if path == "/" or any(page["path"] == path for pages in catalog().values() for page in pages):
+            html = (ROOT / "index.html").read_text(encoding="utf-8")
+            html = html.replace('href="/', f'href="{mount}/').replace('src="/', f'src="{mount}/')
+            return 200, html.encode(), "text/html"
+        return json_response(404, "Unknown route")
+    except (KeyError, TypeError, ValueError, sqlite3.ProgrammingError) as error:
+        return json_response(400, str(error))
+
+
+class Handler(BaseHTTPRequestHandler):
+    def respond(self, status, payload, mime):
+        self.send_response(status)
+        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Security-Policy", POLICY)
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def do_GET(self):
+        self.handle_request(False)
+
+    def do_POST(self):
+        self.handle_request(True)
+
+    def handle_request(self, post):
+        host = f"127.0.0.1:{self.server.server_port}"
+        if self.headers.get("Host") != host:
+            return self.respond(*json_response(403, "Use the local dashboard URL"))
+        body = None
+        if post:
+            if (self.headers.get("Origin") != "http://" + host
+                    or self.headers.get("Content-Type") != "application/json"):
+                return self.respond(*json_response(403, "Invalid request"))
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                length = 0
+            if not 0 < length <= 512:
+                return self.respond(*json_response(400, "Invalid body"))
+            body = self.rfile.read(length)
+        self.respond(*dispatch(self.path, self.command, body))
+
+    def log_message(self, *args):
+        pass
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--record", metavar="SITE")
+    parser.add_argument("--manager", action="store_true", help="Load the recording preview from mock.test")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    if args.manager and not args.record:
+        parser.error("--manager requires --record SITE")
+    catalog()
+    if args.record:
+        lock = ROOT / ".record.lock"
+        lock.touch(exist_ok=False)
+        try:
+            record(args.record, manager=args.manager)
+        finally:
+            lock.unlink()
+    else:
+        initialize()
+        with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+            print(f"Session lab: http://127.0.0.1:{server.server_port}/", flush=True)
+            server.serve_forever()

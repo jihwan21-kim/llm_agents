@@ -93,6 +93,57 @@ For the built-in site list and submission viewer, run
 `start-proxy-windows.bat` and then, in another PowerShell window,
 `open-chrome-windows.bat --manager`. This opens `http://mock.test/` directly.
 
+## Session tracking on recorded sites
+
+Label the screens of a recording with session-flow categories (Email,
+Password, Card, ... from `session_lab/categories.json`). When that recording
+is replayed through the mock proxy, each visit is tracked as a session and
+shown with the synthetic lab flows at `http://mock.test/session-lab/`.
+
+**1. Label while recording.** Run the usual recorder. When a screen has been
+auto-saved, type its category number in the PowerShell window (`1` Email,
+`2` Password, ...). `u` removes the current screen's label, `l` lists labels.
+A screen that is still changing is not labelled; wait for the snapshot or
+press `s` first. Labelling never creates a snapshot.
+
+```powershell
+.\record-site-windows.bat --app sample --url "https://example.com/" --name flow
+```
+
+**2. Label or fix afterwards.** Labels are stored in
+`session-labels.json` next to `bundle.json`; the recorded evidence is not
+changed.
+
+```powershell
+.\label-recording-windows.bat recordings\sample\flow-... --list
+.\label-recording-windows.bat recordings\sample\flow-... --set 3=1 --set 7=Password
+.\label-recording-windows.bat recordings\sample\flow-...          # interactive
+```
+
+**3. Replay and watch.** Start either runner as before
+(`start-har-mock-windows.bat <recording>` or `start-mailbox-windows.bat`).
+The proxy prints `Session tracking: <app>/<id> with steps ...` for each
+labelled recording. Open `http://mock.test/session-lab/` in the proxy Chrome.
+
+Semantics on recordings:
+
+- One flow step per category, ordered by the first recorded state carrying it.
+  Several states can share a category (an error variant of the email screen,
+  for example). Unlabelled states (loading screens) are not steps.
+- **Entered**: a labelled screen loaded. A visit that reaches the first step
+  without coming from a recorded transition starts a new session (a new tab
+  or a fresh link from the inbox). Reload and Back keep the session.
+- **Filled**: first non-empty text input on that screen. The value is never
+  sent or stored.
+- **Submitted**: a locally authorized recorded transition left the screen for
+  a state of another step or an unlabelled state. A transition between two
+  states of the same step and DOM-settling preview are not submissions.
+- The tracker is a separate local script on the replayed origin; it posts
+  only `{step, action, token}` to `/__mock_capture/session` on that same
+  origin. Nothing is sent upstream and the proxy JSONL log records only the
+  path. Unlabelled recordings are served exactly as before (no tracker).
+- Runs share `session_lab/sessions.sqlite3` (gitignored) with the synthetic lab.
+
 ## Live POST capture (explicit opt-in)
 
 The automatic recorder now supports public-site POST-driven navigation:

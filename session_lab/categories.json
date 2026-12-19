@@ -1,0 +1,12 @@
+{
+  "1": "Email",
+  "2": "Password",
+  "3": "Card",
+  "4": "OTP",
+  "5": "Personal Information",
+  "6": "Address",
+  "7": "Phone Number",
+  "8": "Security Question",
+  "9": "Confirmation",
+  "0": "Other"
+}
