@@ -6,6 +6,7 @@ from collections import OrderedDict
 from urllib.parse import urlsplit,unquote
 from mitmproxy import http
 from browser_mail import MAIL_HOST, MAIL_URL, BrowserMailbox, serve_static
+from session_lab import lab
 ROOT=Path(__file__).resolve().parent
 HOST='mock.test'
 NETWORK_POLICY_REVISION='2026-11-18.5'
@@ -173,6 +174,16 @@ class MockProxy:
    return self.reply(flow,403)
   if q.headers.get('Upgrade'):
    self.record_request(flow,'upgrade_blocked');return self.reply(flow,403)
+  if q.host == HOST and path.startswith(lab.MOUNT + '/'):
+   if q.method not in ('GET', 'POST'):
+    return self.reply(flow, 405)
+   if q.method == 'POST' and (q.headers.get('Origin') != q.scheme + '://' + HOST
+                               or q.headers.get('Content-Type') != 'application/json'):
+    return self.reply(flow, 403)
+   status, body, mime = lab.dispatch(path[len(lab.MOUNT):], q.method, q.raw_content, lab.MOUNT)
+   self.reply(flow, status, body, mime + '; charset=utf-8')
+   flow.response.headers['Content-Security-Policy'] = lab.POLICY
+   return
   if q.host==HOST and path=='/__mock/proxy-status':
    if q.method not in ('GET','HEAD'):return self.reply(flow,405)
    body=json.dumps(self.network_status()).encode('utf-8')

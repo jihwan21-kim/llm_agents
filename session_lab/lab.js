@@ -1,3 +1,5 @@
+const mount = new URL(document.currentScript.src).pathname.slice(0, -"/lab.js".length);
+const currentPath = location.pathname.slice(mount.length);
 const find = selector => document.querySelector(selector);
 
 function node(tag, text, className) {
@@ -8,7 +10,7 @@ function node(tag, text, className) {
 }
 
 async function request(path, options) {
-  const response = await fetch(path, options);
+  const response = await fetch(mount + path, options);
   const data = await response.json();
   if (!response.ok) throw new Error(data);
   return data;
@@ -26,7 +28,7 @@ function renderSites(sites, runs) {
   for (const [site, pages] of Object.entries(sites)) {
     const row = node("article", "");
     const link = node("a", site);
-    link.href = pages[0].path;
+    link.href = mount + pages[0].path;
     link.target = "_blank";
     link.rel = "noopener";
     const count = runs.filter(run => run.site === site).length;
@@ -85,10 +87,10 @@ async function dashboard() {
 
 async function trial() {
   const sites = await request("/api/catalog");
-  const site = Object.keys(sites).find(name => sites[name].some(page => page.path === location.pathname));
+  const site = Object.keys(sites).find(name => sites[name].some(page => page.path === currentPath));
   if (!site) throw new Error("This page has moved. Open the site again.");
   const pages = sites[site];
-  const step = pages.findIndex(page => page.path === location.pathname);
+  const step = pages.findIndex(page => page.path === currentPath);
   const page = pages[step];
   const navigation = performance.getEntriesByType("navigation")[0]?.type;
   const key = "session-lab:" + site;
@@ -132,10 +134,10 @@ async function trial() {
       await log("Submitted");
       if (step + 1 < pages.length) {
         sessionStorage.setItem(key, token);
-        location.assign(pages[step + 1].path);
+        location.assign(mount + pages[step + 1].path);
       } else {
         const link = node("a", "View sessions");
-        link.href = "/";
+        link.href = mount + "/";
         find("#trial").replaceChildren(node("h1", "Session complete"), link);
       }
     } catch (error) {
@@ -146,4 +148,4 @@ async function trial() {
   find("#trial").hidden = false;
 }
 
-(location.pathname === "/" ? dashboard() : trial()).catch(showError);
+(currentPath === "/" ? dashboard() : trial()).catch(showError);

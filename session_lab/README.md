@@ -2,6 +2,20 @@
 
 Run from the repository root with Python 3.10 or later.
 
+## Use the existing experiment manager
+
+Start the updated project proxy with `start-proxy-windows.bat`. Open the dedicated browser with `open-chrome-windows.bat --manager` and click **Session lab** at http://mock.test/. The manager serves the dashboard, simulation steps and event API directly under `/session-lab/`.
+
+After installing Playwright as described below, record a new synthetic flow with the proxy running.
+
+```sh
+python session_lab/lab.py --record asdf --manager
+```
+
+This mode loads the built-in preview through the project proxy on 127.0.0.1:8080. Follow the terminal steps below. In this mode, changing the value of "/demo/email" to "/demo/start" moves the demo entry to http://mock.test/session-lab/demo/start. The host stays fixed to the manager. The two modes share local site definitions and run history.
+
+## Standalone dashboard
+
 ```sh
 python session_lab/lab.py
 ```
@@ -30,4 +44,4 @@ Edit categories.json for future labels. Each sites/<name>/metadata.json contains
 - Opening the first path starts a run, including from a direct link. Reload and history navigation reuse the current history entry. Later pages require a transition in the same tab.
 - Entered marks page initialization. Filled marks the first nonempty input. Submitted marks the navigation click. A step may skip Filled. The database retains the first timestamp per event per step and the dashboard shows the furthest state reached.
 - Use dummy text only. Input contents stay in the browser. Session numbers, labels, paths, event types and UTC timestamps persist locally in sessions.sqlite3, ignored by Git.
-- The recorder saves a sequence of local simulation steps. It does not import external pages, scripts, or existing proxy captures. The dashboard and simulation run independently of the proxy.
+- The recorder saves a sequence of local simulation steps using the bundled preview. The session list covers these simulations only.

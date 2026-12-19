@@ -10,6 +10,8 @@ import secrets
 import sqlite3
 
 ROOT = Path(__file__).resolve().parent
+MOUNT = "/session-lab"
+POLICY = "default-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
 SITES = ROOT / "sites"
 URLS = ROOT / "urls.json"
 DATABASE = ROOT / "sessions.sqlite3"
@@ -47,7 +49,7 @@ def catalog():
     return sites
 
 
-def record(name):
+def record(name, manager=False):
     if not NAME.fullmatch(name):
         raise ValueError("Use letters, numbers, underscores or hyphens for the site name")
     from playwright.sync_api import sync_playwright
@@ -60,8 +62,24 @@ def record(name):
     pages = []
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=False)
+            options = {"headless": False}
+            if manager:
+                options["proxy"] = {"server": "http://127.0.0.1:8080"}
+            browser = playwright.chromium.launch(**options)
             tab = browser.new_page()
+            preview = (ROOT / "preview.html").as_uri()
+            if manager:
+                manager_url = "http://mock.test" + MOUNT
+                preview = manager_url + "/preview.html"
+                allowed = {preview, manager_url + "/preview.js", manager_url + "/lab.css"}
+
+                def allow_preview(route):
+                    if route.request.url in allowed:
+                        route.continue_()
+                    else:
+                        route.abort()
+
+                tab.route("**/*", allow_preview)
             print(" | ".join(f"{key} {value}" for key, value in categories.items()))
             print("Select a number, save with n, then click Next in the preview. q ends the flow.")
             selected = None
@@ -78,7 +96,10 @@ def record(name):
 
                 if command in categories:
                     selected = categories[command]
-                    tab.set_content((ROOT / "preview.html").read_text(encoding="utf-8"))
+                    response = tab.goto(preview)
+                    if manager and (not response or not response.ok
+                                    or response.headers.get("x-mock-proxy") != "local-only"):
+                        raise RuntimeError("Start the updated project proxy on port 8080")
                     tab.locator("h1").evaluate("(el, text) => el.textContent = text", selected)
                 elif command in ("n", "next") and selected:
                     path = f"/{name}/{len(pages) + 1}"
@@ -119,6 +140,8 @@ def initialize():
 
 
 def track(data, sites):
+    if not isinstance(data, dict) or data.keys() - {"site", "step", "action", "token"}:
+        raise ValueError("Invalid event")
     site = data["site"]
     step = data["step"]
     action = data["action"]
@@ -167,14 +190,42 @@ def history():
         return list(runs.values())
 
 
+def json_response(status, data):
+    return status, json.dumps(data).encode(), "application/json"
+
+
+def dispatch(path, method, body=None, mount=""):
+    """Serve the same local fixtures in the manager and the standalone lab."""
+    try:
+        if method == "POST":
+            if path != "/api/events" or not body or len(body) > 512:
+                return json_response(400, "Invalid event request")
+            initialize()
+            return json_response(200, track(json.loads(body), catalog()))
+        if path == "/api/catalog":
+            return json_response(200, catalog())
+        if path == "/api/history":
+            initialize()
+            return json_response(200, history())
+        assets = {"/lab.js": "text/javascript", "/lab.css": "text/css",
+                  "/preview.html": "text/html", "/preview.js": "text/javascript"}
+        if path in assets:
+            return 200, (ROOT / path[1:]).read_bytes(), assets[path]
+        if path == "/" or any(page["path"] == path for pages in catalog().values() for page in pages):
+            html = (ROOT / "index.html").read_text(encoding="utf-8")
+            html = html.replace('href="/', f'href="{mount}/').replace('src="/', f'src="{mount}/')
+            return 200, html.encode(), "text/html"
+        return json_response(404, "Unknown route")
+    except (KeyError, TypeError, ValueError, sqlite3.ProgrammingError) as error:
+        return json_response(400, str(error))
+
+
 class Handler(BaseHTTPRequestHandler):
-    def respond(self, status, body, mime="application/json"):
-        payload = (json.dumps(body) if mime == "application/json" else body).encode()
+    def respond(self, status, payload, mime):
         self.send_response(status)
         self.send_header("Content-Type", mime + "; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Security-Policy",
-                         "default-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'")
+        self.send_header("Content-Security-Policy", POLICY)
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)
@@ -188,30 +239,20 @@ class Handler(BaseHTTPRequestHandler):
     def handle_request(self, post):
         host = f"127.0.0.1:{self.server.server_port}"
         if self.headers.get("Host") != host:
-            return self.respond(403, "Use the local dashboard URL")
-        try:
-            sites = catalog()
-            if post:
-                if (self.path != "/api/events" or self.headers.get("Origin") != "http://" + host
-                        or self.headers.get("Content-Type") != "application/json"):
-                    return self.respond(403, "Invalid request")
+            return self.respond(*json_response(403, "Use the local dashboard URL"))
+        body = None
+        if post:
+            if (self.headers.get("Origin") != "http://" + host
+                    or self.headers.get("Content-Type") != "application/json"):
+                return self.respond(*json_response(403, "Invalid request"))
+            try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= 512:
-                    return self.respond(400, "Invalid body")
-                data = json.loads(self.rfile.read(length))
-                return self.respond(200, track(data, sites))
-            if self.path == "/api/catalog":
-                return self.respond(200, sites)
-            if self.path == "/api/history":
-                return self.respond(200, history())
-            if self.path in ("/lab.js", "/lab.css"):
-                mime = "text/javascript" if self.path.endswith(".js") else "text/css"
-                return self.respond(200, (ROOT / self.path[1:]).read_text(encoding="utf-8"), mime)
-            if self.path == "/" or any(page["path"] == self.path for pages in sites.values() for page in pages):
-                return self.respond(200, (ROOT / "index.html").read_text(encoding="utf-8"), "text/html")
-            self.respond(404, "Unknown route")
-        except (KeyError, TypeError, ValueError, sqlite3.ProgrammingError) as error:
-            self.respond(400, str(error))
+            except ValueError:
+                length = 0
+            if not 0 < length <= 512:
+                return self.respond(*json_response(400, "Invalid body"))
+            body = self.rfile.read(length)
+        self.respond(*dispatch(self.path, self.command, body))
 
     def log_message(self, *args):
         pass
@@ -220,14 +261,17 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", metavar="SITE")
+    parser.add_argument("--manager", action="store_true", help="Load the recording preview from mock.test")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
+    if args.manager and not args.record:
+        parser.error("--manager requires --record SITE")
     catalog()
     if args.record:
         lock = ROOT / ".record.lock"
         lock.touch(exist_ok=False)
         try:
-            record(args.record)
+            record(args.record, manager=args.manager)
         finally:
             lock.unlink()
     else:

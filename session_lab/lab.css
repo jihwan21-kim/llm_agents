@@ -34,3 +34,6 @@ button:disabled { opacity: .6; }
   summary::after { display: none; }
   #trial { padding: 22px; }
 }
+
+body.preview { max-width: 540px; margin: 12vh auto; padding: 18px; }
+.preview button { display: inline-block; margin-right: 10px; }
