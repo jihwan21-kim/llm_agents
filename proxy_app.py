@@ -83,6 +83,8 @@ class MockProxy:
   for name in ('capture','site'):
    host=getattr(getattr(self,name,None),'host',None)
    if host:hosts.add(host.lower())
+  # A recording can span several domains; all of them stay local.
+  hosts.update(h.lower() for h in getattr(getattr(self,'capture',None),'hosts',()) or ())
   return {host.lower().rstrip('.') for host in hosts}
  def allows_upstream(self,request):
   return self.upstream_block_reason(request) is None

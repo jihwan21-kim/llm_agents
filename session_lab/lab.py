@@ -134,18 +134,55 @@ def all_sites():
     return {**catalog(), **RECORDED}
 
 
-def track_recorded(key, body):
+# A session continues across recorded screens, including screens on another
+# domain, by handing its token over through the proxy: the leaving screen
+# posts Handoff with the destination state, the next screen claims it.
+HANDOFFS = {}
+HANDOFF_SECONDS = 30
+
+
+def track_recorded(key, body, now=None):
     """Record a tracker event from a replayed recording page.
 
     The proxy decides the site key from the request host, so a page can only
-    log events for its own recording. Only step numbers, the event type and
-    the session token are accepted; input values are never part of the event.
+    log events for its own recording. Only step numbers, the event type, the
+    recorded state number and the session token are accepted; input values
+    are never part of the event.
     """
     if not body or len(body) > 512:
         raise ValueError("Invalid event request")
     data = json.loads(body)
     if not isinstance(data, dict) or data.get("site", key) != key:
         raise ValueError("Invalid event")
+    now = now if now is not None else datetime.now(timezone.utc).timestamp()
+    pending = HANDOFFS.setdefault(key, {})
+    action = data.get("action")
+    state = data.pop("state", None)
+    if state is not None and (type(state) is not int or state < 0):
+        raise ValueError("Invalid state")
+    if action == "Handoff":
+        token, target = data.get("token"), data.get("to")
+        if (data.keys() - {"site", "action", "token", "to"} or not isinstance(token, str)
+                or type(target) is not int or target < 0):
+            raise ValueError("Invalid handoff")
+        initialize()
+        with closing(sqlite3.connect(DATABASE, timeout=10)) as db:
+            if not db.execute("SELECT 1 FROM runs WHERE token=? AND site=?",
+                              (token, key)).fetchone():
+                raise ValueError("Unknown session")
+        pending[target] = (token, now + HANDOFF_SECONDS)
+        return {}
+    claimed = None
+    if state is not None:
+        entry = pending.pop(state, None)
+        if entry and entry[1] >= now:
+            claimed = entry[0]
+    if action == "Claim":
+        if data.keys() - {"site", "action"}:
+            raise ValueError("Invalid claim")
+        return {"token": claimed} if claimed else {}
+    if claimed and not data.get("token"):
+        data["token"] = claimed
     data["site"] = key
     initialize()
     return track(data, {key: RECORDED[key]})

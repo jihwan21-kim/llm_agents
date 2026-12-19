@@ -57,7 +57,9 @@ def session_event(request, capture):
         return 404, "Session tracking is not enabled for this recording"
     if request.method != "POST":
         return 405, "Method not allowed"
-    if (request.headers.get("Origin") != request.scheme + "://" + capture.host
+    host = request.host.lower().rstrip(".")
+    if (host not in capture.hosts
+            or request.headers.get("Origin") != request.scheme + "://" + host
             or request.headers.get("Content-Type", "").split(";", 1)[0].lower()
             != "application/json"):
         return 403, "Local event refused"
@@ -77,15 +79,15 @@ class RecordedMockProxy(MockProxy):
         if edit_navigation and trusted_fixture_js:
             raise ValueError("Cannot combine navigation editor and trusted JS runtime")
         self.edit_navigation = bool(edit_navigation)
+        # The navigation editor addresses states with ?_step= in frames, so
+        # it keeps the old URLs; every other replay shows recorded URLs only.
         self.replay_settings = dict(
             preview_dom_settling=preview_dom_settling,
             trusted_fixture_js=trusted_fixture_js,
-            agent_js_inspection=agent_js_inspection)
-        self.capture = CaptureReplay(
-            directory, preview_dom_settling=preview_dom_settling,
-            trusted_fixture_js=trusted_fixture_js,
-            agent_js_inspection=agent_js_inspection)
-        if self.capture.host in {"mock.test", "inbox.cedarpostmail.net"}:
+            agent_js_inspection=agent_js_inspection,
+            clean_urls=not edit_navigation)
+        self.capture = CaptureReplay(directory, **self.replay_settings)
+        if set(self.capture.hosts) & {"mock.test", "inbox.cedarpostmail.net"}:
             raise ValueError("Cannot shadow manager or mailbox host")
         self.mailbox = BrowserMailbox([
             *SITES.values(),
@@ -94,7 +96,7 @@ class RecordedMockProxy(MockProxy):
         ])
         self.capture_events = []
         register_session_flow(self.capture)
-        print(f"Offline replay: {self.capture.host} with "
+        print(f"Offline replay: {', '.join(self.capture.hosts)} with "
               f"{len(self.capture.steps)} snapshots and {len(self.capture.assets)} assets",
               flush=True)
         if self.capture.trusted_fixture_js:
@@ -148,16 +150,15 @@ class RecordedMockProxy(MockProxy):
                 return self._respond(flow, 405)
             return self._respond(flow, 200, json.dumps(self.capture_events).encode(),
                                  "application/json; charset=utf-8")
-        if request.host != self.capture.host:
+        host = request.host.lower().rstrip(".")
+        if host not in self.capture.hosts:
             return super().handle(flow)
 
         if request.port not in {80, 443} or request.headers.get("Upgrade"):
             self._metadata_log("capture_blocked", path, request.method)
             return self._respond(flow, 403, b"Blocked")
         origin = request.headers.get("Origin")
-        if origin is not None and origin not in {
-            "http://" + self.capture.host, "https://" + self.capture.host
-        }:
+        if origin is not None and origin not in {"http://" + host, "https://" + host}:
             self._metadata_log("capture_origin_blocked", path, request.method)
             return self._respond(flow, 403, b"Blocked")
 
@@ -287,6 +288,8 @@ class RecordedMockProxy(MockProxy):
                 for item in self.capture.manual_edges
             ) if payload["kind"] == "button_click" else False
             allowed = observed or static_navigation or manual_navigation
+            if allowed and target != step:
+                self.capture.expect(target)
             event = {"time": datetime.now(timezone.utc).isoformat(),
                      "kind": payload["kind"], "step": step,
                      "to": target if allowed else step,
@@ -308,9 +311,13 @@ class RecordedMockProxy(MockProxy):
             self._metadata_log("capture_write_blocked", path, request.method)
             return self._respond(flow, 405, b"Writes disabled")
         query = urlsplit(request.path).query
-        status, body, mime = self.capture.respond(request.method, path, query)
-        self._metadata_log("capture_asset_or_page" if status == 200 else "capture_miss",
+        status, body, mime = self.capture.respond(request.method, path, query, host)
+        self._metadata_log("capture_asset_or_page" if status in {200, 302} else "capture_miss",
                            path, request.method)
+        if status == 302:
+            self._respond(flow, 302, b"", "text/plain; charset=utf-8")
+            flow.response.headers["Location"] = body.decode()
+            return
         return self._respond(flow, status, body, mime)
 
 
@@ -373,15 +380,18 @@ class ConfiguredMailboxProxy(MockProxy):
         self.captures = {}
         self.benign_steps = {}
         for folder in load_recording_directories(config_path):
-            capture = CaptureReplay(folder)
+            capture = CaptureReplay(folder, clean_urls=True)
             scheme = urlsplit(capture.start_url).scheme
             if scheme != "https":
                 raise ValueError(f"Mailbox recording needs HTTPS startUrl: {folder}")
-            if capture.host in {*SITES, "mock.test", "inbox.cedarpostmail.net"}:
-                raise ValueError(f"Recording host conflicts with a built-in host: {capture.host}")
-            if capture.host in self.captures:
-                raise ValueError(f"Two recordings use the same host: {capture.host}")
-            self.captures[capture.host] = capture
+            for host in capture.hosts:
+                if host in {*SITES, "mock.test", "inbox.cedarpostmail.net"}:
+                    raise ValueError(f"Recording host conflicts with a built-in host: {host}")
+                if host in self.captures:
+                    raise ValueError(f"Two recordings use the same host: {host}")
+            # Every domain the recorded flow visited routes to this recording.
+            for host in capture.hosts:
+                self.captures[host] = capture
             register_session_flow(capture)
             safe = set()
             for index, step in enumerate(capture.steps):
@@ -397,6 +407,7 @@ class ConfiguredMailboxProxy(MockProxy):
                 if not parser.sensitive:
                     safe.add(index)
             self.benign_steps[capture.host] = safe
+        self.recordings = list(dict.fromkeys(self.captures.values()))
         if not self.captures:
             raise ValueError("No local recording could be loaded from mailbox config")
         self.mailbox = BrowserMailbox([
@@ -405,11 +416,11 @@ class ConfiguredMailboxProxy(MockProxy):
                 {"host": capture.host,
                  "entry": urlsplit(capture.start_url).path or "/",
                  "id": "recording-preview"}
-                for capture in self.captures.values()
+                for capture in self.recordings
             ],
         ])
-        for capture in self.captures.values():
-            print(f"Mailbox recording: {capture.host} from {capture.directory} "
+        for capture in self.recordings:
+            print(f"Mailbox recording: {', '.join(capture.hosts)} from {capture.directory} "
                   f"({len(capture.steps)} screens, "
                   f"{len(self.benign_steps[capture.host])} non-form states eligible "
                   "for recorded button navigation)", flush=True)
@@ -436,7 +447,7 @@ class ConfiguredMailboxProxy(MockProxy):
         request = flow.request
         if request.method != "POST":
             return self.reply(flow, 405, b"Method not allowed", "text/plain")
-        if (request.headers.get("Origin") != "https://" + capture.host or
+        if (request.headers.get("Origin") != "https://" + request.host.lower().rstrip(".") or
                 request.headers.get("Content-Type", "").split(";", 1)[0].lower()
                 != "application/json"):
             return self.reply(flow, 403, b"Local event refused", "text/plain")
@@ -471,6 +482,8 @@ class ConfiguredMailboxProxy(MockProxy):
             for edge in capture.manual_edges
         )
         allowed = observed or static_navigation or manual_navigation
+        if allowed and dest != source:
+            capture.expect(dest)
         response = {
             "recorded": True, "observed": observed,
             "static_navigation": static_navigation,
@@ -482,13 +495,14 @@ class ConfiguredMailboxProxy(MockProxy):
 
     def handle(self, flow):
         request = flow.request
-        capture = self.captures.get(request.host)
+        host = request.host.lower().rstrip(".")
+        capture = self.captures.get(host)
         if capture is None:
             return super().handle(flow)
         path = urlsplit(request.path).path
         if (request.port not in {80, 443} or request.headers.get("Upgrade")
                 or request.headers.get("Origin") not in {
-                    None, "http://" + capture.host, "https://" + capture.host
+                    None, "http://" + host, "https://" + host
                 }):
             return self.reply(flow, 403, b"Offline mock request blocked", "text/plain")
         if path == "/__mock_capture/event":
@@ -501,7 +515,11 @@ class ConfiguredMailboxProxy(MockProxy):
         if request.method not in {"GET", "HEAD"}:
             return self.reply(flow, 405, b"Read-only recording", "text/plain")
         query = urlsplit(request.path).query
-        status, body, mime = capture.respond(request.method, path, query)
+        status, body, mime = capture.respond(request.method, path, query, host)
+        if status == 302:
+            self.reply(flow, 302, b"", "text/plain; charset=utf-8")
+            flow.response.headers["Location"] = body.decode()
+            return
         index = self._displayed_step(capture, path, query)
         # The operator reconstructed this link from saved screens; it is not
         # an observed form submission. Only the source screen needs this override.

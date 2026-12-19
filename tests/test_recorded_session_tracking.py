@@ -265,6 +265,120 @@ class RecorderLabelTests(unittest.TestCase):
         self.assertEqual(recorder.labels, {})
 
 
+def make_cross_domain_recording(directory):
+    """S3-style email page (0 focus artifact, 1 ready) -> other domain password."""
+    directory.mkdir(parents=True, exist_ok=True)
+    a, b = "https://docs.example.test", "https://gate.other.test"
+    steps = [{"url": a + "/viewer/doc.html", "html": "step-000.html"},
+             {"url": a + "/viewer/doc.html", "html": "step-001.html"},
+             {"url": b + "/?abc/user%40example.test", "html": "step-002.html"},
+             {"url": b + "/?abc/user%40example.test", "html": "step-003.html"}]
+    edges = [{"from": 0, "to": 1, "selector": "#email", "tag": "input", "kind": "click",
+              "outcome": "changed", "observed": True},
+             {"from": 1, "to": 2, "selector": "body > div > button", "tag": "button",
+              "kind": "click", "outcome": "changed", "observed": True, "blocked_write": True},
+             {"from": 2, "to": 3, "selector": "#login", "tag": "button", "kind": "click",
+              "outcome": "changed", "observed": True}]
+    (directory / "bundle.json").write_text(json.dumps({
+        "app": "cross", "id": "run-1", "startUrl": a + "/viewer/doc.html",
+        "steps": steps, "transitions": edges}), encoding="utf-8")
+    pages = ["<input type='email' id='email'><div><button>Continue</button></div>",
+             "<input type='email' id='email' style=''><div><button>Continue</button></div>",
+             "<input type='password'><button id='login'>Log in</button>",
+             "<h1>Done</h1>"]
+    for i, body in enumerate(pages):
+        (directory / f"step-{i:03d}.html").write_text(
+            f"<!doctype html><html><body>{body}</body></html>", encoding="utf-8")
+    (directory / "trace.har").write_text(json.dumps({"log": {"entries": []}}), encoding="utf-8")
+    return directory
+
+
+class CleanUrlMultiHostTests(IsolatedLab):
+    def capture(self):
+        from capture_replay import CaptureReplay
+        folder = make_cross_domain_recording(self.root / "cross")
+        lab.save_labels(folder, {1: "Email", 2: "Password"})
+        return CaptureReplay(folder, clean_urls=True)
+
+    def test_every_recorded_domain_is_served_and_linked(self):
+        capture = self.capture()
+        self.assertEqual(capture.hosts, ["docs.example.test", "gate.other.test"])
+        # The focus click on the text field is not a replayable start.
+        self.assertEqual(capture.initial_step, 1)
+        page = capture.pages[1].decode()
+        self.assertIn("https://gate.other.test/?abc/user%40example.test", page)
+        self.assertIn('data-clean-urls="1"', page)
+        status, body, _ = capture.respond("GET", "/", "abc/user%40example.test",
+                                          "gate.other.test")
+        self.assertEqual(status, 200)
+        self.assertIn(b"Log in", body)
+        self.assertEqual(capture.respond("GET", "/", "", "unrelated.test")[0], 404)
+
+    def test_clean_urls_follow_transitions_reloads_and_redirect_step_links(self):
+        capture = self.capture()
+        host, path = "docs.example.test", "/viewer/doc.html"
+        self.assertIn(b"Continue", capture.respond("GET", path, "", host)[1])
+        capture.expect(3)
+        self.assertIn(b"Done", capture.respond("GET", "/", "", "gate.other.test")[1])
+        # Reload shows the same state again; the expectation was used up.
+        self.assertIn(b"Done", capture.respond("GET", "/", "", "gate.other.test")[1])
+        status, location, _ = capture.respond("GET", "/", "_step=2", "gate.other.test")
+        self.assertEqual((status, location), (302, b"https://gate.other.test/?abc/user%40example.test"))
+        self.assertIn(b"Log in", capture.respond("GET", "/", "", "gate.other.test")[1])
+        # An expectation is short-lived.
+        capture.expect(3, now=0)
+        self.assertIn(b"Log in", capture.respond("GET", "/", "", "gate.other.test")[1])
+
+    def test_old_step_urls_still_work_without_clean_urls(self):
+        from capture_replay import CaptureReplay
+        folder = make_cross_domain_recording(self.root / "cross")
+        capture = CaptureReplay(folder)
+        status, body, _ = capture.respond("GET", "/viewer/doc.html", "_step=0")
+        self.assertEqual(status, 200)
+
+    def test_session_continues_across_domains_through_the_proxy(self):
+        folder = make_cross_domain_recording(self.root / "cross")
+        lab.save_labels(folder, {1: "Email", 2: "Password"})
+        with mock.patch.dict(sys.modules, fake_mitmproxy()):
+            sys.modules.pop("run_capture_proxy", None)
+            import run_capture_proxy
+            with contextlib.redirect_stdout(io.StringIO()):
+                proxy = run_capture_proxy.RecordedMockProxy(folder)
+            proxy.logfile = self.root / "proxy.jsonl"
+            post = lambda host, data: ProxyEndpointTests.request(
+                self, proxy, host, "/__mock_capture/session", "POST", data)
+            token = json.loads(post("docs.example.test",
+                                    {"step": 0, "action": "Entered", "state": 1}).content)["token"]
+            for data in ({"step": 0, "action": "Filled", "token": token},
+                         {"step": 0, "action": "Submitted", "token": token},
+                         {"action": "Handoff", "token": token, "to": 2}):
+                self.assertEqual(post("docs.example.test", data).status_code, 200, data)
+            # The next screen is on the other domain and has no token yet.
+            entered = post("gate.other.test", {"step": 1, "action": "Entered", "state": 2})
+            self.assertEqual(json.loads(entered.content)["token"], token)
+            self.assertEqual(post("docs.example.test", {"action": "Handoff", "token": "forged",
+                                                        "to": 2}).status_code, 400)
+            runs = lab.history()
+            self.assertEqual(len(runs), 1)
+            self.assertEqual(runs[0]["states"], ["Submitted", "Entered"])
+            # A recorded transition makes the proxy show the destination state.
+            click = ProxyEndpointTests.request(
+                self, proxy, "docs.example.test", "/__mock_capture/event", "POST",
+                {"kind": "button_click", "step": 1, "to": 2, "selector": "body > div > button",
+                 "filled_types": ["email"]})
+            self.assertEqual(json.loads(click.content)["to"], 2)
+            page = ProxyEndpointTests.request(self, proxy, "gate.other.test",
+                                              "/?abc/user%40example.test", origin=False)
+            self.assertEqual(page.status_code, 200)
+            self.assertIn(b"Log in", page.content)
+            redirect = ProxyEndpointTests.request(self, proxy, "docs.example.test",
+                                                  "/viewer/doc.html?_step=1", origin=False)
+            self.assertEqual(redirect.status_code, 302)
+            self.assertEqual(redirect.headers["Location"],
+                             "https://docs.example.test/viewer/doc.html")
+        sys.modules.pop("run_capture_proxy", None)
+
+
 class DefaultAppIdTests(unittest.TestCase):
     def test_app_id_defaults_to_the_host_name(self):
         from automatic_capture import app_id_from_url

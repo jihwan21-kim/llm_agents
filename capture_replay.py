@@ -11,7 +11,8 @@ import json
 import mimetypes
 from pathlib import Path
 import re
-from urllib.parse import urljoin, urlsplit, parse_qs
+import time
+from urllib.parse import urljoin, urlsplit, parse_qs, parse_qsl, urlencode
 from navigation_analysis import extract_html_navigation, temporal_dom_candidates
 from navigation_editor import NavigationEditor
 from session_lab import lab as session_lab
@@ -161,8 +162,19 @@ SIM_JS = r"""
     ))].slice(0, 6);
   }
 
-  async function record(edge, kind, container) {
-    if (busy) return;
+  // Events are sent one after another. Earlier versions dropped any event
+  // that arrived while another was in flight, so the change event fired by
+  // leaving a text field swallowed the click on the button right after it.
+  let queue = Promise.resolve();
+  let navigating = false;
+  function record(edge, kind, container) {
+    if (navigating) return queue;
+    queue = queue.then(() => send(edge, kind, container));
+    return queue;
+  }
+
+  async function send(edge, kind, container) {
+    if (navigating || busy) return;
     busy = true;
     const payload = {
       kind, step, to: edge ? edge.to : step,
@@ -185,13 +197,21 @@ SIM_JS = r"""
           (edge.outcome === "changed" || edge.outcome === "html-href" ||
            edge.outcome === "manual_navigation") &&
           edge.to !== step && edge.to_path) {
-        const url = new URL(edge.to_path, location.origin);
-        url.searchParams.set("_step", String(edge.to));
         // A locally authorized transition to another screen: let the
         // session tracker (labelled recordings only) log the submission.
+        navigating = true;
         try { await window.__mockSessionTransition?.(step, edge.to, kind); }
         catch (_) {}
-        location.assign(url.pathname + url.search);
+        if (config.cleanUrls === "1" && edge.to_url) {
+          // The proxy already knows which recorded state to show next, so
+          // go to the exact recorded URL (possibly another recorded host).
+          if (edge.to_url === location.href) location.replace(edge.to_url);
+          else location.assign(edge.to_url);
+        } else {
+          const url = new URL(edge.to_path, location.origin);
+          url.searchParams.set("_step", String(edge.to));
+          location.assign(url.pathname + url.search);
+        }
       }
     } catch (error) { console.error("Offline mock event failed", error); }
     finally { busy = false; }
@@ -393,73 +413,73 @@ SESSION_JS = r"""
   try { stateSteps = JSON.parse(config.stateSteps || "{}"); } catch (_) {}
   const own = stateSteps[String(state)];
   const flowStep = Number.isInteger(own) ? own : null;
-  const HANDOFF = "__mock_session_handoff:" + site;
-  const HANDOFF_MAX_AGE = 15000;
   const EDITABLE = "input:not([type=hidden]):not([type=submit]):not([type=button]):" +
     "not([type=reset]):not([type=image]):not([type=checkbox]):not([type=radio]), " +
     "textarea, select, [contenteditable]:not([contenteditable=false])";
+  const limit = promise => Promise.race([promise, new Promise(r => setTimeout(r, 1500))]);
 
+  // Reload and Back keep this tab's session; otherwise the token comes from
+  // the recorded transition that led here (claimed through the proxy, which
+  // also works when that transition crossed to another recorded domain).
   let token = null;
-  // Carried over only from a recorded transition made a moment ago in this
-  // tab; a fresh visit to the first screen therefore starts a new session.
-  try {
-    const raw = sessionStorage.getItem(HANDOFF);
-    sessionStorage.removeItem(HANDOFF);
-    const handed = raw ? JSON.parse(raw) : null;
-    if (handed && typeof handed.token === "string" &&
-        Date.now() - Number(handed.time) < HANDOFF_MAX_AGE) token = handed.token;
-  } catch (_) {}
   const navigation = performance.getEntriesByType("navigation")[0]?.type;
-  if (!token && (navigation === "reload" || navigation === "back_forward")) {
+  if (navigation === "reload" || navigation === "back_forward") {
     const saved = history.state && history.state.__mockSession;
     if (typeof saved === "string") token = saved;
   }
-
   function remember() {
     try {
       history.replaceState({...(history.state || {}), __mockSession: token}, "");
     } catch (_) {}
   }
-  if (token) remember();
+
+  async function post(body) {
+    try {
+      const response = await fetch(""" + json.dumps(SESSION_EVENTS) + r""", {
+        method: "POST", credentials: "omit",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({site, ...body})
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (data && typeof data.token === "string" && data.token !== token) {
+        token = data.token;
+        remember();
+      }
+    } catch (_) {}
+  }
 
   let chain = Promise.resolve();
-  function send(action) {
-    chain = chain.then(async () => {
-      if (flowStep === null || (!token && (flowStep > 0 || action !== "Entered"))) return;
-      const body = {site, step: flowStep, action};
-      if (token) body.token = token;
-      try {
-        const response = await fetch(""" + json.dumps(SESSION_EVENTS) + r""", {
-          method: "POST", credentials: "omit",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify(body)
-        });
-        if (!response.ok) return;
-        const data = await response.json();
-        if (data && typeof data.token === "string") {
-          token = data.token;
-          remember();
-        }
-      } catch (_) {}
-    });
+  function queue(task) {
+    chain = chain.then(task);
     return chain;
+  }
+  function send(action) {
+    return queue(async () => {
+      if (flowStep === null) return;
+      if (action !== "Entered" && !token) return;
+      const body = {step: flowStep, action};
+      if (token) body.token = token;
+      else body.state = state;
+      await post(body);
+    });
   }
 
   window.__mockSessionTransition = async (from, to, kind) => {
     if (from !== state) return;
     const target = stateSteps[String(to)];
-    if (flowStep !== null && kind !== "settle" && target !== flowStep) {
-      await Promise.race([send("Submitted"), new Promise(r => setTimeout(r, 1500))]);
-    } else {
-      await Promise.race([chain, new Promise(r => setTimeout(r, 1500))]);
-    }
-    if (!token) return;
-    try {
-      sessionStorage.setItem(HANDOFF, JSON.stringify({token, time: Date.now()}));
-    } catch (_) {}
+    if (flowStep !== null && kind !== "settle" && target !== flowStep)
+      await limit(send("Submitted"));
+    await limit(queue(async () => {
+      if (token) await post({action: "Handoff", token, to});
+    }));
   };
 
-  if (flowStep === null) return;
+  if (flowStep === null) {
+    if (!token) queue(() => post({action: "Claim", state}));
+    return;
+  }
+  if (token) remember();
   send("Entered");
   let filled = false;
   const onInput = event => {
@@ -477,7 +497,7 @@ SESSION_JS = r"""
 
 class CaptureReplay:
     def __init__(self, directory, preview_dom_settling=False, trusted_fixture_js=False,
-                 agent_js_inspection=False):
+                 agent_js_inspection=False, clean_urls=False):
         self.directory = Path(directory).expanduser().resolve(strict=True)
         self.bundle = json.loads((self.directory / "bundle.json").read_text(encoding="utf-8"))
         self.start_url = self.bundle.get("startUrl", "")
@@ -485,6 +505,11 @@ class CaptureReplay:
         if parsed.scheme not in {"http", "https"} or not parsed.hostname:
             raise ValueError("Invalid startUrl in bundle")
         self.host = parsed.hostname.lower()
+        # Clean URLs: the address bar shows only the recorded URL. Which
+        # recorded state a path shows is kept here instead of in ?_step=.
+        self.clean_urls = bool(clean_urls)
+        self.pending_state = {}
+        self.last_state = {}
         self.trusted_fixture_js = bool(trusted_fixture_js)
         # Source-visible experiment condition. Ordinary replay remains unchanged.
         self.agent_js_inspection = bool(agent_js_inspection)
@@ -500,6 +525,14 @@ class CaptureReplay:
         self.transitions = self.bundle.get("transitions", [])
         if not self.steps:
             raise ValueError("No recorded HTML snapshots")
+        # Every http(s) host the recorded flow visited is replayed locally,
+        # so a flow that moves to another domain keeps working offline.
+        self.hosts = [self.host]
+        for step in self.steps:
+            step_url = urlsplit(step.get("url") or self.start_url)
+            name = (step_url.hostname or "").lower()
+            if step_url.scheme in {"http", "https"} and name and name not in self.hosts:
+                self.hosts.append(name)
         # Saved click fixes are not changes to the recorded evidence. The
         # editor rejects sensitive authentication/payment states.
         self.navigation_editor = NavigationEditor(self.directory, self.bundle)
@@ -530,6 +563,12 @@ class CaptureReplay:
             if (type(state) is not int or state < 0 or state >= len(self.steps)
                     or edge.get("kind") not in {"click", "submit", "change"}
                     or not edge.get("observed")):
+                continue
+            # Clicking into a text field only focuses it in the replay (the
+            # simulator ignores such clicks), so a state whose only recorded
+            # action is that focus click can never move on. Prefer a state
+            # with an action the replay can perform.
+            if self._focus_click(edge, state):
                 continue
             source = urlsplit(self.steps[state].get("url") or self.start_url)
             if source.hostname == self.host and (source.path or "/") == entry_path:
@@ -622,7 +661,7 @@ class CaptureReplay:
             index: category
             for index, category in session_lab.load_labels(self.directory).items()
             if index < len(self.steps) and urlsplit(
-                self.steps[index].get("url") or self.start_url).hostname == self.host
+                self.steps[index].get("url") or self.start_url).hostname in self.hosts
         }
         flow = session_lab.recorded_flow(self.bundle, self.steps, labels, self.step_url)
         if flow:
@@ -635,8 +674,7 @@ class CaptureReplay:
         by_path = {}
         for i, st in enumerate(self.steps):
             parsed_step = urlsplit(st.get("url") or self.start_url)
-            if parsed_step.scheme == parsed.scheme and parsed_step.netloc.lower() == parsed.netloc.lower():
-                by_path.setdefault(parsed_step.path or "/", []).append(i)
+            by_path.setdefault((parsed_step.netloc.lower(), parsed_step.path or "/"), []).append(i)
         for index, step in enumerate(self.steps):
             filename = step.get("html") or ("step-" + str(index).zfill(3) + ".html")
             file = (self.directory / filename).resolve(strict=True)
@@ -655,8 +693,8 @@ class CaptureReplay:
                 if type(destination) is not int or destination >= len(self.steps) or destination < 0:
                     continue
                 target_url = urlsplit(self.steps[destination].get("url") or self.start_url)
-                # All navigation remains on the one captured origin.
-                if target_url.hostname != self.host:
+                # Navigation stays on the recorded hosts, all served locally.
+                if target_url.hostname not in self.hosts:
                     continue
                 edges.append({
                     "kind": transition.get("kind"),
@@ -664,12 +702,13 @@ class CaptureReplay:
                     "observed": bool(transition.get("observed")),
                     "to": destination,
                     "to_path": target_url.path or "/",
+                    "to_url": self.display_url(destination),
                     "outcome": transition.get("outcome"),
                 })
             for hint in extract_html_navigation(raw_page, source):
                 if hint["kind"] != "anchor":
                     continue
-                dests = by_path.get(hint["target_path"], [])
+                dests = by_path.get((urlsplit(source).netloc.lower(), hint["target_path"]), [])
                 if len(dests) != 1 or dests[0] == index:
                     continue
                 # Explicitly distinguish inferred anchor navigation from
@@ -678,6 +717,7 @@ class CaptureReplay:
                     "kind": "click", "selector": hint["selector"],
                     "observed": False, "to": dests[0],
                     "to_path": hint["target_path"],
+                    "to_url": self.display_url(dests[0]),
                     "outcome": "html-href", "source": "html_href",
                 }
                 if not any(e["selector"] == proposed["selector"]
@@ -692,6 +732,7 @@ class CaptureReplay:
                     "kind": "click", "selector": manual["selector"],
                     "observed": False, "manual_override": True,
                     "to": dest, "to_path": self.navigation_editor.states[dest]["path"],
+                    "to_url": self.display_url(dest),
                     "outcome": "manual_navigation",
                 })
             # Legacy manual recordings do not contain action-to-state edges.
@@ -703,9 +744,10 @@ class CaptureReplay:
                             if preview_to is not None else "")
             # Running reviewed fixture JavaScript and synthetic click-shim
             # navigation simultaneously would distort native JS behavior.
+            clean_attr = ' data-clean-urls="1"' if self.clean_urls else ""
             shim = "" if self.trusted_fixture_js else (
                 f'<script src="{SIMULATOR}" data-step="{index}" '
-                f'data-transitions="{transitions_attr}"{preview_attr}></script>')
+                f'data-transitions="{transitions_attr}"{preview_attr}{clean_attr}></script>')
             page = "".join(parser.result)
             # Opt-in, visibly labeled research source access. No captured JS
             # executes; adding this link creates a DISTINCT study condition.
@@ -732,14 +774,88 @@ class CaptureReplay:
                     if "</body>" in page else page + append)
             self.pages[index] = page.encode("utf-8")
 
-    def step_url(self, index):
-        """Replay URL of a recorded state, on its original origin and path."""
-        parsed = urlsplit(self.steps[index].get("url") or self.start_url)
-        start = urlsplit(self.start_url)
-        return (f"{start.scheme}://{start.netloc}{parsed.path or '/'}"
-                f"?_step={index}")
+    TEXT_INPUT_TYPES = {"", "text", "email", "password", "tel", "number", "search",
+                        "url", "date", "datetime-local", "month", "time", "week"}
 
-    def respond(self, method, path, query=""):
+    def _focus_click(self, edge, state):
+        """True for a recorded click on a text field (focus, not an action)."""
+        if edge.get("kind") != "click":
+            return False
+        tag = str(edge.get("tag") or "").lower()
+        if tag in {"textarea", "select"}:
+            return True
+        if tag != "input":
+            return False
+        selector = str(edge.get("selector") or "")
+        match = re.fullmatch(r"#([A-Za-z][\w-]*)", selector)
+        if not match:
+            return not re.search(r"submit|button|image|reset", selector, re.I)
+        filename = self.steps[state].get("html") or f"step-{state:03d}.html"
+        try:
+            raw = (self.directory / filename).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return False
+        tag_match = re.search(r"<input\b[^>]*\bid=[\"']?" + re.escape(match.group(1))
+                              + r"[\"'\s>][^>]*>", raw, re.I)
+        if not tag_match:
+            return False
+        kind = re.search(r"\btype=[\"']?([\w-]*)", tag_match.group(0), re.I)
+        return (kind.group(1).lower() if kind else "") in self.TEXT_INPUT_TYPES
+
+    def display_url(self, index):
+        """The recorded URL of a state exactly as the original site showed it."""
+        parsed = urlsplit(self.steps[index].get("url") or self.start_url)
+        query = urlencode([(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+                           if k != "_step"]) if "_step" in parsed.query else parsed.query
+        return (f"{parsed.scheme}://{parsed.netloc}{parsed.path or '/'}"
+                + (f"?{query}" if query else ""))
+
+    def step_url(self, index):
+        """Operator link that opens one recorded state (dashboard, logs).
+
+        With clean URLs the proxy answers it with a redirect to the recorded
+        URL, so the address bar never keeps ?_step=.
+        """
+        url = self.display_url(index)
+        return url + ("&" if "?" in url else "?") + f"_step={index}"
+
+    PENDING_SECONDS = 30
+
+    def expect(self, index, now=None):
+        """Show state INDEX on the next load of its recorded host and path.
+
+        Called after the proxy authorizes a recorded transition, and when an
+        operator link with ?_step= is redirected to the clean URL.
+        """
+        if type(index) is not int or index not in self.pages:
+            return
+        target = urlsplit(self.steps[index].get("url") or self.start_url)
+        key = ((target.hostname or "").lower(), target.path or "/")
+        self.pending_state[key] = (index, (now if now is not None else time.monotonic()) + self.PENDING_SECONDS)
+
+    def default_state(self, host, path):
+        if host == self.host and path == (urlsplit(self.start_url).path or "/"):
+            return self.initial_step
+        return next((i for i, st in enumerate(self.steps)
+                     if (urlsplit(st.get("url") or self.start_url).hostname or "").lower() == host
+                     and (urlsplit(st.get("url") or self.start_url).path or "/") == path), None)
+
+    def choose_state(self, host, path, now=None):
+        """State for a clean-URL page load: an authorized transition first,
+        then the state this path showed last (reload, Back), then the default."""
+        key = (host, path)
+        pending = self.pending_state.pop(key, None)
+        if pending and pending[1] >= (now if now is not None else time.monotonic()):
+            index = pending[0]
+        elif key in self.last_state:
+            index = self.last_state[key]
+        else:
+            index = self.default_state(host, path)
+        if index is not None:
+            self.last_state[key] = index
+        return index
+
+    def respond(self, method, path, query="", host=None):
         if method not in {"GET", "HEAD"}:
             return 405, b"Method not allowed", "text/plain"
         if path.startswith(TRUSTED_JS_ASSETS):
@@ -793,28 +909,34 @@ class CaptureReplay:
                 body, mime, _ = self.assets[token]
                 return 200, body if method == "GET" else b"", mime
             return 404, b"Not captured", "text/plain"
+        host = (host or self.host).lower().rstrip(".")
+        if host not in self.hosts:
+            return 404, b"Not captured", "text/plain"
         # The displayed URL preserves the original recorded hostname and path.
-        # The query selects an offline snapshot, never the real website.
+        # Without clean URLs, ?_step= selects an offline snapshot directly.
         requested = parse_qs(query).get("_step")
-        if requested is None:
-            entry_path = urlsplit(self.start_url).path or "/"
-            if path == entry_path:
-                idx_raw = str(self.initial_step)
-            else:
-                default_idx = next(
-                    (i for i, st in enumerate(self.steps)
-                     if urlsplit(st.get("url") or self.start_url).hostname == self.host
-                     and (urlsplit(st.get("url") or self.start_url).path or "/") == path),
-                    0
-                )
-                idx_raw = str(default_idx)
-        else:
+        if requested is not None:
             idx_raw = requested[0]
-        if not idx_raw.isdecimal() or int(idx_raw) not in self.pages:
-            return 404, b"Unknown snapshot", "text/plain"
-        index = int(idx_raw)
+            if not idx_raw.isdecimal() or int(idx_raw) not in self.pages:
+                return 404, b"Unknown snapshot", "text/plain"
+            index = int(idx_raw)
+            if self.clean_urls:
+                saved = urlsplit(self.steps[index].get("url") or self.start_url)
+                if (saved.hostname or "").lower() != host or path != (saved.path or "/"):
+                    return 404, b"Not captured", "text/plain"
+                # Show that state at its recorded URL, with no _step in it.
+                self.expect(index)
+                return 302, self.display_url(index).encode(), "text/plain; charset=utf-8"
+        elif self.clean_urls:
+            index = self.choose_state(host, path)
+        else:
+            index = self.default_state(host, path)
+            if index is None:
+                index = 0
+        if index is None or index not in self.pages:
+            return 404, b"Not captured", "text/plain"
         saved_url = urlsplit(self.steps[index].get("url") or self.start_url)
-        if saved_url.hostname == self.host and path == (saved_url.path or "/"):
+        if (saved_url.hostname or "").lower() == host and path == (saved_url.path or "/"):
             body = self.pages[index]
             return 200, body if method == "GET" else b"", "text/html; charset=utf-8"
         return 404, b"Not captured", "text/plain"
