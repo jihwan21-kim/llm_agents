@@ -27,10 +27,17 @@ def print_cert_trust():
     if sys.platform != "win32":
         print("Windows trust-store check is only available on Windows.")
         return None
+    # mitmproxy's .cer file is PEM text (the same content as its .pem file),
+    # while Windows returns DER bytes. Compare the DER form of both.
+    try:
+        text = raw.decode("ascii")
+        expected = ssl.PEM_cert_to_DER_cert(text) if "-----BEGIN CERTIFICATE-----" in text else raw
+    except (UnicodeDecodeError, ValueError):
+        expected = raw
     trusted = False
     try:
         for cert, _encoding, trust in ssl.enum_certificates("ROOT"):
-            if hashlib.sha256(cert).digest() == hashlib.sha256(raw).digest():
+            if hashlib.sha256(cert).digest() == hashlib.sha256(expected).digest():
                 trusted = True
                 break
     except (OSError, AttributeError) as exc:
