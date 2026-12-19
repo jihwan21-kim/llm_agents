@@ -107,8 +107,13 @@ A screen that is still changing is not labelled; wait for the snapshot or
 press `s` first. Labelling never creates a snapshot.
 
 ```powershell
-.\record-site-windows.bat --app sample --url "https://example.com/" --name flow
+.\record-site-windows.bat --url "https://example.com/"
 ```
+
+`--app` defaults to the site's host name (`example-com`, `www.` dropped,
+dots replaced with `-`), and `--name` defaults to `workflow`. The recording
+is saved to `recordings\example-com\workflow-<UTC time>\`. Pass either
+option to choose the folder names yourself.
 
 **2. Label or fix afterwards.** Labels are stored in
 `session-labels.json` next to `bundle.json`; the recorded evidence is not

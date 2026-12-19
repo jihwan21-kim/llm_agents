@@ -265,5 +265,18 @@ class RecorderLabelTests(unittest.TestCase):
         self.assertEqual(recorder.labels, {})
 
 
+class DefaultAppIdTests(unittest.TestCase):
+    def test_app_id_defaults_to_the_host_name(self):
+        from automatic_capture import app_id_from_url
+        self.assertEqual(app_id_from_url("https://www.Example-Login.com:8443/x"),
+                         "example-login-com")
+        self.assertEqual(app_id_from_url("https://legoohiring.vercel.app/"),
+                         "legoohiring-vercel-app")
+        self.assertEqual(app_id_from_url("https://\ub300\uc0c1.com/"),
+                         "xn--vk1bw4x-com")
+        for url in ("https://a.b/", "https://" + "x" * 80 + ".com/"):
+            self.assertRegex(app_id_from_url(url), r"^[a-zA-Z0-9_-]{1,64}$")
+
+
 if __name__ == "__main__":
     unittest.main()
