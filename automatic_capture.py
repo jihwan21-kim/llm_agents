@@ -512,6 +512,24 @@ class Recorder:
         return self.steps, self.transitions
 
 
+def app_id_from_url(url):
+    """Default --app: the site's host name as a folder-safe label.
+
+    "https://www.Example-Login.com:8443/x" -> "example-login-com".
+    Internationalized names use their ASCII (punycode) form.
+    """
+    host = (urlsplit(url).hostname or "").rstrip(".")
+    try:
+        host = host.encode("idna").decode("ascii")
+    except UnicodeError:
+        pass
+    host = host.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    label = re.sub(r"[^a-z0-9_-]+", "-", host).strip("-")[:64].strip("-")
+    return label or "site"
+
+
 def command_reader(commands):
     while True:
         try:
@@ -526,7 +544,8 @@ def command_reader(commands):
 def main():
     parser = argparse.ArgumentParser(description="Auto-record page transitions, HAR and static assets")
     parser.add_argument("--url", required=True)
-    parser.add_argument("--app", required=True)
+    parser.add_argument("--app", help="Recording folder under recordings/ "
+                        "(default: derived from the URL's host name)")
     parser.add_argument("--name", default="workflow")
     parser.add_argument("--browser-channel", choices=["chrome", "chromium"], default="chrome")
     parser.add_argument("--max-steps", type=int, default=120)
@@ -540,6 +559,8 @@ def main():
     parts = urlsplit(args.url)
     if parts.scheme not in {"http", "https"} or not parts.hostname:
         parser.error("--url must be http(s)")
+    if not args.app:
+        args.app = app_id_from_url(args.url)
     if any(not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", v) for v in [args.app, args.name]):
         parser.error("--app and --name must be short labels without spaces")
     if args.max_steps < 1 or args.max_steps > 500:
