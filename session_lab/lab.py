@@ -82,11 +82,25 @@ def resolve_category(value):
     raise ValueError(f"Unknown category: {value}")
 
 
-def load_labels(directory):
-    """Return {state index: category} saved beside a recording, or {}.
+def normalize_labels(value):
+    """Return a list of resolved categories from a string or list value."""
+    values = [value] if isinstance(value, str) else value
+    if not isinstance(values, list):
+        raise ValueError("Label must be a category or a list of categories")
+    result = []
+    for item in values:
+        category = resolve_category(item)
+        if category not in result:
+            result.append(category)
+    return result
 
-    Labels live in their own file so the recorded evidence in bundle.json
-    is never rewritten when a screen is labelled after the fact.
+
+def load_labels(directory):
+    """Return {state index: [categories]} saved beside a recording, or {}.
+
+    A screen may carry several categories. Labels live in their own file so
+    the recorded evidence in bundle.json is never rewritten when a screen is
+    labelled after the fact. An older single-string value still loads.
     """
     path = Path(directory) / LABELS_FILE
     if not path.exists():
@@ -96,16 +110,24 @@ def load_labels(directory):
         raise ValueError(f"Invalid labels in {path}")
     labels = {}
     for key, value in raw.items():
-        if not str(key).isdecimal() or not isinstance(value, str):
+        if not str(key).isdecimal():
             raise ValueError(f"Invalid label entry in {path}: {key}")
-        labels[int(key)] = resolve_category(value)
+        categories = normalize_labels(value)
+        if categories:
+            labels[int(key)] = categories
     return labels
 
 
 def save_labels(directory, labels):
+    """Persist {index: [categories]} (a plain string per index is also accepted)."""
     path = Path(directory) / LABELS_FILE
-    if labels:
-        write(path, {"version": 1, "labels": {str(k): labels[k] for k in sorted(labels)}})
+    cleaned = {}
+    for key in sorted(labels):
+        categories = normalize_labels(labels[key])
+        if categories:
+            cleaned[str(key)] = categories
+    if cleaned:
+        write(path, {"version": 1, "labels": cleaned})
     elif path.exists():
         path.unlink()
 
@@ -118,17 +140,23 @@ def recorded_flow(bundle, steps, labels, step_url):
     Unlabelled states, such as loading screens, are not steps.
     Returns (site key, pages, {state index: flow step}) or None.
     """
-    labels = {i: c for i, c in labels.items() if 0 <= i < len(steps)}
+    labels = {i: ([c] if isinstance(c, str) else list(c))
+              for i, c in labels.items() if 0 <= i < len(steps) and c}
     if not labels:
         return None
+    # A step is a screen, identified by its ordered set of categories, so a
+    # screen tagged with several categories is one step; screens with the same
+    # set (e.g. an error variant) collapse into one step.
     order = []
     for index in sorted(labels):
-        if labels[index] not in order:
-            order.append(labels[index])
-    pages = [{"category": c, "states": [], "url": "", "recorded": True} for c in order]
+        key = tuple(labels[index])
+        if key not in order:
+            order.append(key)
+    pages = [{"category": ", ".join(key), "categories": list(key),
+              "states": [], "url": "", "recorded": True} for key in order]
     state_steps = {}
     for index in sorted(labels):
-        flow_step = order.index(labels[index])
+        flow_step = order.index(tuple(labels[index]))
         state_steps[index] = flow_step
         pages[flow_step]["states"].append(index)
         if not pages[flow_step]["url"]:
@@ -196,9 +224,12 @@ def recordings_overview(root=None):
             else:
                 reason = None
             flow = []
+            seen = set()
             for index in sorted(labels):
-                if labels[index] not in flow:
-                    flow.append(labels[index])
+                key = tuple(labels[index])
+                if key not in seen:
+                    seen.add(key)
+                    flow.append(", ".join(key))
             key = str(run.resolve())
             served = SERVED.get(key)
             rel = run.resolve().relative_to(root.resolve()).as_posix()
@@ -446,6 +477,12 @@ def delete_recording(rel, root=None):
     shutil.rmtree(target)
     SERVED.pop(str(resolved), None)
     SKIPPED.pop(str(resolved), None)
+    # Drop the deleted recording's session flow(s) so it stops appearing in
+    # the dashboard's flow list until the proxy restarts. A recording's flow
+    # key is "<site>/<run>", i.e. its recordings-relative path.
+    rel = resolved.relative_to(root).as_posix()
+    for flow_key in [k for k in RECORDED if k == rel or k.startswith(rel + "/")]:
+        RECORDED.pop(flow_key, None)
     # Remove an emptied site folder so it stops showing as a bare entry.
     parent = target.parent
     if parent.resolve() != root and parent.is_dir() and not any(parent.iterdir()):
