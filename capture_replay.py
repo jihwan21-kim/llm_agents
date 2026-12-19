@@ -763,6 +763,35 @@ class CaptureReplay:
         # Not verified user actions. The default remains strict replay.
         candidates = temporal_dom_candidates(self.steps, self.transitions)
         self.dom_settle_candidates = candidates
+        # A redirector/interstitial can be captured as two same-URL snapshots
+        # where only the later one carries the action that moves on (e.g. a
+        # cloaking hop recorded as two manual frames of the same page, with the
+        # outbound click on the second). Landing on the first, dead-end frame
+        # would strand the replay. Treat a state with no outgoing navigating
+        # transition that is immediately followed by a same-URL frame as a
+        # settle into that frame, so the actionable duplicate is shown. Pairs
+        # the preview mechanism treats as speculative dom-change settles are
+        # left to it and never auto-forwarded here.
+        temporal_pairs = {(c.get("from"), c.get("to")) for c in candidates}
+
+        def _has_nav_out(state):
+            for edge in self.transitions:
+                if (edge.get("from") == state and edge.get("to") != state
+                        and edge.get("observed")
+                        and edge.get("kind") in {"click", "submit", "change"}
+                        and edge.get("outcome") in {"changed", "html-href",
+                                                    "manual_navigation"}):
+                    return True
+            return False
+        for i in range(len(self.steps) - 1):
+            if (i in self._settle_next or (i, i + 1) in temporal_pairs
+                    or self.steps[i + 1].get("reason") == "dom-change"
+                    or _has_nav_out(i)):
+                continue
+            ua = urlsplit(self.steps[i].get("url") or self.start_url)
+            ub = urlsplit(self.steps[i + 1].get("url") or self.start_url)
+            if (ua.hostname, ua.path or "/") == (ub.hostname, ub.path or "/"):
+                self._settle_next[i] = i + 1
         self.preview_edges = {}
         if self.preview_dom_settling:
             for candidate in candidates:
