@@ -21,7 +21,7 @@ from navigation_editor import (NavigationEditError, EDITOR, EDITOR_JS_PATH,
 from gym.fixture_receipt import parse_fixture_receipt, FixtureReceiptError
 from proxy_app import MockProxy, SITES
 from browser_mail import BrowserMailbox, MAIL_URL
-from mailbox_recordings import load_recording_directories
+from mailbox_recordings import load_recording_directories, latest_recording_directories
 from session_lab import lab as session_lab
 
 ROOT = Path(__file__).resolve().parent
@@ -36,7 +36,9 @@ ALLOWED_FIELDS = {"email", "password", "tel", "number", "other"}
 
 
 def register_session_flow(capture):
-    """Make a labelled recording visible to the session-lab dashboard."""
+    """Make a recording, and its session flow if labelled, visible to the
+    session-lab dashboard."""
+    session_lab.register_served(capture.directory, capture.start_url, capture.hosts)
     if not capture.session_flow:
         return
     key, pages = capture.session_flow
@@ -375,20 +377,38 @@ class ConfiguredMailboxProxy(MockProxy):
     REPLAY_CSP = INERT_CSP.replace("script-src 'none'", "script-src 'self'").replace(
         "connect-src 'none'", "connect-src 'self'")
 
-    def __init__(self, config_path):
+    def __init__(self, config_path=None, folders=None, lenient=False):
+        """Load recordings from a mailbox config or an explicit folder list.
+
+        With lenient=True (all-recordings mode) a recording that cannot be
+        served is skipped with a printed reason instead of stopping the proxy.
+        """
         super().__init__()
         self.captures = {}
         self.benign_steps = {}
-        for folder in load_recording_directories(config_path):
-            capture = CaptureReplay(folder, clean_urls=True)
-            scheme = urlsplit(capture.start_url).scheme
-            if scheme != "https":
-                raise ValueError(f"Mailbox recording needs HTTPS startUrl: {folder}")
-            for host in capture.hosts:
-                if host in {*SITES, "mock.test", "inbox.cedarpostmail.net"}:
-                    raise ValueError(f"Recording host conflicts with a built-in host: {host}")
-                if host in self.captures:
-                    raise ValueError(f"Two recordings use the same host: {host}")
+        if folders is None:
+            folders = load_recording_directories(config_path)
+        for folder in folders:
+            try:
+                capture = CaptureReplay(folder, clean_urls=True)
+                scheme = urlsplit(capture.start_url).scheme
+                if scheme != "https":
+                    raise ValueError(f"Mailbox recording needs HTTPS startUrl: {folder}")
+                for host in capture.hosts:
+                    if host in {*SITES, "mock.test", "inbox.cedarpostmail.net"}:
+                        raise ValueError(f"Recording host conflicts with a built-in host: {host}")
+                    if host in self.captures:
+                        raise ValueError(f"Two recordings use the same host: {host}")
+            except (ValueError, OSError, KeyError, TypeError) as error:
+                if not lenient:
+                    raise
+                reason = str(error).replace(f": {folder}", "")
+                if reason.startswith("Mailbox recording needs HTTPS"):
+                    reason = ("HTTP recording; open it alone with "
+                              "start-har-mock-windows.bat")
+                print(f"Skipped recording {folder}: {reason}", flush=True)
+                session_lab.register_skipped(folder, reason)
+                continue
             # Every domain the recorded flow visited routes to this recording.
             for host in capture.hosts:
                 self.captures[host] = capture
@@ -558,17 +578,23 @@ class ConfiguredMailboxProxy(MockProxy):
 
 async def run(directory=None, preview_dom_settling=False, trusted_fixture_js=False,
               agent_js_inspection=False, edit_navigation=False,
-              config_path=None):
+              config_path=None, all_recordings=False):
     options = Options(listen_host="127.0.0.1", listen_port=8080,
                       confdir=str(ROOT / "mitm-ca"))
     master = DumpMaster(options)
     master.options.update(connection_strategy="lazy", upstream_cert=False,
                           stream_large_bodies=None, body_size_limit="1m")
-    if config_path is not None:
+    if config_path is not None or all_recordings:
         if any((preview_dom_settling, trusted_fixture_js, agent_js_inspection,
                 edit_navigation)):
             raise ValueError("Configured mailbox mode is read-only and cannot use replay flags")
-        addon = ConfiguredMailboxProxy(config_path)
+        if all_recordings:
+            folders = latest_recording_directories()
+            print(f"All recordings: loading the newest run of {len(folders)} site folders "
+                  "under recordings/", flush=True)
+            addon = ConfiguredMailboxProxy(folders=folders, lenient=True)
+        else:
+            addon = ConfiguredMailboxProxy(config_path)
     else:
         addon = RecordedMockProxy(directory, preview_dom_settling=preview_dom_settling,
                                   trusted_fixture_js=trusted_fixture_js,
@@ -602,6 +628,8 @@ if __name__ == "__main__":
     sources.add_argument("--recording", help="One recording folder with bundle.json")
     sources.add_argument("--recordings-config",
                          help="JSON listing local recordings to show together in the inbox")
+    sources.add_argument("--all-recordings", action="store_true",
+                         help="Serve the newest run of every site under recordings/ together")
     parser.add_argument("--preview-dom-settling", action="store_true",
                         help="Opt in to automatic local playback of unverified same-URL DOM-only snapshots")
     parser.add_argument("--trusted-fixture-js", action="store_true",
@@ -618,7 +646,8 @@ if __name__ == "__main__":
                         trusted_fixture_js=args.trusted_fixture_js,
                         agent_js_inspection=args.agent_js_inspection,
                         edit_navigation=args.edit_navigation,
-                        config_path=args.recordings_config))
+                        config_path=args.recordings_config,
+                        all_recordings=args.all_recordings))
     except KeyboardInterrupt:
         pass
 

@@ -65,3 +65,26 @@ def load_recording_directories(config_path=CONFIG, root=ROOT):
             selected.append(resolved)
             seen.add(resolved)
     return selected
+
+
+def latest_recording_directories(root=ROOT):
+    """Newest run folder (containing bundle.json) of every site under recordings/."""
+    root = Path(root).resolve(strict=True)
+    recordings_root = (root / "recordings").resolve()
+    if not recordings_root.is_dir():
+        return []
+    selected = []
+    for site in sorted(recordings_root.iterdir()):
+        if not site.is_dir() or site.is_symlink():
+            continue
+        if (site / "bundle.json").is_file():
+            candidates = [site]
+        else:
+            candidates = [child for child in site.iterdir()
+                          if child.is_dir() and not child.is_symlink()
+                          and (child / "bundle.json").is_file()
+                          and child.resolve().is_relative_to(recordings_root)]
+        if candidates:
+            newest = max(candidates, key=lambda p: ((p / "bundle.json").stat().st_mtime, p.name))
+            selected.append(newest.resolve(strict=True))
+    return selected

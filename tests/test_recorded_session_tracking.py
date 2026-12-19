@@ -389,6 +389,62 @@ class ResultsViewTests(IsolatedLab):
         self.assertIn("/results", lab.RESERVED)
 
 
+class AllRecordingsTests(IsolatedLab):
+    def setUp(self):
+        super().setUp()
+        for name in ("SERVED", "SKIPPED"):
+            patch = mock.patch.dict(getattr(lab, name), clear=True)
+            patch.start()
+            self.addCleanup(patch.stop)
+        rec = self.root / "recordings"
+        self.cross = make_cross_domain_recording(rec / "docs-example-test" / "run-b")
+        lab.save_labels(self.cross, {1: "Email", 2: "Password"})
+        self.http = make_recording(rec / "flow-example-test" / "run-a", scheme="http")
+        self.old = make_recording(rec / "shop-example-test" / "run-1", host="shop.example.test")
+        self.new = make_recording(rec / "shop-example-test" / "run-2", host="shop.example.test")
+        import os
+        os.utime(self.old / "bundle.json", (1, 1))
+
+    def test_latest_run_per_site(self):
+        from mailbox_recordings import latest_recording_directories
+        found = latest_recording_directories(self.root)
+        self.assertEqual([p.parent.name for p in found],
+                         ["docs-example-test", "flow-example-test", "shop-example-test"])
+        self.assertEqual(found[-1].name, "run-2")
+
+    def test_overview_lists_every_run_with_status(self):
+        lab.register_served(self.cross, "https://docs.example.test/viewer/doc.html",
+                            ["docs.example.test", "gate.other.test"])
+        lab.register_skipped(self.http, "HTTP recording")
+        items = lab.recordings_overview(self.root / "recordings")
+        by_run = {(i["site"], i["run"]): i for i in items}
+        self.assertEqual(len(items), 4)
+        cross = by_run[("docs-example-test", "run-b")]
+        self.assertTrue(cross["served"])
+        self.assertEqual(cross["flow"], ["Email", "Password"])
+        self.assertEqual(cross["hosts"], ["docs.example.test", "gate.other.test"])
+        self.assertEqual(by_run[("flow-example-test", "run-a")]["note"], "HTTP recording")
+        self.assertTrue(by_run[("shop-example-test", "run-2")]["latest"])
+        self.assertFalse(by_run[("shop-example-test", "run-1")]["latest"])
+        self.assertFalse(by_run[("shop-example-test", "run-1")]["served"])
+
+    def test_all_recordings_proxy_skips_what_it_cannot_serve(self):
+        from mailbox_recordings import latest_recording_directories
+        with mock.patch.dict(sys.modules, fake_mitmproxy()):
+            sys.modules.pop("run_capture_proxy", None)
+            import run_capture_proxy
+            with contextlib.redirect_stdout(io.StringIO()):
+                proxy = run_capture_proxy.ConfiguredMailboxProxy(
+                    folders=latest_recording_directories(self.root), lenient=True)
+            self.assertEqual(set(proxy.captures),
+                             {"docs.example.test", "gate.other.test", "shop.example.test"})
+            self.assertIn("HTTP recording", lab.SKIPPED[str(self.http.resolve())])
+            self.assertIn(str(self.new.resolve()), lab.SERVED)
+            with self.assertRaises(ValueError), contextlib.redirect_stdout(io.StringIO()):
+                run_capture_proxy.ConfiguredMailboxProxy(folders=[self.http])
+        sys.modules.pop("run_capture_proxy", None)
+
+
 class DefaultAppIdTests(unittest.TestCase):
     def test_app_id_defaults_to_the_host_name(self):
         from automatic_capture import app_id_from_url

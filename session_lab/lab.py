@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import secrets
 import sqlite3
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 MOUNT = "/session-lab"
@@ -53,6 +54,12 @@ def catalog():
 
 
 LABELS_FILE = "session-labels.json"
+RECORDINGS_DIR = ROOT.parent / "recordings"
+# Recording folders the running proxy serves (folder -> open URL and hosts)
+# and folders it could not load (folder -> reason), for the dashboard.
+SERVED = {}
+SKIPPED = {}
+_BUNDLE_CACHE = {}
 # Flows of offline recordings loaded by the running proxy, keyed by
 # "<app>/<recording id>". Synthetic site names cannot contain "/".
 RECORDED = {}
@@ -131,6 +138,81 @@ def recorded_flow(bundle, steps, labels, step_url):
 
 def register_recorded(key, pages):
     RECORDED[key] = pages
+
+
+def register_served(folder, start_url, hosts):
+    folder = str(Path(folder).resolve())
+    SKIPPED.pop(folder, None)
+    SERVED[folder] = {"open_url": start_url, "hosts": list(hosts)}
+
+
+def register_skipped(folder, reason):
+    SKIPPED[str(Path(folder).resolve())] = str(reason)[:200]
+
+
+def _bundle_summary(folder):
+    """Small, cached summary of one recording's bundle.json."""
+    path = folder / "bundle.json"
+    stamp = path.stat().st_mtime_ns
+    cached = _BUNDLE_CACHE.get(path)
+    if cached and cached[0] == stamp:
+        return cached[1]
+    bundle = read(path)
+    steps = bundle.get("steps") or []
+    hosts = []
+    for step in steps:
+        host = urlsplit(step.get("url") or "").hostname
+        if host and host not in hosts:
+            hosts.append(host)
+    summary = {"start_url": bundle.get("startUrl", ""), "screens": len(steps), "hosts": hosts}
+    _BUNDLE_CACHE[path] = (stamp, summary)
+    return summary
+
+
+def recordings_overview(root=None):
+    """Every recording under recordings/, newest run first within each site.
+
+    A site folder may hold bundle.json itself or one folder per recording
+    run. Each entry says whether the running proxy serves it and, if not,
+    why. Nothing here reads snapshots, HAR files or recorded input.
+    """
+    root = Path(root or RECORDINGS_DIR)
+    if not root.is_dir():
+        return []
+    result = []
+    for app in sorted(p for p in root.iterdir() if p.is_dir() and not p.is_symlink()):
+        runs = [app] if (app / "bundle.json").is_file() else [
+            run for run in app.iterdir()
+            if run.is_dir() and not run.is_symlink() and (run / "bundle.json").is_file()]
+        runs.sort(key=lambda run: ((run / "bundle.json").stat().st_mtime, run.name), reverse=True)
+        for position, run in enumerate(runs):
+            try:
+                summary = _bundle_summary(run)
+                labels = load_labels(run)
+            except (OSError, ValueError) as error:
+                summary, labels = {"start_url": "", "screens": 0, "hosts": []}, {}
+                reason = f"Unreadable: {error}"
+            else:
+                reason = None
+            flow = []
+            for index in sorted(labels):
+                if labels[index] not in flow:
+                    flow.append(labels[index])
+            key = str(run.resolve())
+            served = SERVED.get(key)
+            result.append({
+                "site": app.name,
+                "run": run.name if run != app else "",
+                "latest": position == 0,
+                "start_url": summary["start_url"],
+                "hosts": summary["hosts"],
+                "screens": summary["screens"],
+                "flow": flow,
+                "served": bool(served),
+                "open_url": served["open_url"] if served else "",
+                "note": reason or SKIPPED.get(key, ""),
+            })
+    return result
 
 
 def all_sites():
@@ -344,6 +426,8 @@ def dispatch(path, method, body=None, mount=""):
                 return json_response(400, "Invalid event request")
             initialize()
             return json_response(200, track(json.loads(body), catalog()))
+        if path == "/api/recordings":
+            return json_response(200, recordings_overview())
         if path == "/api/catalog":
             return json_response(200, all_sites())
         if path == "/api/history":
