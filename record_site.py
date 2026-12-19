@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
+import shutil
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
@@ -130,7 +131,14 @@ def main():
             browser.close()
 
     if not steps:
-        raise RuntimeError("No snapshots recorded.")
+        raw_har.unlink(missing_ok=True)
+        recordings_root = (ROOT / "recordings").resolve()
+        if recordings_root in out.resolve().parents:
+            shutil.rmtree(out, ignore_errors=True)
+            if out.parent.resolve() != recordings_root and out.parent.is_dir() \
+                    and not any(out.parent.iterdir()):
+                out.parent.rmdir()
+        raise RuntimeError("No snapshots recorded; removed the empty recording folder.")
     try:
         count = sanitize_har(raw_har, out / "trace.har")
     finally:

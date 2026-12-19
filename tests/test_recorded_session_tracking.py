@@ -653,6 +653,32 @@ class DeleteRecordingTests(IsolatedLab):
         self.assertEqual(d[0], 400)
 
 
+class DiscardFailedRecordingTests(unittest.TestCase):
+    def test_discard_removes_folder_and_empty_site_but_nothing_outside(self):
+        import automatic_capture
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with mock.patch.object(automatic_capture, "ROOT", root):
+                rec = root / "recordings"
+                (rec / "siteX" / "run1").mkdir(parents=True)
+                (rec / "siteX" / "run1" / "capture_failure.json").write_text("x")
+                (rec / "siteX" / "run2").mkdir(parents=True)
+                (rec / "siteX" / "run2" / "bundle.json").write_text("{}")
+                (root / "keep.txt").write_text("keep")
+                outside = root / "outside"; outside.mkdir()
+                # Removes the failed run but keeps the sibling run and the site.
+                automatic_capture.discard_recording(rec / "siteX" / "run1")
+                self.assertFalse((rec / "siteX" / "run1").exists())
+                self.assertTrue((rec / "siteX" / "run2").exists())
+                # Removing the last run cleans up the now-empty site folder.
+                automatic_capture.discard_recording(rec / "siteX" / "run2")
+                self.assertFalse((rec / "siteX").exists())
+                # Never touches anything outside recordings/.
+                automatic_capture.discard_recording(outside)
+                self.assertTrue(outside.exists())
+                self.assertTrue((root / "keep.txt").exists())
+
+
 class DefaultAppIdTests(unittest.TestCase):
     def test_app_id_defaults_to_the_host_name(self):
         from automatic_capture import app_id_from_url
