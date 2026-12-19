@@ -186,7 +186,22 @@ never contacted upstream.
 
 The replay starts on the first state of the entry URL that has an action the
 replay can perform; a state whose only recorded action was clicking into a
-text field (a focus artifact) is skipped.
+text field (a focus artifact), or a no-change click on the page body, is
+skipped. The real element behind a recorded click is resolved from the saved
+HTML, so a submit button reached by a long CSS path is not mistaken for a
+text field.
+
+Single-page sites (such as Okta) load each screen in two steps: a verified
+click lands on a still-loading frame that then settles into the finished
+screen holding the next button. The replay follows that same-URL settle after
+a verified click, so each click lands on an actionable screen rather than a
+dead loading frame, and the step labels apply to the finished screens.
+
+Known limit: a button whose text the original site set with JavaScript (an
+Okta `<input type=submit>` shown as "Next"/"Verify", for example) has no label
+in the captured HTML, so offline it shows the browser's default ("Submit").
+The button still works and advances the flow; only its text differs. Re-label
+the screen or note it when reading results.
 
 The expected next state is kept per proxy, not per browser tab, so run one
 participant or agent per proxy at a time.

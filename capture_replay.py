@@ -38,6 +38,134 @@ MAX_SOURCE_BYTES = 1024 * 1024
 MAX_SCRIPT_SOURCES = 128
 MAX_TOTAL_SOURCE_BYTES = 16 * 1024 * 1024
 
+# Minimal element lookup for the simple selectors the recorder emits
+# (tag, #id, :nth-of-type(n), child ">" and descendant). Used only to read an
+# element's tag/type so a recorded click can be told from a text-field focus.
+# Not a general CSS engine; unknown selectors resolve to None (treated as
+# actionable), never misclassifying a button as an editable field.
+class _DomNode:
+    __slots__ = ("tag", "attrs", "children", "parent")
+    def __init__(self, tag, attrs, parent):
+        self.tag, self.attrs, self.children, self.parent = tag, attrs, [], parent
+
+
+class _DomBuilder(HTMLParser):
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+            "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _DomNode("#root", {}, None)
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = _DomNode(tag, dict(attrs), self.stack[-1])
+        self.stack[-1].children.append(node)
+        if tag not in self.VOID:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        self.stack[-1].children.append(_DomNode(tag, dict(attrs), self.stack[-1]))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                break
+
+
+def _parse_simple(token):
+    tag = None
+    node_id = None
+    nth = None
+    match = re.match(r"([a-zA-Z][\w-]*)", token)
+    if match:
+        tag = match.group(1).lower()
+    id_match = re.search(r"#([A-Za-z][\w-]*)", token)
+    if id_match:
+        node_id = id_match.group(1)
+    nth_match = re.search(r":nth-of-type\((\d+)\)", token)
+    if nth_match:
+        nth = int(nth_match.group(1))
+    return tag, node_id, nth
+
+
+def _match_simple(node, tag, node_id, nth):
+    if node.tag == "#root":
+        return False
+    if tag and node.tag != tag:
+        return False
+    if node_id is not None and node.attrs.get("id") != node_id:
+        return False
+    if nth is not None:
+        if not node.parent:
+            return False
+        same = [c for c in node.parent.children if c.tag == node.tag]
+        if nth - 1 >= len(same) or same[nth - 1] is not node:
+            return False
+    return True
+
+
+def select_one(html_text, selector):
+    """The first element matching a simple compound selector, or None."""
+    selector = selector.strip()
+    if not selector:
+        return None
+    parts = re.split(r"\s*>\s*", selector)
+    simple = [_parse_simple(part.split()[-1]) for part in parts if part.strip()]
+    if not simple:
+        return None
+    builder = _DomBuilder()
+    try:
+        builder.feed(html_text)
+    except Exception:
+        return None
+
+    def walk(node, depth):
+        tag, node_id, nth = simple[depth]
+        if not _match_simple(node, tag, node_id, nth):
+            # A single final selector may match anywhere (descendant), so keep
+            # searching deeper for a lone-segment selector like "#id" or "input".
+            if len(simple) == 1:
+                for child in node.children:
+                    found = walk(child, 0)
+                    if found:
+                        return found
+            return None
+        if depth + 1 == len(simple):
+            return node
+        for child in node.children:
+            found = walk(child, depth + 1)
+            if found:
+                return found
+        return None
+
+    if len(simple) == 1:
+        return walk(builder.root, 0) if False else next(
+            (n for n in _iter(builder.root) if _match_simple(n, *simple[0])), None)
+    for child in builder.root.children:
+        found = walk(child, 0)
+        if found:
+            return found
+    # Allow the chain to start below <html>/<body> wrappers.
+    for node in _iter(builder.root):
+        if _match_simple(node, *simple[0]):
+            ok = node
+            for depth in range(1, len(simple)):
+                ok = next((c for c in ok.children if _match_simple(c, *simple[depth])), None)
+                if not ok:
+                    break
+            if ok:
+                return ok
+    return None
+
+
+def _iter(node):
+    for child in node.children:
+        yield child
+        yield from _iter(child)
+
+
 def is_javascript_response(url, mime):
     """Recognize captured JavaScript, but never treat HTML error pages as JS."""
     content_type = mime.lower().split(";", 1)[0].strip()
@@ -200,7 +328,8 @@ SIM_JS = r"""
         // A locally authorized transition to another screen: let the
         // session tracker (labelled recordings only) log the submission.
         navigating = true;
-        try { await window.__mockSessionTransition?.(step, edge.to, kind); }
+        const settledTo = Number.isInteger(edge.settled_to) ? edge.settled_to : edge.to;
+        try { await window.__mockSessionTransition?.(step, settledTo, kind); }
         catch (_) {}
         if (config.cleanUrls === "1" && edge.to_url) {
           // The proxy already knows which recorded state to show next, so
@@ -533,6 +662,22 @@ class CaptureReplay:
             name = (step_url.hostname or "").lower()
             if step_url.scheme in {"http", "https"} and name and name not in self.hosts:
                 self.hosts.append(name)
+        # Some sites (SPAs such as Okta) load a screen in two steps: a verified
+        # click lands on a still-loading frame, which then settles into the
+        # finished screen that actually carries the next button. Map each state
+        # to that finished, same-URL frame so a click lands on an actionable
+        # screen instead of a dead loading frame.
+        self._settle_next = {}
+        for edge in self.transitions:
+            if edge.get("kind") != "dom_settle" and not edge.get("temporal_observation"):
+                continue
+            a, b = edge.get("from"), edge.get("to")
+            if (type(a) is int and type(b) is int and a != b
+                    and 0 <= a < len(self.steps) and 0 <= b < len(self.steps)):
+                ua = urlsplit(self.steps[a].get("url") or self.start_url)
+                ub = urlsplit(self.steps[b].get("url") or self.start_url)
+                if (ua.hostname, ua.path or "/") == (ub.hostname, ub.path or "/"):
+                    self._settle_next.setdefault(a, b)
         # Saved click fixes are not changes to the recorded evidence. The
         # editor rejects sensitive authentication/payment states.
         self.navigation_editor = NavigationEditor(self.directory, self.bundle)
@@ -570,10 +715,15 @@ class CaptureReplay:
             # with an action the replay can perform.
             if self._focus_click(edge, state):
                 continue
+            # A click that changed nothing (e.g. a stray click on body) does
+            # not define the entry. A no-change *change* on a real field still
+            # can, so only click edges are dropped here.
+            if edge.get("kind") == "click" and edge.get("outcome") == "no-change":
+                continue
             source = urlsplit(self.steps[state].get("url") or self.start_url)
             if source.hostname == self.host and (source.path or "/") == entry_path:
                 candidates.append(state)
-        self.initial_step = candidates[0] if candidates else 0
+        self.initial_step = self.settled(candidates[0] if candidates else 0)
         har = json.loads((self.directory / "trace.har").read_text(encoding="utf-8"))
         self.assets, self.urls = {}, {}
         self.script_sources, self.script_index = {}, []
@@ -657,12 +807,14 @@ class CaptureReplay:
         self.session_flow = None
         self.session_state_steps = {}
         # Only states served on the replayed origin can be session steps.
-        labels = {
-            index: category
-            for index, category in session_lab.load_labels(self.directory).items()
-            if index < len(self.steps) and urlsplit(
-                self.steps[index].get("url") or self.start_url).hostname in self.hosts
-        }
+        labels = {}
+        for index, category in session_lab.load_labels(self.directory).items():
+            if index >= len(self.steps):
+                continue
+            shown = self.settled(index)
+            if urlsplit(self.steps[shown].get("url") or self.start_url).hostname in self.hosts:
+                # Keep the earliest category if two frames of one screen collide.
+                labels.setdefault(shown, category)
         flow = session_lab.recorded_flow(self.bundle, self.steps, labels, self.step_url)
         if flow:
             self.session_flow = (flow[0], flow[1])
@@ -701,8 +853,9 @@ class CaptureReplay:
                     "selector": str(transition.get("selector", ""))[:256],
                     "observed": bool(transition.get("observed")),
                     "to": destination,
+                    "settled_to": self.settled(destination),
                     "to_path": target_url.path or "/",
-                    "to_url": self.display_url(destination),
+                    "to_url": self.display_url(self.settled(destination)),
                     "outcome": transition.get("outcome"),
                 })
             for hint in extract_html_navigation(raw_page, source):
@@ -716,8 +869,9 @@ class CaptureReplay:
                 proposed = {
                     "kind": "click", "selector": hint["selector"],
                     "observed": False, "to": dests[0],
+                    "settled_to": self.settled(dests[0]),
                     "to_path": hint["target_path"],
-                    "to_url": self.display_url(dests[0]),
+                    "to_url": self.display_url(self.settled(dests[0])),
                     "outcome": "html-href", "source": "html_href",
                 }
                 if not any(e["selector"] == proposed["selector"]
@@ -731,8 +885,9 @@ class CaptureReplay:
                 edges.append({
                     "kind": "click", "selector": manual["selector"],
                     "observed": False, "manual_override": True,
-                    "to": dest, "to_path": self.navigation_editor.states[dest]["path"],
-                    "to_url": self.display_url(dest),
+                    "to": dest, "settled_to": self.settled(dest),
+                    "to_path": self.navigation_editor.states[dest]["path"],
+                    "to_url": self.display_url(self.settled(dest)),
                     "outcome": "manual_navigation",
                 })
             # Legacy manual recordings do not contain action-to-state edges.
@@ -778,29 +933,48 @@ class CaptureReplay:
                         "url", "date", "datetime-local", "month", "time", "week"}
 
     def _focus_click(self, edge, state):
-        """True for a recorded click on a text field (focus, not an action)."""
+        """True for a recorded click that only focuses an editable field.
+
+        Matches the simulator, which ignores clicks on text inputs, textareas,
+        selects and contenteditable. The real element is resolved from the
+        recorded HTML so a submit button (an <input type=submit> reached by a
+        deep selector) is never mistaken for a text field.
+        """
         if edge.get("kind") != "click":
             return False
         tag = str(edge.get("tag") or "").lower()
         if tag in {"textarea", "select"}:
             return True
-        if tag != "input":
-            return False
         selector = str(edge.get("selector") or "")
-        match = re.fullmatch(r"#([A-Za-z][\w-]*)", selector)
-        if not match:
-            return not re.search(r"submit|button|image|reset", selector, re.I)
+        if not selector or selector in {"body", "html", ":root"}:
+            return False
         filename = self.steps[state].get("html") or f"step-{state:03d}.html"
         try:
             raw = (self.directory / filename).read_text(encoding="utf-8", errors="replace")
         except OSError:
             return False
-        tag_match = re.search(r"<input\b[^>]*\bid=[\"']?" + re.escape(match.group(1))
-                              + r"[\"'\s>][^>]*>", raw, re.I)
-        if not tag_match:
+        node = select_one(raw, selector)
+        if node is None:
             return False
-        kind = re.search(r"\btype=[\"']?([\w-]*)", tag_match.group(0), re.I)
-        return (kind.group(1).lower() if kind else "") in self.TEXT_INPUT_TYPES
+        if node.tag in {"textarea", "select"}:
+            return True
+        if node.tag != "input":
+            return node.attrs.get("contenteditable", "false").lower() not in {"false", ""} \
+                if "contenteditable" in node.attrs else False
+        input_type = (node.attrs.get("type") or "text").lower()
+        return input_type in self.TEXT_INPUT_TYPES
+
+    def settled(self, index):
+        """Follow same-URL settle frames to the finished screen of a state.
+
+        The screen a verified click leads to is shown in its loaded form, the
+        one that holds the next action, not the transient loading frame.
+        """
+        seen = set()
+        while index in self._settle_next and index not in seen and len(seen) < 64:
+            seen.add(index)
+            index = self._settle_next[index]
+        return index
 
     def display_url(self, index):
         """The recorded URL of a state exactly as the original site showed it."""
