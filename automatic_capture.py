@@ -13,6 +13,7 @@ import mimetypes
 from pathlib import Path
 import queue
 import re
+import shutil
 import threading
 import time
 from urllib.parse import urlsplit
@@ -541,6 +542,23 @@ def command_reader(commands):
             break
 
 
+def discard_recording(out):
+    """Delete a recording folder that produced nothing usable, and its parent
+    site folder if that leaves it empty. Only ever removes inside recordings/."""
+    out = Path(out)
+    recordings_root = (ROOT / "recordings").resolve()
+    try:
+        resolved = out.resolve()
+        if recordings_root not in resolved.parents:
+            return
+        shutil.rmtree(out, ignore_errors=True)
+        parent = out.parent
+        if parent.resolve() != recordings_root and parent.is_dir() and not any(parent.iterdir()):
+            parent.rmdir()
+    except OSError:
+        pass
+
+
 def main():
     parser = argparse.ArgumentParser(description="Auto-record page transitions, HAR and static assets")
     parser.add_argument("--url", required=True)
@@ -631,13 +649,10 @@ def main():
                 print("Do not disable TLS verification for a security experiment.")
             else:
                 print(f"Initial page navigation failed: {error_code}")
-            (out / "capture_failure.json").write_text(
-                json.dumps({"kind": "navigation_blocked", "code": error_code,
-                            "recording_created": False}, indent=2), encoding="utf-8"
-            )
             context.close()
             browser.close()
-            raw_har.unlink(missing_ok=True)
+            discard_recording(out)
+            print("Removed the empty recording folder.")
             raise SystemExit(2) from None
         recorder.snapshot("initial")
         try:
@@ -667,6 +682,11 @@ def main():
             steps, transitions = recorder.finish()
             context.close()  # Flush raw HAR.
             browser.close()
+    if not steps:
+        raw_har.unlink(missing_ok=True)
+        discard_recording(out)
+        print("No screens were captured; removed the empty recording folder.")
+        raise SystemExit(2)
     try:
         count = sanitize_har(raw_har, out / "trace.har")
     finally:
