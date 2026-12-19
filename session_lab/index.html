@@ -27,7 +27,11 @@
       <div id="sites"></div>
       <div class="section-head">
         <h2>Sessions</h2>
-        <button id="clear-all" type="button" class="danger" hidden>Clear all sessions</button>
+        <div class="actions">
+          <button id="export-csv" type="button" class="export" hidden>Export CSV</button>
+          <button id="export-json" type="button" class="export" hidden>Export JSON</button>
+          <button id="clear-all" type="button" class="danger" hidden>Clear all sessions</button>
+        </div>
       </div>
       <div id="runs"></div>
     </section>
@@ -41,7 +45,11 @@
       </p>
       <div class="section-head">
         <span></span>
-        <button id="clear-all-results" type="button" class="danger" hidden>Clear all sessions</button>
+        <div class="actions">
+          <button id="export-csv-results" type="button" class="export" hidden>Export CSV</button>
+          <button id="export-json-results" type="button" class="export" hidden>Export JSON</button>
+          <button id="clear-all-results" type="button" class="danger" hidden>Clear all sessions</button>
+        </div>
       </div>
       <div id="result-sites"></div>
     </section>

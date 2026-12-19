@@ -11,6 +11,9 @@ h1, h2 { letter-spacing: -0.03em; margin: 0 0 18px; }
 h2 { margin-top: 44px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 44px; }
 .section-head h2 { margin: 0; }
+.section-head .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button.export { background: #fff; color: #155da1; border: 1px solid #b9d0e8; padding: 8px 14px; font-size: 14px; }
+button.export:hover { background: #eef5fc; }
 button.danger { background: #fff; color: #a52f21; border: 1px solid #e3b7b0; padding: 8px 14px; font-size: 14px; }
 button.danger:hover { background: #fcecea; }
 button.del { background: none; border: 1px solid #d9c2be; color: #a52f21; border-radius: 7px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
