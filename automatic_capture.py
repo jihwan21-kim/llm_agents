@@ -19,7 +19,7 @@ import time
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout, Error as PlaywrightError
-from record_site import ROOT, sanitize_har
+from record_site import ROOT, sanitize_har, read_json_lenient
 from navigation_analysis import analyze_recording
 from session_lab import lab as session_lab
 
@@ -199,7 +199,7 @@ SNAPSHOT_JS = r"""
 
 def export_static_assets(har_path, output):
     """Also unpack CSS/images/fonts into inspectable files, with a manifest."""
-    data = json.loads(Path(har_path).read_text(encoding="utf-8"))
+    data = read_json_lenient(har_path)
     folder = Path(output) / "assets"
     manifest = []
     for item in data.get("log", {}).get("entries", []):
@@ -774,11 +774,27 @@ def main():
                 print("Fingerprint masking was already on, so this kit cloaks on more "
                       "signals, or the URL needs a specific referrer/token to serve the page.")
         raise SystemExit(2)
+    # Finalizing must not lose a recording the user asked to save by pressing q.
+    # The HTML snapshots, transitions and session labels are the recording; the
+    # sanitized HAR and the unpacked asset folder are extras for replay/audit.
+    # If either HAR step fails, warn and keep everything else. On a sanitize
+    # failure the raw HAR is still removed (it holds headers/cookies that must
+    # never be retained), so replay just loses network-served assets.
+    count = 0
     try:
         count = sanitize_har(raw_har, out / "trace.har")
+    except Exception as exc:
+        print(f"HAR sanitize failed ({exc!r}); saving the recording without a "
+              "network trace. The raw capture is discarded for privacy.")
     finally:
         raw_har.unlink(missing_ok=True)
-    assets = export_static_assets(out / "trace.har", out)
+    assets = 0
+    if (out / "trace.har").exists():
+        try:
+            assets = export_static_assets(out / "trace.har", out)
+        except Exception as exc:
+            print(f"Static-asset export failed ({exc!r}); the recording is saved "
+                  "and replay still reads assets from trace.har.")
     bundle = {
         "version": 2, "app": args.app, "id": run_id, "name": args.name,
         "startUrl": args.url, "steps": steps, "transitions": transitions,

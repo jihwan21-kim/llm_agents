@@ -81,6 +81,48 @@ class IsolatedLab(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
 
 
+class RobustHarAndSaveTests(unittest.TestCase):
+    def test_chunked_reader_round_trips_large_json(self):
+        from record_site import read_json_lenient
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "big.json"
+            payload = {"items": ["x" * 1000 for _ in range(3000)]}
+            f.write_text(json.dumps(payload), encoding="utf-8")
+            self.assertEqual(read_json_lenient(f), payload)
+
+    def test_sanitize_uses_lenient_reader_and_strips_sensitive(self):
+        from record_site import sanitize_har, read_json_lenient
+        with tempfile.TemporaryDirectory() as t:
+            raw = Path(t) / "raw.har"; clean = Path(t) / "trace.har"
+            raw.write_text(json.dumps({"log": {"pages": [{"title": "secret"}], "entries": [
+                {"request": {"method": "GET", "url": "https://x/a.css",
+                             "headers": [{"n": "Cookie"}], "cookies": [{"c": 1}]},
+                 "response": {"headers": [{"h": 1}], "cookies": [{"c": 1}],
+                              "content": {"mimeType": "text/css", "text": "b{}"}}},
+                {"request": {"method": "POST", "url": "https://x/submit"},
+                 "response": {"content": {"text": "pw"}}}]}}), encoding="utf-8")
+            kept = sanitize_har(raw, clean)
+            self.assertEqual(kept, 1)
+            data = read_json_lenient(clean)
+            self.assertEqual(data["log"]["pages"], [])
+            entries = data["log"]["entries"]
+            self.assertEqual([e["request"]["method"] for e in entries], ["GET"])
+            self.assertEqual(entries[0]["request"]["headers"], [])
+            self.assertEqual(entries[0]["request"]["cookies"], [])
+
+    def test_replay_tolerates_a_missing_trace_har(self):
+        from capture_replay import CaptureReplay
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"; f.mkdir()
+            a = "https://g.test/p.html"
+            (f / "bundle.json").write_text(json.dumps(
+                {"startUrl": a, "steps": [{"url": a, "html": "s0.html"}],
+                 "transitions": []}), encoding="utf-8")
+            (f / "s0.html").write_text("<html><body>hi</body></html>", encoding="utf-8")
+            cap = CaptureReplay(f)
+            self.assertEqual(cap.respond("GET", "/p.html")[0], 200)
+
+
 class LabelAndFlowTests(IsolatedLab):
     def test_labels_round_trip_without_touching_bundle(self):
         folder = make_recording(self.root / "rec")

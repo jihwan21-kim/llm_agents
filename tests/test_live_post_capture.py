@@ -49,8 +49,14 @@ class LivePostCaptureTests(unittest.TestCase):
     def test_live_posts_are_not_retained_in_har(self):
         # HAR sanitizer must still discard POST and authentication metadata
         # even if the capture browser has been allowed to send POST.
+        import time
+        reader = isolated_function(
+            ROOT / "record_site.py", "read_json_lenient",
+            {"json": json, "Path": Path, "time": time}
+        )
         sanitize = isolated_function(
-            ROOT / "record_site.py", "sanitize_har", {"json": json}
+            ROOT / "record_site.py", "sanitize_har",
+            {"json": json, "read_json_lenient": reader}
         )
         with tempfile.TemporaryDirectory() as tmp:
             raw, clean = Path(tmp) / "raw.har", Path(tmp) / "trace.har"
