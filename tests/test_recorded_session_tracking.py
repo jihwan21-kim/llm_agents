@@ -787,6 +787,35 @@ class DragGateFallbackTests(unittest.TestCase):
             self.assertIn('"to": 1', _h.unescape(page))  # the single nav edge is carried
 
 
+class DeadEndForwardSettleTests(unittest.TestCase):
+    def test_same_url_dead_end_forwards_to_actionable_duplicate(self):
+        import json as _json, tempfile as _tf
+        from pathlib import Path as _P
+        from capture_replay import CaptureReplay
+        with _tf.TemporaryDirectory() as tmp:
+            f = _P(tmp) / "r"; f.mkdir()
+            a = "https://gate.test/x.html"; d = "https://redir.test/"; z = "https://shop.test/checkout"
+            steps = [{"url": a, "html": "s0.html"}, {"url": d, "html": "s1.html"},
+                     {"url": d, "html": "s2.html"}, {"url": z, "html": "s3.html"}]
+            # A redirector captured as two same-URL frames: only the second
+            # (step 2) carries the outbound click. Step 1 is a dead end.
+            trans = [{"from": 0, "to": 1, "selector": "body>div", "kind": "click",
+                      "outcome": "changed", "observed": True},
+                     {"from": 2, "to": 3, "selector": "body>a", "kind": "click",
+                      "outcome": "changed", "observed": True}]
+            (f / "bundle.json").write_text(_json.dumps(
+                {"startUrl": a, "steps": steps, "transitions": trans}), encoding="utf-8")
+            for i in range(4):
+                (f / f"s{i}.html").write_text(
+                    "<html><body><div>x</div><a href='#'>go</a></body></html>", encoding="utf-8")
+            (f / "trace.har").write_text(_json.dumps({"log": {"entries": []}}), encoding="utf-8")
+            cap = CaptureReplay(f, clean_urls=True)
+            # Landing on the dead-end frame resolves forward to the actionable one.
+            self.assertEqual(cap.settled(1), 2)
+            # A frame that already has an outbound action is left untouched.
+            self.assertEqual(cap.settled(2), 2)
+
+
 class WaitPageAutoRedirectTests(IsolatedLab):
     def test_observed_browser_navigation_is_authorized_as_auto_navigation(self):
         import json as _json
