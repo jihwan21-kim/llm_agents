@@ -688,6 +688,53 @@ class UsableScreenFilterTests(unittest.TestCase):
                           if urlsplit(s.get("url") or "").scheme in {"http", "https"}])
 
 
+class SanitizerBaseAndSvgTests(unittest.TestCase):
+    def test_base_tag_does_not_strip_the_rest_of_the_page(self):
+        from capture_replay import SnapshotSanitizer
+        html_in = ('<!doctype html><html><head><base href="/x/">'
+                   '<link rel="stylesheet" href="/x/a.css">'
+                   '</head><body><h1>Hello</h1>'
+                   '<img src="/x/logo.svg"><form><input id="e"></form></body></html>')
+        urls = {"https://s.test/x/a.css": "/__mock_capture/assets/css1",
+                "https://s.test/x/logo.svg": "/__mock_capture/assets/svg1"}
+        parser = SnapshotSanitizer("https://s.test/x/", urls)
+        parser.feed(html_in)
+        parser.close()
+        out = "".join(parser.result)
+        self.assertNotIn("<base", out)          # base removed
+        self.assertIn("Hello", out)             # body survives
+        self.assertIn("/__mock_capture/assets/css1", out)  # stylesheet rewritten
+        self.assertIn("/__mock_capture/assets/svg1", out)  # img rewritten
+        self.assertIn('id="e"', out)            # form survives
+
+    def test_svg_images_are_served_but_active_types_are_not(self):
+        import json as _json, base64 as _b64, tempfile as _tf
+        from pathlib import Path as _P
+        from capture_replay import CaptureReplay
+        with _tf.TemporaryDirectory() as tmp:
+            folder = _P(tmp) / "rec"
+            folder.mkdir()
+            url = "https://s.test/"
+            (folder / "bundle.json").write_text(_json.dumps({
+                "startUrl": url, "steps": [{"url": url, "html": "step-000.html"}]}),
+                encoding="utf-8")
+            (folder / "step-000.html").write_text(
+                "<html><body><img src='/logo.svg'></body></html>", encoding="utf-8")
+            def entry(path, mime, text):
+                return {"request": {"method": "GET", "url": "https://s.test" + path},
+                        "response": {"content": {"mimeType": mime, "text": text}}}
+            (folder / "trace.har").write_text(_json.dumps({"log": {"entries": [
+                entry("/logo.svg", "image/svg+xml", "<svg xmlns='http://www.w3.org/2000/svg'></svg>"),
+                entry("/data.xml", "application/xml", "<root/>"),
+            ]}}), encoding="utf-8")
+            capture = CaptureReplay(folder)
+            svg = [t for u, t in capture.urls.items() if "logo.svg" in u]
+            self.assertEqual(len(svg), 1)  # svg served
+            self.assertFalse([u for u in capture.urls if "data.xml" in u])  # xml not served
+            status, body, mime = capture.respond("GET", svg[0])
+            self.assertEqual((status, mime), (200, "image/svg+xml"))
+
+
 class DiscardFailedRecordingTests(unittest.TestCase):
     def test_discard_removes_folder_and_empty_site_but_nothing_outside(self):
         import automatic_capture
