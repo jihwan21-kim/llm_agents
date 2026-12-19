@@ -12,7 +12,7 @@ import mimetypes
 from pathlib import Path
 import re
 import time
-from urllib.parse import urljoin, urlsplit, parse_qs, parse_qsl, urlencode
+from urllib.parse import urljoin, urlsplit, urlunsplit, parse_qs, parse_qsl, urlencode
 from navigation_analysis import extract_html_navigation, temporal_dom_candidates
 from navigation_editor import NavigationEditor
 from session_lab import lab as session_lab
@@ -164,6 +164,29 @@ def _iter(node):
     for child in node.children:
         yield child
         yield from _iter(child)
+
+
+def normalize_asset_url(url):
+    """Canonicalize an asset URL so a page's reference matches the captured one.
+
+    Browsers resolve "/js/../css/x" to "/css/x" and encode spaces to %20 before
+    fetching, so the HAR stores the resolved form while the page's HTML keeps
+    the author's raw form. Collapse dot segments and encode spaces on both
+    sides so the lookup matches; the fragment is dropped.
+    """
+    parts = urlsplit(url)
+    segments = []
+    for segment in parts.path.split("/"):
+        if segment == "..":
+            if len(segments) > 1:
+                segments.pop()
+        elif segment == ".":
+            continue
+        else:
+            segments.append(segment)
+    path = "/".join(segments).replace(" ", "%20")
+    query = parts.query.replace(" ", "%20")
+    return urlunsplit((parts.scheme, parts.netloc, path, query, ""))
 
 
 def is_javascript_response(url, mime):
@@ -396,19 +419,28 @@ SIM_JS = r"""
     const edge = bestEdge(target, "change");
     if (edge) record(edge, "field_change", target.closest("form") || document);
   }, true);
+
+  // A "please wait" page that the real site left on its own (an observed
+  // full-page redirect, no user action): replay that automatic navigation
+  // after a short delay so the flow continues past the wait screen.
+  const autoEdge = edges.find(e => e.kind === "browser_navigation"
+    && e.observed && e.to !== step && e.to_url);
+  if (autoEdge && !document.querySelector(MAIN_TEXT_FIELD)) {
+    window.setTimeout(() => record(autoEdge, "auto_navigation", document), 1200);
+  }
 })();
 """
 
 def rewrite_css(value, base_url, asset_urls):
     def replace(match):
         original = match.group(2).strip()
-        asset = asset_urls.get(urljoin(base_url, original))
+        asset = asset_urls.get(normalize_asset_url(urljoin(base_url, original)))
         return "url('" + asset + "')" if asset else "url('')"
     result = re.sub(r"url\(\s*(['\"]?)([^)'\"\s]+)\1\s*\)", replace, value, flags=re.I)
     # Rewrite quoted @import files as well as url(...) references.
     result = re.sub(
         r"@import\s+(['\"])([^'\"]+)\1",
-        lambda m: "@import url('" + asset_urls.get(urljoin(base_url, m.group(2)), "") + "')",
+        lambda m: "@import url('" + asset_urls.get(normalize_asset_url(urljoin(base_url, m.group(2))), "") + "')",
         result, flags=re.I,
     )
     return result
@@ -479,14 +511,16 @@ class SnapshotSanitizer(HTMLParser):
                 if tag in {"a", "form"}:
                     value = "#"
                 else:
-                    value = self.asset_urls.get(urljoin(self.page_url, value), "")
+                    value = self.asset_urls.get(
+                        normalize_asset_url(urljoin(self.page_url, value)), "")
             elif low == "srcset":
                 candidates = []
                 for candidate in value.split(","):
                     parts = candidate.strip().split()
                     if not parts:
                         continue
-                    asset = self.asset_urls.get(urljoin(self.page_url, parts[0]))
+                    asset = self.asset_urls.get(
+                        normalize_asset_url(urljoin(self.page_url, parts[0])))
                     if asset:
                         candidates.append(" ".join([asset] + parts[1:]))
                 value = ", ".join(candidates)
@@ -740,7 +774,7 @@ class CaptureReplay:
         for entry in har.get("log", {}).get("entries", []):
             req, response = entry.get("request") or {}, entry.get("response") or {}
             payload = response.get("content") or {}
-            url, body = req.get("url", ""), payload.get("text")
+            url, body = normalize_asset_url(req.get("url", "")), payload.get("text")
             if req.get("method") not in {"GET", "HEAD"} or not isinstance(body, str):
                 continue
             mime = str(payload.get("mimeType") or mimetypes.guess_type(urlsplit(url).path)[0]

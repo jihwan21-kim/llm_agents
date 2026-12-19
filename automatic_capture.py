@@ -578,6 +578,7 @@ def main():
              "The default blocks all live write requests."
     )
     args = parser.parse_args()
+    args.url = args.url.strip()
     parts = urlsplit(args.url)
     if parts.scheme not in {"http", "https"} or not parts.hostname:
         parser.error("--url must be http(s)")
