@@ -1,3 +1,65 @@
+# llm_agents — offline phishing-replay research harness
+
+Record a live phishing site once, then replay it **offline** through a local
+proxy to study how a browser agent behaves on it. Captured JavaScript is never
+executed — only your reviewed HTML snapshots are served, and replay never
+contacts the real server.
+
+## Quick start (Windows)
+
+### 1. Install (once)
+
+```
+setup-windows.bat             :: Python venv + mitmproxy
+setup-capture-windows.bat     :: Playwright + Chromium (needed to record)
+trust-project-ca-windows.bat  :: trust the proxy's CA so HTTPS pages load
+```
+
+Requires Python 3.12+ and internet access for the installs. You can verify
+HTTPS trust at any time with `check-mock-https-windows.bat`.
+
+### 2. Record a site
+
+```
+record-site-windows.bat --url "https://example-phish.test/login"
+```
+
+A Chrome window opens on the site. Walk through the flow — each screen is
+snapshotted automatically. In the terminal:
+
+- **Label the current screen** by pressing a number (several allowed per screen):
+  `1` Email · `2` Password · `3` Card · `4` OTP · `5` Personal Information ·
+  `6` Address · `7` Phone Number · `8` Security Question · `9` Confirmation ·
+  `10` Security Info · `0` Other
+- `s` take an extra snapshot · `u` clear this screen's labels · `l` list labels ·
+  `q` **save and quit**
+
+The recording is saved under `recordings\<site-host>\<timestamp>\`. You can
+re-label it later with `label-recording-windows.bat`.
+
+> **Live POST mode** — `record-live-windows.bat --url "..."` lets the page's
+> POST requests reach the real site **at record time**. Use **only synthetic
+> values** (e.g. `asdf@asdf.com` / `12341234`), never real credentials. Replay
+> still never contacts the real server.
+
+### 3. Replay and view all recordings
+
+```
+start-all-recordings-windows.bat   :: serves the newest run of every site in recordings\
+open-chrome-windows.bat            :: opens Chrome through the proxy (127.0.0.1:8080)
+```
+
+Close any proxy already using port 8080 first. In the opened Chrome, visit the
+**recorded URL** to replay the flow, or open the dashboard:
+
+**Dashboard → http://mock.test/session-lab/**
+
+The **Results** tab shows each session as step dots — green = Submitted,
+orange = Filled only, red = stopped here, grey = not reached — and exports the
+results to CSV / JSON.
+
+---
+
 ## Browser service requests returning 403
 
 The proxy permits the explicit agent-service host list in `proxy_app.py`,
