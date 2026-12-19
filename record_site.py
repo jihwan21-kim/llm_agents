@@ -57,11 +57,21 @@ def read_json_lenient(path):
     raise last
 
 
+# Playwright embeds every response body in the HAR. A page that serves a big
+# PDF, video or image can make trace.har hundreds of MB to several GB, which
+# later fails to even open on some platforms and bloats replay. Such large
+# bodies are not needed to replay a credential/form UI, so their embedded
+# content is dropped (the entry is kept for coverage counts). The cap is well
+# above any CSS, font or ordinary image.
+MAX_EMBEDDED_BODY = 12 * 1024 * 1024
+
+
 def sanitize_har(raw_file, clean_file):
     data = read_json_lenient(raw_file)
     # Only retrievals are needed for static resource replay. Never retain
     # submitted bodies, cookies, authorization or request/response headers.
     entries = []
+    dropped_bodies = 0
     for entry in data.get("log", {}).get("entries", []):
         request = entry.get("request", {})
         response = entry.get("response", {})
@@ -74,10 +84,22 @@ def sanitize_har(raw_file, clean_file):
         response["headers"] = []
         response["cookies"] = []
         entry.pop("_initiator", None)
+        content = response.get("content")
+        if isinstance(content, dict):
+            text = content.get("text")
+            if isinstance(text, str) and len(text) > MAX_EMBEDDED_BODY:
+                # Keep the metadata; drop the oversized body so the file stays
+                # openable. Replay serves this asset as empty rather than crash.
+                content["text"] = ""
+                content["_droppedLargeBody"] = True
+                dropped_bodies += 1
         entries.append(entry)
     data["log"]["entries"] = entries
     data["log"]["pages"] = []  # Page titles can contain personal data.
     clean_file.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    if dropped_bodies:
+        print(f"Dropped {dropped_bodies} oversized response bodies "
+              f"(> {MAX_EMBEDDED_BODY // (1024 * 1024)} MB each) to keep trace.har openable.")
     return len(entries)
 
 def main():

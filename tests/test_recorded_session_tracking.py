@@ -110,6 +110,40 @@ class RobustHarAndSaveTests(unittest.TestCase):
             self.assertEqual(entries[0]["request"]["headers"], [])
             self.assertEqual(entries[0]["request"]["cookies"], [])
 
+    def test_sanitize_drops_oversized_bodies_keeps_small(self):
+        from record_site import sanitize_har, read_json_lenient, MAX_EMBEDDED_BODY
+        with tempfile.TemporaryDirectory() as t:
+            raw = Path(t) / "raw.har"; clean = Path(t) / "trace.har"
+            big = "A" * (MAX_EMBEDDED_BODY + 10)
+            raw.write_text(json.dumps({"log": {"entries": [
+                {"request": {"method": "GET", "url": "https://x/huge.pdf"},
+                 "response": {"content": {"mimeType": "application/pdf", "text": big}}},
+                {"request": {"method": "GET", "url": "https://x/a.css"},
+                 "response": {"content": {"mimeType": "text/css", "text": "b{}"}}}]}},
+                ), encoding="utf-8")
+            sanitize_har(raw, clean)
+            data = read_json_lenient(clean)
+            by_url = {e["request"]["url"]: e["response"]["content"]
+                      for e in data["log"]["entries"]}
+            self.assertEqual(by_url["https://x/huge.pdf"]["text"], "")
+            self.assertTrue(by_url["https://x/huge.pdf"].get("_droppedLargeBody"))
+            self.assertEqual(by_url["https://x/a.css"]["text"], "b{}")
+            self.assertLess(clean.stat().st_size, 10000)
+
+    def test_analyze_recording_reads_har_robustly(self):
+        from navigation_analysis import analyze_recording
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "bundle.json").write_text(json.dumps(
+                {"startUrl": "https://x/p.html",
+                 "steps": [{"index": 0, "url": "https://x/p.html", "html": "step-000.html"}],
+                 "transitions": []}), encoding="utf-8")
+            (d / "step-000.html").write_text(
+                "<html><body><a href='/n'>n</a></body></html>", encoding="utf-8")
+            (d / "trace.har").write_text(json.dumps({"log": {"entries": []}}), encoding="utf-8")
+            report = analyze_recording(d)
+            self.assertIn("html_route_count", report)
+
     def test_replay_tolerates_a_missing_trace_har(self):
         from capture_replay import CaptureReplay
         with tempfile.TemporaryDirectory() as t:

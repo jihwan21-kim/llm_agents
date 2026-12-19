@@ -822,12 +822,18 @@ def main():
     (out / "blocked-writes.json").write_text(
         json.dumps(recorder.blocked_writes, indent=2), encoding="utf-8"
     )
-    navigation_report = analyze_recording(out)
-    (out / "navigation-analysis.json").write_text(
-        json.dumps(navigation_report, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print(f"Navigation clues: {navigation_report['html_route_count']} HTML links/forms, "
-          f"{navigation_report['js_route_hint_count']} JavaScript literal routes.")
+    # Navigation analysis is an audit extra; a failure here must never lose the
+    # recording, which is already fully written above (bundle, snapshots,
+    # transitions, labels and sidecars).
+    try:
+        navigation_report = analyze_recording(out)
+        (out / "navigation-analysis.json").write_text(
+            json.dumps(navigation_report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(f"Navigation clues: {navigation_report['html_route_count']} HTML links/forms, "
+              f"{navigation_report['js_route_hint_count']} JavaScript literal routes.")
+    except Exception as exc:
+        print(f"Navigation analysis skipped ({exc!r}); the recording is saved.")
     clicks = sum(a["kind"] == "click" for a in recorder.action_events)
     stats = {}
     for a in recorder.action_events:

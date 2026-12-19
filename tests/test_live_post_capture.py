@@ -56,7 +56,8 @@ class LivePostCaptureTests(unittest.TestCase):
         )
         sanitize = isolated_function(
             ROOT / "record_site.py", "sanitize_har",
-            {"json": json, "read_json_lenient": reader}
+            {"json": json, "read_json_lenient": reader,
+             "MAX_EMBEDDED_BODY": 12 * 1024 * 1024}
         )
         with tempfile.TemporaryDirectory() as tmp:
             raw, clean = Path(tmp) / "raw.har", Path(tmp) / "trace.har"
