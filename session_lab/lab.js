@@ -52,6 +52,18 @@ async function clearSessions(body) {
   forceRefresh = true;
 }
 
+async function deleteRecording(item) {
+  const name = item.site + (item.run ? " / " + item.run : "");
+  if (!confirm(`Delete the recording folder "${name}" from disk? This cannot be undone.`))
+    return;
+  await request("/api/recordings/delete", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({path: item.path})
+  });
+  forceRefresh = true;
+}
+
 async function deleteRuns(runs, label) {
   if (label && !confirm(label)) return;
   // One request per run keeps each body tiny and within the size limit.
@@ -153,6 +165,7 @@ function recordingRow(item) {
     state.append(node("span", "Not loaded by this proxy"));
   }
   if (item.note) state.append(node("small", item.note, "note"));
+  state.append(delButton("Delete recording", () => deleteRecording(item)));
   row.append(name, detail, state);
   return row;
 }

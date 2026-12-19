@@ -69,3 +69,12 @@ row with a count (e.g. ×3); expand it to see each run. This applies to both
 the Sessions tab and the Results tab. Each group, each single run, each site
 (Results) and a "Clear all sessions" button can delete records. Deletion
 removes rows from sessions.sqlite3 only; recordings and labels are untouched.
+
+## Deleting recordings
+
+Each recording in the dashboard's Recordings list has a **Delete recording**
+button that removes its folder from `recordings/` on disk (after a confirm).
+The path is validated to stay strictly inside `recordings/` — nothing outside
+it can be removed — and an emptied site folder is cleaned up. Deleting a
+recording the running proxy is serving is fine; it keeps serving from memory
+until the proxy restarts.
