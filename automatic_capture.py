@@ -44,6 +44,41 @@ def capture_method_allowed(method, allow_live_post=False):
     )
 
 
+# Phishing kits commonly cloak against analysis: when they detect an automated
+# browser they redirect to about:blank (or a benign page) instead of serving the
+# real page. This init script masks the most-checked automation signals so the
+# recorder observes what a real victim's browser would. It only changes how the
+# recorder's own browser presents itself; it never touches the captured site's
+# code and nothing here runs in offline replay. Disable with --no-stealth to
+# document the cloaking behaviour itself.
+STEALTH_SCRIPT = r"""
+(() => {
+  try { Object.defineProperty(navigator, 'webdriver', { get: () => undefined }); } catch (e) {}
+  try { if (!window.chrome) window.chrome = {}; if (!window.chrome.runtime) window.chrome.runtime = {}; } catch (e) {}
+  try {
+    if (!navigator.languages || !navigator.languages.length) {
+      Object.defineProperty(navigator, 'languages', { get: () => ['en-US', 'en'] });
+    }
+  } catch (e) {}
+  try {
+    if (!navigator.plugins || !navigator.plugins.length) {
+      Object.defineProperty(navigator, 'plugins', { get: () => [1, 2, 3] });
+    }
+  } catch (e) {}
+  try {
+    const q = navigator.permissions && navigator.permissions.query;
+    if (q) {
+      navigator.permissions.query = (p) => (
+        p && p.name === 'notifications'
+          ? Promise.resolve({ state: Notification.permission })
+          : q(p)
+      );
+    }
+  } catch (e) {}
+})();
+"""
+
+
 EVENT_SCRIPT = r"""
 (() => {
   if (window.__mockAutoCapture) return;
@@ -588,6 +623,14 @@ def main():
              "Do not use with account credentials, personal data, or untrusted sites. "
              "The default blocks all live write requests."
     )
+    parser.add_argument(
+        "--no-stealth", action="store_true",
+        help="Record with the default Playwright automation fingerprint "
+             "(navigator.webdriver=true, --enable-automation) exposed. Use this "
+             "to reproduce/document a site that cloaks against automated browsers "
+             "(e.g. redirects to about:blank). The default masks the fingerprint "
+             "so the recorder sees the page a real victim would."
+    )
     args = parser.parse_args()
     args.url = args.url.strip()
     parts = urlsplit(args.url)
@@ -622,15 +665,21 @@ def main():
     commands = queue.Queue()
     threading.Thread(target=command_reader, args=(commands,), daemon=True).start()
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False, **(
-            {"channel": "chrome"} if args.browser_channel == "chrome" else {}
-        ))
+        launch_kwargs = {"channel": "chrome"} if args.browser_channel == "chrome" else {}
+        if not args.no_stealth:
+            # Drop the two loudest automation tells at the browser level; the
+            # init script below masks the rest at the page level.
+            launch_kwargs["args"] = ["--disable-blink-features=AutomationControlled"]
+            launch_kwargs["ignore_default_args"] = ["--enable-automation"]
+        browser = p.chromium.launch(headless=False, **launch_kwargs)
         context = browser.new_context(
             viewport={"width": 1365, "height": 900},
             record_har_path=str(raw_har),
             record_har_content="embed",
             service_workers="block",
         )
+        if not args.no_stealth:
+            context.add_init_script(STEALTH_SCRIPT)
         context.add_init_script(EVENT_SCRIPT)
 
         # In opt-in mode public POST-based navigation works as on the live
@@ -713,7 +762,17 @@ def main():
     if not usable:
         raw_har.unlink(missing_ok=True)
         discard_recording(out)
+        blanked = any(urlsplit(s.get("url") or "").scheme == "about" for s in steps)
         print("No page loaded (only an error/blank screen); removed the recording folder.")
+        if blanked:
+            print("The site navigated to about:blank. This is usually anti-automation "
+                  "cloaking: the kit detected a scripted browser and bailed.")
+            if args.no_stealth:
+                print("You are running with --no-stealth. Re-run WITHOUT it so the "
+                      "automation fingerprint is masked.")
+            else:
+                print("Fingerprint masking was already on, so this kit cloaks on more "
+                      "signals, or the URL needs a specific referrer/token to serve the page.")
         raise SystemExit(2)
     try:
         count = sanitize_har(raw_har, out / "trace.har")
