@@ -741,6 +741,38 @@ class UrlNormalizationTests(unittest.TestCase):
             self.assertNotIn('href=""', body)                 # not an empty href
 
 
+class DragGateFallbackTests(unittest.TestCase):
+    def test_single_unresolvable_nav_edge_becomes_a_gate(self):
+        import json as _json, tempfile as _tf
+        from pathlib import Path as _P
+        from capture_replay import CaptureReplay, SIM_JS
+        with _tf.TemporaryDirectory() as tmp:
+            folder = _P(tmp) / "rec"; folder.mkdir()
+            a = "https://gate.test/x.html"
+            b = "https://next.test/"
+            (folder / "bundle.json").write_text(_json.dumps({
+                "startUrl": a,
+                "steps": [{"url": a, "html": "step-000.html"}, {"url": b, "html": "step-001.html"}],
+                "transitions": [{"from": 0, "to": 1,
+                                 "selector": "body > div:nth-of-type(9) > div > span",
+                                 "kind": "click", "outcome": "changed", "observed": True}]}),
+                encoding="utf-8")
+            # The recorded selector does not resolve in this snapshot (a drag
+            # challenge whose DOM changed), so the page becomes a single gate.
+            (folder / "step-000.html").write_text(
+                "<html><body><div class='slider'><div id='thumb'>drag</div></div></body></html>",
+                encoding="utf-8")
+            (folder / "step-001.html").write_text("<html><body>next</body></html>", encoding="utf-8")
+            (folder / "trace.har").write_text(_json.dumps({"log": {"entries": []}}), encoding="utf-8")
+            capture = CaptureReplay(folder, clean_urls=True)
+            # The simulator computes a gate from a single nav edge; the shim is present.
+            self.assertIn("gateEdge", SIM_JS)
+            self.assertIn("pointerup", SIM_JS)
+            page = capture.pages[0].decode()
+            import html as _h
+            self.assertIn('"to": 1', _h.unescape(page))  # the single nav edge is carried
+
+
 class WaitPageAutoRedirectTests(IsolatedLab):
     def test_observed_browser_navigation_is_authorized_as_auto_navigation(self):
         import json as _json

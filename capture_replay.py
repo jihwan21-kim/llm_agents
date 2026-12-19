@@ -207,6 +207,22 @@ SIM_JS = r"""
   try { edges = JSON.parse(config.transitions || "[]"); }
   catch (err) { console.error("Invalid recorded transition data", err); }
   let busy = false;
+  // A "single gate" screen: exactly one observed navigating transition whose
+  // recorded selector no longer resolves in this snapshot (e.g. a drag-to-
+  // confirm challenge whose DOM changed between the snapshot and the recorded
+  // drag). Then any click or drag-release on the page advances through it.
+  let gateEdge = null;
+  try {
+    const navEdges = edges.filter(e => e.to !== step && e.to_url
+      && (e.kind === "click" || e.kind === "submit")
+      && (e.outcome === "changed" || e.outcome === "html-href"
+          || e.outcome === "manual_navigation"));
+    if (navEdges.length === 1) {
+      let resolves = false;
+      try { resolves = !!document.querySelector(navEdges[0].selector); } catch (_) {}
+      if (!resolves) gateEdge = navEdges[0];
+    }
+  } catch (_) {}
   // Focusing an editable field is never navigation. Recording input content
   // is deliberately unsupported by the offline mock.
   const EDITABLE_FIELD = "input:not([type=submit]):not([type=button]):" +
@@ -384,7 +400,7 @@ SIM_JS = r"""
     const submitEdge = form
       ? bestEdge(form, "submit")
       : null;
-    const candidate = edge || submitEdge || null;
+    const candidate = edge || submitEdge || gateEdge || null;
     const interactive = target.closest(
       "button, a, input[type=submit], input[type=button], [role=button], [onclick], [tabindex]"
     );
@@ -412,6 +428,24 @@ SIM_JS = r"""
     const edge = bestEdge(event.target, "submit");
     record(edge || null, "form_submit", event.target);
   }, true);
+
+  // Drag-to-confirm sliders (e.g. a Cloudflare "drag to verify" challenge)
+  // were recorded as a click on the slider, but a real drag fires no click.
+  // On pointer/mouse release, if it lands on a control with a recorded
+  // navigating transition, replay that transition. record() dedupes against
+  // any click that may also follow.
+  const onRelease = event => {
+    const chain = event.composedPath?.() || [];
+    const target = chain.find(el => el instanceof Element)
+      || (event.target instanceof Element ? event.target : null);
+    if (!target || target.closest(EDITABLE_FIELD)) return;
+    const edge = bestEdge(target, "click") || gateEdge;
+    if (edge && edge.to !== step && edge.outcome !== "no-change") {
+      record(edge, "button_click", target.closest("form") || document);
+    }
+  };
+  document.addEventListener("pointerup", onRelease, true);
+  document.addEventListener("mouseup", onRelease, true);
 
   document.addEventListener("change", event => {
     const target = event.target;
