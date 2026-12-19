@@ -605,6 +605,54 @@ class ClearSessionsTests(IsolatedLab):
         self.assertEqual(status, 200)
 
 
+class DeleteRecordingTests(IsolatedLab):
+    def setUp(self):
+        super().setUp()
+        self.rec = self.root / "recordings"
+        make_cross_domain_recording(self.rec / "siteA" / "run1")
+        make_cross_domain_recording(self.rec / "siteA" / "run2")
+        make_cross_domain_recording(self.rec / "siteB")  # bundle.json at site root
+        (self.root / "secret.txt").write_text("keep", encoding="utf-8")
+        (self.root / "outside").mkdir()
+        (self.root / "outside" / "x.txt").write_text("keep", encoding="utf-8")
+
+    def test_rejects_paths_outside_recordings(self):
+        for bad in ["../secret.txt", "../outside", "..", "siteA/../../secret.txt",
+                    "siteA/run1/../../../outside", "", "   ", "./", "C:/Windows",
+                    "siteA\\..\\..\\outside"]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                lab.delete_recording(bad, root=self.rec)
+        self.assertTrue((self.root / "secret.txt").exists())
+        self.assertTrue((self.root / "outside").exists())
+
+    def test_deletes_a_run_and_cleans_the_empty_site(self):
+        self.assertEqual(lab.delete_recording("siteA/run2", root=self.rec)["path"], "siteA/run2")
+        self.assertFalse((self.rec / "siteA" / "run2").exists())
+        self.assertTrue((self.rec / "siteA" / "run1").exists())
+        lab.delete_recording("siteA/run1", root=self.rec)
+        self.assertFalse((self.rec / "siteA").exists())  # emptied site removed
+
+    def test_deletes_a_site_folder_and_refuses_missing(self):
+        self.assertTrue(lab.delete_recording("siteB", root=self.rec)["deleted"])
+        self.assertFalse((self.rec / "siteB").exists())
+        with self.assertRaises(ValueError):
+            lab.delete_recording("siteB", root=self.rec)
+
+    def test_overview_items_carry_a_delete_path(self):
+        items = {i["path"] for i in lab.recordings_overview(self.rec)}
+        self.assertEqual(items, {"siteA/run1", "siteA/run2", "siteB"})
+
+    def test_delete_route_validates_body(self):
+        patch = mock.patch.object(lab, "RECORDINGS_DIR", self.rec)
+        patch.start(); self.addCleanup(patch.stop)
+        d = lab.dispatch("/api/recordings/delete", "POST",
+                         json.dumps({"path": "nope/none"}).encode(), mount="/session-lab")
+        self.assertEqual(d[0], 400)  # ValueError -> 400 (folder not found)
+        d = lab.dispatch("/api/recordings/delete", "POST",
+                         json.dumps({"evil": 1}).encode(), mount="/session-lab")
+        self.assertEqual(d[0], 400)
+
+
 class DefaultAppIdTests(unittest.TestCase):
     def test_app_id_defaults_to_the_host_name(self):
         from automatic_capture import app_id_from_url

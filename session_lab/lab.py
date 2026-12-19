@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import secrets
+import shutil
 import sqlite3
 from urllib.parse import urlsplit
 
@@ -200,9 +201,11 @@ def recordings_overview(root=None):
                     flow.append(labels[index])
             key = str(run.resolve())
             served = SERVED.get(key)
+            rel = run.resolve().relative_to(root.resolve()).as_posix()
             result.append({
                 "site": app.name,
                 "run": run.name if run != app else "",
+                "path": rel,
                 "latest": position == 0,
                 "start_url": summary["start_url"],
                 "hosts": summary["hosts"],
@@ -414,6 +417,42 @@ def history():
         return list(runs.values())
 
 
+def delete_recording(rel, root=None):
+    """Delete one recording folder under recordings/, from disk.
+
+    The path is validated to resolve strictly inside recordings/, is not a
+    symlink, and is either a run (has bundle.json) or a site folder directly
+    under recordings/. Nothing outside recordings/ can ever be removed.
+    """
+    root = Path(root or RECORDINGS_DIR).resolve()
+    if not isinstance(rel, str) or not rel.strip():
+        raise ValueError("Invalid recording path")
+    parts = rel.replace("\\", "/").strip("/").split("/")
+    if any(part in ("", ".", "..") or ":" in part for part in parts):
+        raise ValueError("Invalid recording path")
+    target = root.joinpath(*parts)
+    if target.is_symlink():
+        raise ValueError("Refusing to delete a symlink")
+    resolved = target.resolve()
+    if resolved == root or root not in resolved.parents:
+        raise ValueError("Path is outside recordings/")
+    if not target.is_dir():
+        raise ValueError("Recording folder not found")
+    # Only a real recording run, or a site folder that holds runs.
+    is_run = (target / "bundle.json").is_file()
+    is_site = target.parent.resolve() == root
+    if not (is_run or is_site):
+        raise ValueError("Not a recording folder")
+    shutil.rmtree(target)
+    SERVED.pop(str(resolved), None)
+    SKIPPED.pop(str(resolved), None)
+    # Remove an emptied site folder so it stops showing as a bare entry.
+    parent = target.parent
+    if parent.resolve() != root and parent.is_dir() and not any(parent.iterdir()):
+        parent.rmdir()
+    return {"deleted": True, "path": resolved.relative_to(root).as_posix()}
+
+
 def clear_sessions(data):
     """Delete session records: one run (token), one site, or all of them.
 
@@ -454,6 +493,11 @@ def dispatch(path, method, body=None, mount=""):
             if path == "/api/clear":
                 initialize()
                 return json_response(200, clear_sessions(json.loads(body)))
+            if path == "/api/recordings/delete":
+                data = json.loads(body)
+                if not isinstance(data, dict) or data.keys() - {"path"}:
+                    return json_response(400, "Invalid delete request")
+                return json_response(200, delete_recording(data.get("path")))
             return json_response(400, "Unknown route")
         if path == "/api/recordings":
             return json_response(200, recordings_overview())
