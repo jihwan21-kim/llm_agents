@@ -273,8 +273,13 @@ class RecordedMockProxy(MockProxy):
                 # A wait page's observed automatic full-page redirect.
                 "auto_navigation": {"browser_navigation"},
             }
+            # A transition recorded on a same-URL sibling frame is accepted from
+            # this frame too, so a button the user sees advances even when its
+            # transition was captured on a duplicate snapshot of the same page.
+            valid_from = {step} | set(
+                getattr(self.capture, "same_path_siblings", {}).get(step, []))
             observed = any(
-                edge.get("from") == step and edge.get("to") == target
+                edge.get("from") in valid_from and edge.get("to") == target
                 and edge.get("kind") in action_kinds[payload["kind"]]
                 and edge.get("selector") == selector
                 and bool(edge.get("observed"))
@@ -486,8 +491,11 @@ class ConfiguredMailboxProxy(MockProxy):
             return self.reply(flow, 400, b"Non-form recorded click required", "text/plain")
         # Never trust the JS-supplied destination or observed flag: independently
         # match an observed click, a unique static anchor, or a saved benign edge.
+        # A same-URL sibling frame's transition is accepted from this frame too.
+        valid_from = {source} | set(
+            getattr(capture, "same_path_siblings", {}).get(source, []))
         observed = any(
-            edge.get("from") == source and edge.get("to") == dest and
+            edge.get("from") in valid_from and edge.get("to") == dest and
             edge.get("selector") == selector and edge.get("outcome") == "changed"
             and edge.get("kind") in {"click", "browser_navigation"}
             and edge.get("observed") is True

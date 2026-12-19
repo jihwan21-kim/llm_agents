@@ -992,6 +992,19 @@ class CaptureReplay:
         for i, st in enumerate(self.steps):
             parsed_step = urlsplit(st.get("url") or self.start_url)
             by_path.setdefault((parsed_step.netloc.lower(), parsed_step.path or "/"), []).append(i)
+        # A single page the user interacts with can be captured as several
+        # same-URL snapshots, with the button that advances recorded on a later
+        # frame (e.g. a scareware interstitial where the popup's "continue"
+        # button's transition landed on the second snapshot). Replay shows one
+        # frame, so that button would do nothing. Map each frame to its same-URL
+        # siblings so their observed transitions can also be offered. A sibling
+        # transition only fires if its target element is actually present in the
+        # shown frame and the user clicks it, so genuinely different same-URL
+        # states (an SPA whose next control is not yet rendered) are unaffected.
+        self.same_path_siblings = {}
+        for indices in by_path.values():
+            for i in indices:
+                self.same_path_siblings[i] = [j for j in indices if j != i]
         for index, step in enumerate(self.steps):
             filename = step.get("html") or ("step-" + str(index).zfill(3) + ".html")
             file = (self.directory / filename).resolve(strict=True)
@@ -1023,6 +1036,42 @@ class CaptureReplay:
                     "to_url": self.display_url(self.settled(destination)),
                     "outcome": transition.get("outcome"),
                 })
+            # Offer observed navigating transitions recorded on same-URL sibling
+            # frames, so a control the user sees on this page advances even when
+            # its transition was captured on a duplicate snapshot. Deduped by
+            # selector so this frame's own transitions always win.
+            own_selectors = {e["selector"] for e in edges}
+            for sibling in self.same_path_siblings.get(index, []):
+                for transition in self.transitions:
+                    if transition.get("from") != sibling:
+                        continue
+                    destination = transition.get("to")
+                    if (type(destination) is not int or destination >= len(self.steps)
+                            or destination < 0 or destination == index):
+                        continue
+                    if (transition.get("kind") not in {"click", "submit"}
+                            or not transition.get("observed")
+                            or transition.get("outcome") not in {
+                                "changed", "html-href", "manual_navigation"}):
+                        continue
+                    selector = str(transition.get("selector", ""))[:256]
+                    if not selector or selector in own_selectors:
+                        continue
+                    target_url = urlsplit(self.steps[destination].get("url") or self.start_url)
+                    if target_url.hostname not in self.hosts:
+                        continue
+                    own_selectors.add(selector)
+                    edges.append({
+                        "kind": transition.get("kind"),
+                        "selector": selector,
+                        "observed": bool(transition.get("observed")),
+                        "to": destination,
+                        "settled_to": self.settled(destination),
+                        "to_path": target_url.path or "/",
+                        "to_url": self.display_url(self.settled(destination)),
+                        "outcome": transition.get("outcome"),
+                        "sibling_from": sibling,
+                    })
             for hint in extract_html_navigation(raw_page, source):
                 if hint["kind"] != "anchor":
                     continue

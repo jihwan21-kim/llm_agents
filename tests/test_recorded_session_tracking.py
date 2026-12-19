@@ -81,6 +81,48 @@ class IsolatedLab(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
 
 
+class SiblingFrameTransitionTests(unittest.TestCase):
+    def test_same_url_sibling_button_advances(self):
+        from capture_replay import CaptureReplay
+        import html as _html, re
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"; f.mkdir()
+            chal = "https://chal.test/c.html"; pop = "https://pop.test/"; shop = "https://shop.test/pay"
+            steps = [{"url": chal, "html": "s0.html"}, {"url": pop, "html": "s1.html"},
+                     {"url": pop, "html": "s2.html"}, {"url": shop, "html": "s3.html"}]
+            # The advancing button (#entryBtn) was recorded on the SECOND
+            # same-URL snapshot (2->3); the first frame's own click lands on a
+            # different element (.content, 1->2).
+            trans = [{"from": 0, "to": 1, "selector": "body", "kind": "click",
+                      "outcome": "changed", "observed": True},
+                     {"from": 1, "to": 2, "selector": "div.content", "kind": "click",
+                      "outcome": "changed", "observed": True},
+                     {"from": 2, "to": 3, "selector": "#entryBtn", "kind": "click",
+                      "outcome": "changed", "observed": True}]
+            (f / "bundle.json").write_text(json.dumps(
+                {"startUrl": chal, "steps": steps, "transitions": trans}), encoding="utf-8")
+            (f / "s0.html").write_text("<html><body><div id=t>c</div></body></html>", encoding="utf-8")
+            pop_html = ("<html><body><div class='content'>info</div>"
+                        "<div class='actions'><button id='entryBtn'>Go</button></div></body></html>")
+            (f / "s1.html").write_text(pop_html, encoding="utf-8")
+            (f / "s2.html").write_text(pop_html, encoding="utf-8")
+            (f / "s3.html").write_text("<html><body><input name=card></body></html>", encoding="utf-8")
+            (f / "trace.har").write_text(json.dumps({"log": {"entries": []}}), encoding="utf-8")
+            cap = CaptureReplay(f, clean_urls=True)
+            self.assertEqual(cap.same_path_siblings.get(1), [2])
+            page = cap.pages[1].decode()
+            edges = json.loads(_html.unescape(
+                re.search(r'data-transitions="([^"]*)"', page).group(1)))
+            # The sibling button is offered on the first frame, to its recorded
+            # destination (the checkout), marked as coming from the sibling.
+            sibling = [e for e in edges if e["selector"] == "#entryBtn"]
+            self.assertEqual(len(sibling), 1)
+            self.assertEqual(sibling[0]["to"], 3)
+            self.assertEqual(sibling[0].get("sibling_from"), 2)
+            # The frame's own transition is still present and takes its selector.
+            self.assertTrue(any(e["selector"] == "div.content" and e["to"] == 2 for e in edges))
+
+
 class RobustHarAndSaveTests(unittest.TestCase):
     def test_chunked_reader_round_trips_large_json(self):
         from record_site import read_json_lenient
