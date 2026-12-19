@@ -498,18 +498,22 @@ class Recorder:
 
     def finish(self):
         # A final snapshot is allowed, but don't invent an action outcome if
-        # the browser closes during a delayed callback.
-        self.poll()
-        if self.pending:
-            state = self.state()
-            if state:
-                url, html = state
-                signature = hashlib.sha256((url + "\n" + html).encode()).hexdigest()
-                if signature != self.saved_signature:
-                    self.snapshot(self.pending["kind"], state)
+        # the browser closes during a delayed callback. If the window was
+        # already closed, page calls raise; keep whatever was captured.
+        try:
+            self.poll()
+            if self.pending:
+                state = self.state()
+                if state:
+                    url, html = state
+                    signature = hashlib.sha256((url + "\n" + html).encode()).hexdigest()
+                    if signature != self.saved_signature:
+                        self.snapshot(self.pending["kind"], state)
+            self.snapshot("final")
+        except PlaywrightError:
+            pass
         if self.pending:
             self._complete_pending("unfinished", observed=False)
-        self.snapshot("final")
         return self.steps, self.transitions
 
 
@@ -678,14 +682,25 @@ def main():
                     recorder.poll()
         except KeyboardInterrupt:
             print("Finishing on Ctrl+C")
+        except PlaywrightError as exc:
+            # Closing the recording window is a valid way to stop; don't crash.
+            if "closed" in str(exc).lower():
+                print("Recording window closed; finalizing what was captured.")
+            else:
+                raise
         finally:
             steps, transitions = recorder.finish()
-            context.close()  # Flush raw HAR.
-            browser.close()
-    if not steps:
+            for close in (context.close, browser.close):
+                try:
+                    close()  # Flush raw HAR; tolerate an already-closed browser.
+                except PlaywrightError:
+                    pass
+    usable = [step for step in steps
+              if urlsplit(step.get("url") or "").scheme in {"http", "https"}]
+    if not usable:
         raw_har.unlink(missing_ok=True)
         discard_recording(out)
-        print("No screens were captured; removed the empty recording folder.")
+        print("No page loaded (only an error/blank screen); removed the recording folder.")
         raise SystemExit(2)
     try:
         count = sanitize_har(raw_har, out / "trace.har")
