@@ -12,6 +12,8 @@ from pathlib import Path
 import re
 from urllib.parse import urljoin, urlsplit
 
+from record_site import read_json_lenient
+
 
 def local_path(raw, page_url):
     """Return a same-origin path without query/fragment, or None."""
@@ -240,7 +242,7 @@ def analyze_recording(directory):
 
     har_path = folder / "trace.har"
     if har_path.exists():
-        har = json.loads(har_path.read_text(encoding="utf-8"))
+        har = read_json_lenient(har_path)
         items = har.get("log", {}).get("entries", [])
         coverage = summary["har_coverage"]
         coverage["entries"] = len(items)
