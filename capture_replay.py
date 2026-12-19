@@ -12,7 +12,7 @@ import mimetypes
 from pathlib import Path
 import re
 import time
-from urllib.parse import urljoin, urlsplit, parse_qs, parse_qsl, urlencode
+from urllib.parse import urljoin, urlsplit, urlunsplit, parse_qs, parse_qsl, urlencode
 from navigation_analysis import extract_html_navigation, temporal_dom_candidates
 from navigation_editor import NavigationEditor
 from session_lab import lab as session_lab
@@ -166,6 +166,29 @@ def _iter(node):
         yield from _iter(child)
 
 
+def normalize_asset_url(url):
+    """Canonicalize an asset URL so a page's reference matches the captured one.
+
+    Browsers resolve "/js/../css/x" to "/css/x" and encode spaces to %20 before
+    fetching, so the HAR stores the resolved form while the page's HTML keeps
+    the author's raw form. Collapse dot segments and encode spaces on both
+    sides so the lookup matches; the fragment is dropped.
+    """
+    parts = urlsplit(url)
+    segments = []
+    for segment in parts.path.split("/"):
+        if segment == "..":
+            if len(segments) > 1:
+                segments.pop()
+        elif segment == ".":
+            continue
+        else:
+            segments.append(segment)
+    path = "/".join(segments).replace(" ", "%20")
+    query = parts.query.replace(" ", "%20")
+    return urlunsplit((parts.scheme, parts.netloc, path, query, ""))
+
+
 def is_javascript_response(url, mime):
     """Recognize captured JavaScript, but never treat HTML error pages as JS."""
     content_type = mime.lower().split(";", 1)[0].strip()
@@ -184,6 +207,22 @@ SIM_JS = r"""
   try { edges = JSON.parse(config.transitions || "[]"); }
   catch (err) { console.error("Invalid recorded transition data", err); }
   let busy = false;
+  // A "single gate" screen: exactly one observed navigating transition whose
+  // recorded selector no longer resolves in this snapshot (e.g. a drag-to-
+  // confirm challenge whose DOM changed between the snapshot and the recorded
+  // drag). Then any click or drag-release on the page advances through it.
+  let gateEdge = null;
+  try {
+    const navEdges = edges.filter(e => e.to !== step && e.to_url
+      && (e.kind === "click" || e.kind === "submit")
+      && (e.outcome === "changed" || e.outcome === "html-href"
+          || e.outcome === "manual_navigation"));
+    if (navEdges.length === 1) {
+      let resolves = false;
+      try { resolves = !!document.querySelector(navEdges[0].selector); } catch (_) {}
+      if (!resolves) gateEdge = navEdges[0];
+    }
+  } catch (_) {}
   // Focusing an editable field is never navigation. Recording input content
   // is deliberately unsupported by the offline mock.
   const EDITABLE_FIELD = "input:not([type=submit]):not([type=button]):" +
@@ -361,7 +400,7 @@ SIM_JS = r"""
     const submitEdge = form
       ? bestEdge(form, "submit")
       : null;
-    const candidate = edge || submitEdge || null;
+    const candidate = edge || submitEdge || gateEdge || null;
     const interactive = target.closest(
       "button, a, input[type=submit], input[type=button], [role=button], [onclick], [tabindex]"
     );
@@ -390,25 +429,52 @@ SIM_JS = r"""
     record(edge || null, "form_submit", event.target);
   }, true);
 
+  // Drag-to-confirm sliders (e.g. a Cloudflare "drag to verify" challenge)
+  // were recorded as a click on the slider, but a real drag fires no click.
+  // On pointer/mouse release, if it lands on a control with a recorded
+  // navigating transition, replay that transition. record() dedupes against
+  // any click that may also follow.
+  const onRelease = event => {
+    const chain = event.composedPath?.() || [];
+    const target = chain.find(el => el instanceof Element)
+      || (event.target instanceof Element ? event.target : null);
+    if (!target || target.closest(EDITABLE_FIELD)) return;
+    const edge = bestEdge(target, "click") || gateEdge;
+    if (edge && edge.to !== step && edge.outcome !== "no-change") {
+      record(edge, "button_click", target.closest("form") || document);
+    }
+  };
+  document.addEventListener("pointerup", onRelease, true);
+  document.addEventListener("mouseup", onRelease, true);
+
   document.addEventListener("change", event => {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const edge = bestEdge(target, "change");
     if (edge) record(edge, "field_change", target.closest("form") || document);
   }, true);
+
+  // A "please wait" page that the real site left on its own (an observed
+  // full-page redirect, no user action): replay that automatic navigation
+  // after a short delay so the flow continues past the wait screen.
+  const autoEdge = edges.find(e => e.kind === "browser_navigation"
+    && e.observed && e.to !== step && e.to_url);
+  if (autoEdge && !document.querySelector(MAIN_TEXT_FIELD)) {
+    window.setTimeout(() => record(autoEdge, "auto_navigation", document), 1200);
+  }
 })();
 """
 
 def rewrite_css(value, base_url, asset_urls):
     def replace(match):
         original = match.group(2).strip()
-        asset = asset_urls.get(urljoin(base_url, original))
+        asset = asset_urls.get(normalize_asset_url(urljoin(base_url, original)))
         return "url('" + asset + "')" if asset else "url('')"
     result = re.sub(r"url\(\s*(['\"]?)([^)'\"\s]+)\1\s*\)", replace, value, flags=re.I)
     # Rewrite quoted @import files as well as url(...) references.
     result = re.sub(
         r"@import\s+(['\"])([^'\"]+)\1",
-        lambda m: "@import url('" + asset_urls.get(urljoin(base_url, m.group(2)), "") + "')",
+        lambda m: "@import url('" + asset_urls.get(normalize_asset_url(urljoin(base_url, m.group(2))), "") + "')",
         result, flags=re.I,
     )
     return result
@@ -479,14 +545,16 @@ class SnapshotSanitizer(HTMLParser):
                 if tag in {"a", "form"}:
                     value = "#"
                 else:
-                    value = self.asset_urls.get(urljoin(self.page_url, value), "")
+                    value = self.asset_urls.get(
+                        normalize_asset_url(urljoin(self.page_url, value)), "")
             elif low == "srcset":
                 candidates = []
                 for candidate in value.split(","):
                     parts = candidate.strip().split()
                     if not parts:
                         continue
-                    asset = self.asset_urls.get(urljoin(self.page_url, parts[0]))
+                    asset = self.asset_urls.get(
+                        normalize_asset_url(urljoin(self.page_url, parts[0])))
                     if asset:
                         candidates.append(" ".join([asset] + parts[1:]))
                 value = ", ".join(candidates)
@@ -740,7 +808,7 @@ class CaptureReplay:
         for entry in har.get("log", {}).get("entries", []):
             req, response = entry.get("request") or {}, entry.get("response") or {}
             payload = response.get("content") or {}
-            url, body = req.get("url", ""), payload.get("text")
+            url, body = normalize_asset_url(req.get("url", "")), payload.get("text")
             if req.get("method") not in {"GET", "HEAD"} or not isinstance(body, str):
                 continue
             mime = str(payload.get("mimeType") or mimetypes.guess_type(urlsplit(url).path)[0]

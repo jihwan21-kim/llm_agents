@@ -701,6 +701,117 @@ class UsableScreenFilterTests(unittest.TestCase):
                           if urlsplit(s.get("url") or "").scheme in {"http", "https"}])
 
 
+class UrlNormalizationTests(unittest.TestCase):
+    def test_dot_segments_and_spaces_match_captured_assets(self):
+        from capture_replay import normalize_asset_url
+        self.assertEqual(
+            normalize_asset_url("https://cdn.test/app/js/../css/x.css"),
+            "https://cdn.test/app/css/x.css")
+        self.assertEqual(
+            normalize_asset_url("https://cdn.test/fonts/Square Market/font.css"),
+            "https://cdn.test/fonts/Square%20Market/font.css")
+        # Already-encoded spaces are not double-encoded.
+        self.assertEqual(
+            normalize_asset_url("https://cdn.test/a%20b/x.css"),
+            "https://cdn.test/a%20b/x.css")
+
+    def test_stylesheet_with_dot_segments_is_rewritten_to_the_asset(self):
+        import json as _json, tempfile as _tf
+        from pathlib import Path as _P
+        from capture_replay import CaptureReplay
+        with _tf.TemporaryDirectory() as tmp:
+            folder = _P(tmp) / "rec"; folder.mkdir()
+            url = "https://s.test/"
+            (folder / "bundle.json").write_text(_json.dumps({
+                "startUrl": url, "steps": [{"url": url, "html": "step-000.html"}]}),
+                encoding="utf-8")
+            # HTML references the un-normalized path; the HAR has the resolved one.
+            (folder / "step-000.html").write_text(
+                '<html><head><link rel="stylesheet" '
+                'href="https://cdn.test/a/js/../css/x.css"></head><body>hi</body></html>',
+                encoding="utf-8")
+            (folder / "trace.har").write_text(_json.dumps({"log": {"entries": [{
+                "request": {"method": "GET", "url": "https://cdn.test/a/css/x.css"},
+                "response": {"content": {"mimeType": "text/css", "text": "body{color:red}"}}}]}}),
+                encoding="utf-8")
+            capture = CaptureReplay(folder)
+            _, page, _ = capture.respond("GET", "/"), None, None
+            body = capture.respond("GET", "/")[1].decode()
+            self.assertIn("/__mock_capture/assets/", body)   # link rewritten
+            self.assertNotIn('href=""', body)                 # not an empty href
+
+
+class DragGateFallbackTests(unittest.TestCase):
+    def test_single_unresolvable_nav_edge_becomes_a_gate(self):
+        import json as _json, tempfile as _tf
+        from pathlib import Path as _P
+        from capture_replay import CaptureReplay, SIM_JS
+        with _tf.TemporaryDirectory() as tmp:
+            folder = _P(tmp) / "rec"; folder.mkdir()
+            a = "https://gate.test/x.html"
+            b = "https://next.test/"
+            (folder / "bundle.json").write_text(_json.dumps({
+                "startUrl": a,
+                "steps": [{"url": a, "html": "step-000.html"}, {"url": b, "html": "step-001.html"}],
+                "transitions": [{"from": 0, "to": 1,
+                                 "selector": "body > div:nth-of-type(9) > div > span",
+                                 "kind": "click", "outcome": "changed", "observed": True}]}),
+                encoding="utf-8")
+            # The recorded selector does not resolve in this snapshot (a drag
+            # challenge whose DOM changed), so the page becomes a single gate.
+            (folder / "step-000.html").write_text(
+                "<html><body><div class='slider'><div id='thumb'>drag</div></div></body></html>",
+                encoding="utf-8")
+            (folder / "step-001.html").write_text("<html><body>next</body></html>", encoding="utf-8")
+            (folder / "trace.har").write_text(_json.dumps({"log": {"entries": []}}), encoding="utf-8")
+            capture = CaptureReplay(folder, clean_urls=True)
+            # The simulator computes a gate from a single nav edge; the shim is present.
+            self.assertIn("gateEdge", SIM_JS)
+            self.assertIn("pointerup", SIM_JS)
+            page = capture.pages[0].decode()
+            import html as _h
+            self.assertIn('"to": 1', _h.unescape(page))  # the single nav edge is carried
+
+
+class WaitPageAutoRedirectTests(IsolatedLab):
+    def test_observed_browser_navigation_is_authorized_as_auto_navigation(self):
+        import json as _json
+        from pathlib import Path as _P
+        from capture_replay import CaptureReplay
+        folder = self.root / "rec"; folder.mkdir()
+        base = "https://s.test"
+        steps = [{"url": base + "/wait", "html": "step-000.html"},
+                 {"url": base + "/card", "html": "step-001.html"}]
+        (folder / "bundle.json").write_text(_json.dumps({
+            "startUrl": base + "/wait", "steps": steps,
+            "transitions": [{"from": 0, "to": 1, "selector": "", "kind": "browser_navigation",
+                             "outcome": "changed", "observed": True}]}), encoding="utf-8")
+        (folder / "step-000.html").write_text("<html><body>Please wait...</body></html>", encoding="utf-8")
+        (folder / "step-001.html").write_text("<html><body><input id=cnum></body></html>", encoding="utf-8")
+        (folder / "trace.har").write_text(_json.dumps({"log": {"entries": []}}), encoding="utf-8")
+        capture = CaptureReplay(folder, clean_urls=True)
+        # The wait page carries the auto-redirect edge for the simulator.
+        wait_page = capture.pages[0].decode()
+        self.assertIn('"kind": "browser_navigation"', __import__("html").unescape(wait_page))
+        with mock.patch.dict(sys.modules, fake_mitmproxy()):
+            sys.modules.pop("run_capture_proxy", None)
+            import run_capture_proxy
+            with contextlib.redirect_stdout(io.StringIO()):
+                proxy = run_capture_proxy.RecordedMockProxy(folder)
+            proxy.logfile = self.root / "proxy.jsonl"
+            request = types.SimpleNamespace(
+                scheme="https", host="s.test", port=443, method="POST",
+                path="/__mock_capture/event",
+                headers={"Origin": "https://s.test", "Content-Type": "application/json"},
+                raw_content=_json.dumps({"kind": "auto_navigation", "step": 0, "to": 1,
+                                        "selector": "", "filled_types": []}).encode(),
+                pretty_url="/__mock_capture/event", get_text=lambda strict=False: "")
+            flow = types.SimpleNamespace(request=request, response=None)
+            proxy.handle(flow)
+            self.assertEqual(json.loads(flow.response.content)["to"], 1)  # redirect authorized
+        sys.modules.pop("run_capture_proxy", None)
+
+
 class SanitizerBaseAndSvgTests(unittest.TestCase):
     def test_base_tag_does_not_strip_the_rest_of_the_page(self):
         from capture_replay import SnapshotSanitizer

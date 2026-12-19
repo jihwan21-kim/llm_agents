@@ -60,6 +60,7 @@ def main():
     parser.add_argument("--name", default="workflow")
     parser.add_argument("--browser-channel", choices=["chrome", "chromium"], default="chrome")
     args = parser.parse_args()
+    args.url = args.url.strip()
     parts = urlsplit(args.url)
     if parts.scheme not in {"http", "https"} or not parts.hostname:
         parser.error("--url must be an http(s) URL")
