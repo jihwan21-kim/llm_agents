@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import time
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
@@ -30,8 +31,34 @@ INIT_SCRIPT = r"""
 })();
 """
 
+def read_json_lenient(path):
+    """Load a possibly very large JSON file robustly.
+
+    A HAR with embedded response bodies can be hundreds of MB. On Windows a
+    single whole-file text read of such a file can raise OSError(EINVAL), and a
+    just-written file can briefly be locked by an indexer/antivirus. Read the
+    bytes in 1 MiB chunks (never one oversized read) and retry once on OSError.
+    """
+    path = Path(path)
+    last = None
+    for attempt in range(2):
+        try:
+            chunks = []
+            with open(path, "rb") as handle:
+                while True:
+                    chunk = handle.read(1 << 20)
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+            return json.loads(b"".join(chunks).decode("utf-8", errors="replace"))
+        except OSError as exc:
+            last = exc
+            time.sleep(0.3)
+    raise last
+
+
 def sanitize_har(raw_file, clean_file):
-    data = json.loads(raw_file.read_text(encoding="utf-8"))
+    data = read_json_lenient(raw_file)
     # Only retrievals are needed for static resource replay. Never retain
     # submitted bodies, cookies, authorization or request/response headers.
     entries = []

@@ -882,7 +882,7 @@ class CaptureReplay:
             if source.hostname == self.host and (source.path or "/") == entry_path:
                 candidates.append(state)
         self.initial_step = self.settled(candidates[0] if candidates else 0)
-        har = json.loads((self.directory / "trace.har").read_text(encoding="utf-8"))
+        har = self._read_har(self.directory / "trace.har")
         self.assets, self.urls = {}, {}
         self.script_sources, self.script_index = {}, []
         self.script_sources_skipped = 0
@@ -1128,6 +1128,27 @@ class CaptureReplay:
                 if "contenteditable" in node.attrs else False
         input_type = (node.attrs.get("type") or "text").lower()
         return input_type in self.TEXT_INPUT_TYPES
+
+    @staticmethod
+    def _read_har(path):
+        """Load the HAR robustly, tolerating a large file or a missing one.
+
+        A HAR with embedded bodies can be large; a single whole-file text read
+        can raise OSError(EINVAL) on Windows. Read in 1 MiB chunks. If the HAR
+        is absent (finalizing may have skipped it when sanitize failed), replay
+        with no network-served assets rather than refusing to load.
+        """
+        path = Path(path)
+        if not path.exists():
+            return {"log": {"entries": []}}
+        chunks = []
+        with open(path, "rb") as handle:
+            while True:
+                chunk = handle.read(1 << 20)
+                if not chunk:
+                    break
+                chunks.append(chunk)
+        return json.loads(b"".join(chunks).decode("utf-8", errors="replace"))
 
     def settled(self, index):
         """Follow same-URL settle frames to the finished screen of a state.
