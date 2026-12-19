@@ -8,7 +8,14 @@
   <script src="/lab.js" defer></script>
 </head>
 <body>
-  <header><a href="/">Session lab</a><span>Local simulation</span></header>
+  <header>
+    <a class="brand" href="/">Session lab</a>
+    <nav aria-label="Views">
+      <a class="tab" data-view="dashboard" href="/">Sessions</a>
+      <a class="tab" data-view="results" href="/results">Results</a>
+    </nav>
+    <span>Local simulation</span>
+  </header>
   <main>
     <p role="alert" hidden></p>
     <section id="dashboard" hidden>
@@ -16,6 +23,16 @@
       <div id="sites"></div>
       <h2>Sessions</h2>
       <div id="runs"></div>
+    </section>
+    <section id="results" hidden>
+      <h1>Results</h1>
+      <p class="legend" aria-label="Legend">
+        <span><i class="dot Submitted"></i>Submitted</span>
+        <span><i class="dot Filled"></i>Filled only</span>
+        <span><i class="dot Entered"></i>Stopped here</span>
+        <span><i class="dot Not"></i>Not reached</span>
+      </p>
+      <div id="result-sites"></div>
     </section>
     <section id="trial" hidden>
       <p id="position"></p>

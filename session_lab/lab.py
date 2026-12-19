@@ -18,6 +18,8 @@ DATABASE = ROOT / "sessions.sqlite3"
 NAME = re.compile(r"[a-zA-Z0-9_-]{1,64}")
 ROUTE = re.compile(r"(?:/[a-zA-Z0-9_-]+)+")
 STATES = ("Not reached", "Entered", "Filled", "Submitted")
+# Dashboard views served from index.html; no site page may use these paths.
+RESERVED = {"/results"}
 
 
 def read(path):
@@ -41,7 +43,8 @@ def catalog():
             raise ValueError(f"Check site name and pages for {name}")
         for page in pages:
             path = routes.get(page["original"], page["original"])
-            if not ROUTE.fullmatch(path) or path in used or path.startswith("/api/"):
+            if (not ROUTE.fullmatch(path) or path in used or path.startswith("/api/")
+                    or path in RESERVED):
                 raise ValueError(f"Duplicate or invalid local path: {path}")
             used.add(path)
             page["path"] = path
@@ -350,7 +353,8 @@ def dispatch(path, method, body=None, mount=""):
                   "/preview.html": "text/html", "/preview.js": "text/javascript"}
         if path in assets:
             return 200, (ROOT / path[1:]).read_bytes(), assets[path]
-        if path == "/" or any(page["path"] == path for pages in catalog().values() for page in pages):
+        if (path == "/" or path in RESERVED
+                or any(page["path"] == path for pages in catalog().values() for page in pages)):
             html = (ROOT / "index.html").read_text(encoding="utf-8")
             html = html.replace('href="/', f'href="{mount}/').replace('src="/', f'src="{mount}/')
             return 200, html.encode(), "text/html"
