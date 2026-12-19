@@ -404,7 +404,7 @@ def history():
         runs = {}
         for token, site, number, pages in db.execute("SELECT * FROM runs ORDER BY rowid DESC"):
             labels = [page["category"] for page in json.loads(pages)]
-            runs[token] = dict(site=site, number=number, labels=labels,
+            runs[token] = dict(token=token, site=site, number=number, labels=labels,
                                states=[STATES[0]] * len(labels), events=[])
         for token, step, state, time in db.execute("SELECT * FROM events ORDER BY rowid"):
             run = runs[token]
@@ -412,6 +412,30 @@ def history():
             current = STATES.index(run["states"][step])
             run["states"][step] = STATES[max(current, state)]
         return list(runs.values())
+
+
+def clear_sessions(data):
+    """Delete session records: one run (token), one site, or all of them.
+
+    Only local research records in sessions.sqlite3 are removed; recordings,
+    labels and site definitions are untouched.
+    """
+    if not isinstance(data, dict) or data.keys() - {"site", "token"}:
+        raise ValueError("Invalid clear request")
+    with closing(sqlite3.connect(DATABASE, timeout=10)) as db, db:
+        if data.get("token"):
+            params = (data["token"],)
+            db.execute("DELETE FROM events WHERE token=?", params)
+            removed = db.execute("DELETE FROM runs WHERE token=?", params).rowcount
+        elif data.get("site"):
+            params = (data["site"],)
+            db.execute("DELETE FROM events WHERE token IN "
+                       "(SELECT token FROM runs WHERE site=?)", params)
+            removed = db.execute("DELETE FROM runs WHERE site=?", params).rowcount
+        else:
+            db.execute("DELETE FROM events")
+            removed = db.execute("DELETE FROM runs").rowcount
+    return {"cleared": True, "removed": removed}
 
 
 def json_response(status, data):
@@ -422,10 +446,15 @@ def dispatch(path, method, body=None, mount=""):
     """Serve the same local fixtures in the manager and the standalone lab."""
     try:
         if method == "POST":
-            if path != "/api/events" or not body or len(body) > 512:
+            if not body or len(body) > 512:
                 return json_response(400, "Invalid event request")
-            initialize()
-            return json_response(200, track(json.loads(body), catalog()))
+            if path == "/api/events":
+                initialize()
+                return json_response(200, track(json.loads(body), catalog()))
+            if path == "/api/clear":
+                initialize()
+                return json_response(200, clear_sessions(json.loads(body)))
+            return json_response(400, "Unknown route")
         if path == "/api/recordings":
             return json_response(200, recordings_overview())
         if path == "/api/catalog":

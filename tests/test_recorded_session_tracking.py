@@ -566,6 +566,45 @@ class AllRecordingsTests(IsolatedLab):
         sys.modules.pop("run_capture_proxy", None)
 
 
+class ClearSessionsTests(IsolatedLab):
+    def seed(self):
+        lab.initialize()
+        sites = {"a": [{"category": "Email"}], "b": [{"category": "Email"}]}
+        t1 = lab.track({"site": "a", "step": 0, "action": "Entered"}, sites)["token"]
+        t2 = lab.track({"site": "a", "step": 0, "action": "Entered"}, sites)["token"]
+        t3 = lab.track({"site": "b", "step": 0, "action": "Entered"}, sites)["token"]
+        return t1, t2, t3
+
+    def test_history_exposes_the_token(self):
+        self.seed()
+        self.assertTrue(all(run.get("token") for run in lab.history()))
+
+    def test_clear_one_token(self):
+        t1, t2, t3 = self.seed()
+        self.assertEqual(lab.clear_sessions({"token": t1})["removed"], 1)
+        self.assertEqual({r["token"] for r in lab.history()}, {t2, t3})
+
+    def test_clear_one_site(self):
+        self.seed()
+        self.assertEqual(lab.clear_sessions({"site": "a"})["removed"], 2)
+        self.assertEqual([r["site"] for r in lab.history()], ["b"])
+
+    def test_clear_all(self):
+        self.seed()
+        self.assertEqual(lab.clear_sessions({})["removed"], 3)
+        self.assertEqual(lab.history(), [])
+
+    def test_clear_rejects_unknown_fields(self):
+        with self.assertRaises(ValueError):
+            lab.clear_sessions({"everything": True})
+
+    def test_clear_route_requires_json_body(self):
+        status, _, _ = lab.dispatch("/api/clear", "POST", b"", mount="/session-lab")
+        self.assertEqual(status, 400)
+        status, body, _ = lab.dispatch("/api/clear", "POST", b"{}", mount="/session-lab")
+        self.assertEqual(status, 200)
+
+
 class DefaultAppIdTests(unittest.TestCase):
     def test_app_id_defaults_to_the_host_name(self):
         from automatic_capture import app_id_from_url
