@@ -86,7 +86,7 @@ class LabelAndFlowTests(IsolatedLab):
         folder = make_recording(self.root / "rec")
         before = (folder / "bundle.json").read_bytes()
         lab.save_labels(folder, {4: "Password", 1: "Email"})
-        self.assertEqual(lab.load_labels(folder), {1: "Email", 4: "Password"})
+        self.assertEqual(lab.load_labels(folder), {1: ["Email"], 4: ["Password"]})
         self.assertEqual((folder / "bundle.json").read_bytes(), before)
         lab.save_labels(folder, {})
         self.assertFalse((folder / lab.LABELS_FILE).exists())
@@ -113,15 +113,15 @@ class LabelAndFlowTests(IsolatedLab):
         folder = make_recording(self.root / "rec")
         with contextlib.redirect_stdout(io.StringIO()):
             label_recording.main([str(folder), "--set", "1=1", "--set", "4=Password"])
-        self.assertEqual(lab.load_labels(folder), {1: "Email", 4: "Password"})
+        self.assertEqual(lab.load_labels(folder), {1: ["Email"], 4: ["Password"]})
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             label_recording.main([str(folder), "--set", "4=-", "--list"])
         # --list only displays; it does not apply --set.
-        self.assertEqual(lab.load_labels(folder), {1: "Email", 4: "Password"})
+        self.assertEqual(lab.load_labels(folder), {1: ["Email"], 4: ["Password"]})
         with contextlib.redirect_stdout(io.StringIO()):
             label_recording.main([str(folder), "--set", "4=-"])
-        self.assertEqual(lab.load_labels(folder), {1: "Email"})
+        self.assertEqual(lab.load_labels(folder), {1: ["Email"]})
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             label_recording.main([str(folder), "--set", "99=1"])
 
@@ -253,15 +253,21 @@ class RecorderLabelTests(unittest.TestCase):
         recorder.saved_signature = hashlib.sha256(b"https://x.test/\n<p>a</p>").hexdigest()
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(recorder.label("Email"), 0)
-            self.assertEqual(recorder.labels, {0: "Email"})
+            self.assertEqual(recorder.labels, {0: ["Email"]})
+            # A second category toggles on (multiple per screen).
+            recorder.label("Password")
+            self.assertEqual(recorder.labels, {0: ["Email", "Password"]})
+            # Toggling the same category again removes just that one.
+            recorder.label("Email")
+            self.assertEqual(recorder.labels, {0: ["Password"]})
             recorder.state = lambda: ("https://x.test/", "<p>changed</p>")
-            self.assertIsNone(recorder.label("Password"))
-            self.assertEqual(recorder.labels, {0: "Email"})
+            self.assertIsNone(recorder.label("Card"))
+            self.assertEqual(recorder.labels, {0: ["Password"]})
             recorder.state = lambda: ("https://x.test/", "<p>a</p>")
             recorder.pending = {"from": 0}
-            self.assertIsNone(recorder.label("Password"))
+            self.assertIsNone(recorder.label("Card"))
             recorder.pending = None
-            self.assertEqual(recorder.label(None), 0)
+            self.assertEqual(recorder.label(None), 0)  # clear all
         self.assertEqual(recorder.labels, {})
 
 
@@ -631,6 +637,13 @@ class DeleteRecordingTests(IsolatedLab):
         self.assertTrue((self.rec / "siteA" / "run1").exists())
         lab.delete_recording("siteA/run1", root=self.rec)
         self.assertFalse((self.rec / "siteA").exists())  # emptied site removed
+
+    def test_delete_drops_the_in_memory_session_flow(self):
+        key = "siteA/run1"
+        lab.register_recorded(key, [{"category": "Email", "states": [0]}])
+        self.assertIn(key, lab.RECORDED)
+        lab.delete_recording("siteA/run1", root=self.rec)
+        self.assertNotIn(key, lab.RECORDED)
 
     def test_deletes_a_site_folder_and_refuses_missing(self):
         self.assertTrue(lab.delete_recording("siteB", root=self.rec)["deleted"])

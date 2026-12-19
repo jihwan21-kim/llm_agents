@@ -450,10 +450,21 @@ class Recorder:
         index = self.current_index
         if category is None:
             self.labels.pop(index, None)
-            print(f"Removed the label from state {index}.")
+            print(f"Cleared all labels on state {index}.")
+            return index
+        # Typing a category toggles it on this screen, so a screen can carry
+        # several categories (e.g. a form asking for email and password).
+        current = self.labels.get(index, [])
+        if category in current:
+            current.remove(category)
         else:
-            self.labels[index] = category
-            print(f"Labelled state {index} as {category}.")
+            current.append(category)
+        if current:
+            self.labels[index] = current
+        else:
+            self.labels.pop(index, None)
+        shown = ", ".join(self.labels.get(index, [])) or "(none)"
+        print(f"State {index} labels: {shown}")
         return index
 
     def poll(self):
@@ -595,9 +606,10 @@ def main():
     print("Navigate in Chrome; each changed screen is saved automatically.")
     print("In THIS PowerShell window: Enter = check, s + Enter = snapshot, q + Enter = stop.")
     category_table = session_lab.categories()
-    print("Session flow labels for the current screen (optional): " +
+    print("Session flow labels for the current screen (optional; a number "
+          "toggles that category, so you can set several per screen): " +
           " | ".join(f"{k} {v}" for k, v in category_table.items()) +
-          " | u = remove label | l = list labels")
+          " | u = clear this screen | l = list labels")
     if args.allow_live_post:
         print("LIVE POST MODE: POST requests WILL reach the actual website.")
         print("Use only public, authorized, non-sensitive interactions; do not sign in.")
@@ -676,7 +688,7 @@ def main():
                         recorder.label(None)
                     elif command == "l":
                         print("Labels:", json.dumps(
-                            {str(k): v for k, v in sorted(recorder.labels.items())},
+                            {str(k): ", ".join(v) for k, v in sorted(recorder.labels.items())},
                             ensure_ascii=False))
                 if running:
                     recorder.poll()

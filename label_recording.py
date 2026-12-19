@@ -30,14 +30,16 @@ def describe(steps, labels):
     for index, step in enumerate(steps):
         url = urlsplit(step.get("url") or "")
         where = (url.hostname or "") + (url.path or "/")
-        label = labels.get(index, "-")
+        label = ", ".join(labels.get(index, [])) or "-"
         shot = step.get("screenshot") or ""
-        lines.append(f"{index:>4}  {label:<22} {where}  {shot}")
+        lines.append(f"{index:>4}  {label:<28} {where}  {shot}")
     return "\n".join(lines)
 
 
 def apply(steps, labels, assignment):
-    """Apply "STATE=CATEGORY" or "STATE=-" (remove)."""
+    """Apply "STATE=CAT" or "STATE=CAT1,CAT2" (sets the screen's labels), or
+    "STATE=-" (clear). Several categories separate a screen that collects more
+    than one thing."""
     state, sep, value = assignment.partition("=")
     if not sep or not state.strip().isdecimal():
         raise ValueError(f"Use STATE=CATEGORY, not {assignment!r}")
@@ -47,14 +49,18 @@ def apply(steps, labels, assignment):
     if value.strip() == "-":
         labels.pop(index, None)
     else:
-        labels[index] = lab.resolve_category(value)
+        categories = lab.normalize_labels([v.strip() for v in value.split(",") if v.strip()])
+        if categories:
+            labels[index] = categories
+        else:
+            labels.pop(index, None)
 
 
 def interactive(directory, steps, labels):
     table = lab.categories()
     print(" | ".join(f"{k} {v}" for k, v in table.items()))
-    print("Enter STATE CATEGORY (e.g. 3 1), STATE - to remove, l to list, "
-          "w to save and quit, x to quit without saving.")
+    print("Enter STATE CATEGORY (e.g. 3 1), several with commas (3 1,2), "
+          "STATE - to clear, l to list, w to save and quit, x to quit without saving.")
     print(describe(steps, labels))
     while True:
         try:
@@ -75,8 +81,8 @@ def interactive(directory, steps, labels):
             try:
                 if len(parts) != 2:
                     raise ValueError("Enter STATE CATEGORY")
-                apply(steps, labels, parts[0] + "=" + parts[1])
-                print(f"State {parts[0]}: {labels.get(int(parts[0]), '-')}")
+                apply(steps, labels, parts[0] + "=" + parts[1].replace(" ", ""))
+                print(f"State {parts[0]}: {', '.join(labels.get(int(parts[0]), [])) or '-'}")
             except ValueError as error:
                 print(error)
 

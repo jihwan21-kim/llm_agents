@@ -87,3 +87,14 @@ The Sessions and Results tabs have **Export CSV** and **Export JSON** buttons.
   for a spreadsheet or pandas.
 - JSON holds each session with its labels, per-step states and full event log.
 Both download locally from the page; nothing is sent anywhere.
+
+## Live-POST recording and multi-label screens
+
+- `record-live-windows.bat --url "https://site/"` records with `--allow-live-post`,
+  so a POST-driven login/flow reaches the real site and the next screen is
+  captured. Use synthetic values only (e.g. `asdf@asdf.com` / `12341234`); the
+  POST reaches the real server at record time. PUT/PATCH/DELETE stay blocked and
+  POST bodies are dropped from the saved HAR. Replay never contacts the real site.
+- A screen can carry several categories (a form asking for more than one thing).
+  While recording, each number toggles a category; with `label-recording-windows.bat`
+  use commas: `--set 3=1,2`. Category 10 is "Security Info".

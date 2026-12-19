@@ -101,10 +101,12 @@ is replayed through the mock proxy, each visit is tracked as a session and
 shown with the synthetic lab flows at `http://mock.test/session-lab/`.
 
 **1. Label while recording.** Run the usual recorder. When a screen has been
-auto-saved, type its category number in the PowerShell window (`1` Email,
-`2` Password, ...). `u` removes the current screen's label, `l` lists labels.
-A screen that is still changing is not labelled; wait for the snapshot or
-press `s` first. Labelling never creates a snapshot.
+auto-saved, type a category number in the PowerShell window to **toggle** it on
+that screen (`1` Email, `2` Password, ... `10` Security Info). A screen can
+carry **several categories** — type more than one number (e.g. a form asking
+for email and password: `1` then `2`). Typing a category again removes it;
+`u` clears the whole screen; `l` lists labels. A screen that is still changing
+is not labelled; wait for the snapshot or press `s` first.
 
 ```powershell
 .\record-site-windows.bat --url "https://example.com/"
