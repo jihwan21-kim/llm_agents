@@ -210,7 +210,9 @@ SIM_JS = r"""
   // A "single gate" screen: exactly one observed navigating transition whose
   // recorded selector no longer resolves in this snapshot (e.g. a drag-to-
   // confirm challenge whose DOM changed between the snapshot and the recorded
-  // drag). Then any click or drag-release on the page advances through it.
+  // drag). A press on the actual control then advances through it. The gate is
+  // still bound to a control, not to the whole page: a click on empty page
+  // background never advances (see gatePress below).
   let gateEdge = null;
   try {
     const navEdges = edges.filter(e => e.to !== step && e.to_url
@@ -385,6 +387,29 @@ SIM_JS = r"""
     finally { busy = false; }
   }
 
+  // The gate (above) only advances when a plausible control is pressed, never
+  // on empty page background. A control is a real button/link/role=button, or
+  // a custom handle a drag challenge uses: an element with a pointer/grab
+  // cursor, or whose id/class names a slider, thumb, button or confirm action.
+  const CONTROL_SEL =
+    "button, a, input[type=submit], input[type=button], input[type=image], " +
+    "[role=button], [onclick], [tabindex]";
+  function gatePress(el) {
+    if (!el) return false;
+    if (el.closest(CONTROL_SEL)) return true;
+    let node = el;
+    for (let i = 0; node && i < 5; i++, node = node.parentElement) {
+      let cursor = "";
+      try { cursor = getComputedStyle(node).cursor || ""; } catch (_) {}
+      if (cursor === "pointer" || cursor === "grab" || cursor === "grabbing") return true;
+      const hint = ((node.id || "") + " " +
+        (node.className && node.className.toString ? node.className.toString() : "")).toLowerCase();
+      if (/slider|thumb|handle|drag|btn|button|confirm|verify|continue|proceed|next/.test(hint))
+        return true;
+    }
+    return false;
+  }
+
   document.addEventListener("click", event => {
     const chain = event.composedPath?.() || [];
     const target = chain.find(el => el instanceof Element)
@@ -400,7 +425,8 @@ SIM_JS = r"""
     const submitEdge = form
       ? bestEdge(form, "submit")
       : null;
-    const candidate = edge || submitEdge || gateEdge || null;
+    const gate = (gateEdge && gatePress(target)) ? gateEdge : null;
+    const candidate = edge || submitEdge || gate || null;
     const interactive = target.closest(
       "button, a, input[type=submit], input[type=button], [role=button], [onclick], [tabindex]"
     );
@@ -439,7 +465,8 @@ SIM_JS = r"""
     const target = chain.find(el => el instanceof Element)
       || (event.target instanceof Element ? event.target : null);
     if (!target || target.closest(EDITABLE_FIELD)) return;
-    const edge = bestEdge(target, "click") || gateEdge;
+    const edge = bestEdge(target, "click")
+      || ((gateEdge && gatePress(target)) ? gateEdge : null);
     if (edge && edge.to !== step && edge.outcome !== "no-change") {
       record(edge, "button_click", target.closest("form") || document);
     }
@@ -697,6 +724,32 @@ SESSION_JS = r"""
   };
   document.addEventListener("input", onInput, true);
   document.addEventListener("change", onInput, true);
+
+  // Pressing submit marks this step Submitted even when the screen does not
+  // change. "Submitted" is otherwise only sent when a transition moves to the
+  // next step, but a final page's real submit POSTs to the server, which
+  // offline replay never contacts, so the page stays put and the step would be
+  // stuck at Filled. Detect a press of a submit control: a real submit
+  // button/input, a type-less <button> inside a form, or a button/role=button
+  // whose label reads as a submit action (several languages), plus the native
+  // form submit event.
+  const SUBMIT_TEXT = /submit|send|pay\b|continue|confirm|order|complete|finish|verify|proceed|checkout|valider|payer|confirmer|envoyer|continuer|soumettre|commander|terminer|제출|확인|결제|주문|보내기|계속|완료/i;
+  function isSubmitPress(el) {
+    const ctrl = el && el.closest(
+      "button, input[type=submit], input[type=button], input[type=image], [role=button], a[href]");
+    if (!ctrl) return false;
+    if (ctrl.matches("button[type=submit], input[type=submit], input[type=image]")) return true;
+    if (ctrl.tagName === "BUTTON" && !ctrl.getAttribute("type") && ctrl.closest("form")) return true;
+    const label = (ctrl.innerText || ctrl.value || ctrl.getAttribute("aria-label") || "").trim();
+    return label.length > 0 && label.length < 48 && SUBMIT_TEXT.test(label);
+  }
+  document.addEventListener("click", event => {
+    const chain = event.composedPath ? event.composedPath() : [];
+    const target = chain.find(el => el instanceof Element)
+      || (event.target instanceof Element ? event.target : null);
+    if (target && isSubmitPress(target)) limit(send("Submitted"));
+  }, true);
+  document.addEventListener("submit", () => { limit(send("Submitted")); }, true);
 })();
 """
 

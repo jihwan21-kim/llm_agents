@@ -787,6 +787,25 @@ class DragGateFallbackTests(unittest.TestCase):
             self.assertIn('"to": 1', _h.unescape(page))  # the single nav edge is carried
 
 
+class GateControlAndSubmitTests(unittest.TestCase):
+    def test_gate_requires_a_control_not_bare_background(self):
+        from capture_replay import SIM_JS
+        # The gate only advances on a plausible control, never empty page.
+        self.assertIn("gatePress", SIM_JS)
+        self.assertIn("gatePress(target)", SIM_JS)
+        # Custom drag handles (pointer/grab cursor, slider/thumb hints) count.
+        self.assertIn("grab", SIM_JS)
+        self.assertIn("slider", SIM_JS)
+
+    def test_submit_press_marks_submitted_without_navigation(self):
+        from capture_replay import SESSION_JS
+        # A submit press sends "Submitted" independently of any transition, so a
+        # terminal page whose POST is blocked still turns the step green.
+        self.assertIn("isSubmitPress", SESSION_JS)
+        self.assertIn('send("Submitted")', SESSION_JS)
+        self.assertIn('addEventListener("submit"', SESSION_JS)
+
+
 class DeadEndForwardSettleTests(unittest.TestCase):
     def test_same_url_dead_end_forwards_to_actionable_duplicate(self):
         import json as _json, tempfile as _tf
