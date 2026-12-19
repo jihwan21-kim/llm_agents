@@ -389,6 +389,127 @@ class ResultsViewTests(IsolatedLab):
         self.assertIn("/results", lab.RESERVED)
 
 
+def make_spa_recording(directory, host="idp.example.test"):
+    """Okta-style SPA: each screen is focus-click + settle, and the submit
+    <input type=submit> is reached by a deep selector; a verified click lands
+    on a loading frame that settles into the screen holding the next button."""
+    directory.mkdir(parents=True, exist_ok=True)
+    base = "https://" + host
+    url = base + "/"
+    steps = [{"url": url, "html": f"step-{i:03d}.html"} for i in range(7)]
+    submit = "body > div:nth-of-type(2) > main > form > div:nth-of-type(2) > input"
+    trans = [
+        {"from": 0, "to": 1, "kind": "click", "selector": "#input-identifier",
+         "tag": "input", "outcome": "changed", "observed": True},
+        {"from": 1, "to": 2, "kind": "dom_settle", "selector": "", "outcome": "changed",
+         "observed": False, "temporal_observation": True},
+        {"from": 2, "to": 3, "kind": "click", "selector": submit, "tag": "input",
+         "outcome": "changed", "observed": True, "blocked_write": True},
+        {"from": 3, "to": 4, "kind": "dom_settle", "selector": "", "outcome": "changed",
+         "observed": False, "temporal_observation": True},
+        {"from": 4, "to": 5, "kind": "click", "selector": submit, "tag": "input",
+         "outcome": "changed", "observed": True, "blocked_write": True},
+        {"from": 5, "to": 6, "kind": "dom_settle", "selector": "", "outcome": "changed",
+         "observed": False, "temporal_observation": True},
+        {"from": 0, "to": 0, "kind": "click", "selector": "body",
+         "outcome": "no-change", "observed": True},
+    ]
+    (directory / "bundle.json").write_text(json.dumps({
+        "app": "idp", "id": "spa-1", "startUrl": url, "steps": steps, "transitions": trans}),
+        encoding="utf-8")
+    def screen(field):
+        # Field in div:nth-of-type(1), submit alone in div:nth-of-type(2),
+        # so "form > div:nth-of-type(2) > input" is the submit button.
+        return ("<!doctype html><html><body><div></div><div><main><form>"
+                "<div>" + field + "</div>"
+                "<div><input class='button' type='submit'></div>"
+                "</form></main></div></body></html>")
+    pages = {0: "<input id='input-identifier' type='text'>",
+             1: "<input id='input-identifier' type='text'>",
+             2: "<input id='input-identifier' type='text'>",
+             3: "<input id='input-password' type='password'>",
+             4: "<input id='input-password' type='password'>",
+             5: "<input id='input-code' type='text'>",
+             6: "<input id='input-code' type='text'>"}
+    for i, field in pages.items():
+        (directory / f"step-{i:03d}.html").write_text(screen(field), encoding="utf-8")
+    (directory / "trace.har").write_text(json.dumps({"log": {"entries": []}}), encoding="utf-8")
+    return directory
+
+
+class SpaSettleReplayTests(IsolatedLab):
+    def capture(self):
+        from capture_replay import CaptureReplay
+        folder = make_spa_recording(self.root / "idp")
+        lab.save_labels(folder, {1: "Personal Information", 4: "Password", 6: "OTP"})
+        return CaptureReplay(folder, clean_urls=True)
+
+    def test_starts_on_the_actionable_settled_screen_not_a_loading_frame(self):
+        capture = self.capture()
+        # State 0's only clicks are a text-field focus and a body no-change,
+        # so the entry is the settled, actionable username screen (state 2).
+        self.assertEqual(capture.initial_step, 2)
+        self.assertEqual(capture._settle_next, {1: 2, 3: 4, 5: 6})
+
+    def test_submit_button_selector_is_not_treated_as_a_focus_click(self):
+        capture = self.capture()
+        submit = "body > div:nth-of-type(2) > main > form > div:nth-of-type(2) > input"
+        self.assertFalse(capture._focus_click(
+            {"kind": "click", "selector": submit, "tag": "input"}, 2))
+        self.assertTrue(capture._focus_click(
+            {"kind": "click", "selector": "#input-identifier", "tag": "input"}, 0))
+
+    def test_labels_and_flow_follow_the_shown_settled_frames(self):
+        capture = self.capture()
+        self.assertEqual(capture.session_state_steps, {2: 0, 4: 1, 6: 2})
+        _, pages = capture.session_flow
+        self.assertEqual([p["category"] for p in pages],
+                         ["Personal Information", "Password", "OTP"])
+
+    def test_click_edge_carries_the_settled_destination(self):
+        import html as html_mod
+        capture = self.capture()
+        page = html_mod.unescape(capture.pages[2].decode())
+        self.assertIn('"to": 3', page)          # raw destination for validation
+        self.assertIn('"settled_to": 4', page)  # the loaded screen to show
+
+    def test_full_spa_session_tracks_every_step_through_the_proxy(self):
+        folder = make_spa_recording(self.root / "idp")
+        lab.save_labels(folder, {1: "Personal Information", 4: "Password", 6: "OTP"})
+        with mock.patch.dict(sys.modules, fake_mitmproxy()):
+            sys.modules.pop("run_capture_proxy", None)
+            import run_capture_proxy
+            with contextlib.redirect_stdout(io.StringIO()):
+                proxy = run_capture_proxy.RecordedMockProxy(folder)
+            proxy.logfile = self.root / "proxy.jsonl"
+            host = "idp.example.test"
+            ev = lambda d: ProxyEndpointTests.request(
+                self, proxy, host, "/__mock_capture/session", "POST", d)
+            submit = "body > div:nth-of-type(2) > main > form > div:nth-of-type(2) > input"
+            click = lambda frm, to: ProxyEndpointTests.request(
+                self, proxy, host, "/__mock_capture/event", "POST",
+                {"kind": "button_click", "step": frm, "to": to, "selector": submit,
+                 "filled_types": []})
+            # Username screen (state 2 -> raw 3; shown frame 4).
+            token = json.loads(ev({"step": 0, "action": "Entered", "state": 2}).content)["token"]
+            ev({"step": 0, "action": "Filled", "token": token})
+            ev({"step": 0, "action": "Submitted", "token": token})
+            self.assertEqual(json.loads(click(2, 3).content)["to"], 3)
+            ev({"action": "Handoff", "token": token, "to": 4})
+            # Password screen lands on settled frame 4.
+            self.assertEqual(json.loads(ev({"step": 1, "action": "Entered", "state": 4}).content)["token"], token)
+            ev({"step": 1, "action": "Submitted", "token": token})
+            ev({"action": "Handoff", "token": token, "to": 6})
+            ev({"step": 2, "action": "Entered", "state": 6, "token": token})
+            runs = lab.history()
+            self.assertEqual(runs[0]["states"], ["Submitted", "Submitted", "Entered"])
+            # The proxy shows the settled password frame after the first click.
+            capture = proxy.capture
+            capture.expect(capture.settled(3))
+            self.assertIn(b"input-password", capture.respond("GET", "/", "", host)[1])
+        sys.modules.pop("run_capture_proxy", None)
+
+
 class AllRecordingsTests(IsolatedLab):
     def setUp(self):
         super().setUp()

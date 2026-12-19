@@ -291,7 +291,7 @@ class RecordedMockProxy(MockProxy):
             ) if payload["kind"] == "button_click" else False
             allowed = observed or static_navigation or manual_navigation
             if allowed and target != step:
-                self.capture.expect(target)
+                self.capture.expect(self.capture.settled(target))
             event = {"time": datetime.now(timezone.utc).isoformat(),
                      "kind": payload["kind"], "step": step,
                      "to": target if allowed else step,
@@ -503,7 +503,7 @@ class ConfiguredMailboxProxy(MockProxy):
         )
         allowed = observed or static_navigation or manual_navigation
         if allowed and dest != source:
-            capture.expect(dest)
+            capture.expect(capture.settled(dest))
         response = {
             "recorded": True, "observed": observed,
             "static_navigation": static_navigation,
