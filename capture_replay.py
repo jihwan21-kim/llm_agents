@@ -1005,6 +1005,23 @@ class CaptureReplay:
         for indices in by_path.values():
             for i in indices:
                 self.same_path_siblings[i] = [j for j in indices if j != i]
+        # A labelled form can be captured as several same-URL snapshots (the
+        # checkout page filled field by field), with only one snapshot carrying
+        # the session labels. Whichever same-URL frame is shown must track the
+        # same flow step, or field fills on it record nothing. For each same-URL
+        # group that holds exactly ONE labelled screen (one flow step), map its
+        # unlabelled members to that step. A group with several distinct
+        # labelled screens is a same-URL SPA (an Okta username/password/OTP
+        # flow) whose unlabelled frames are loading states; those are left
+        # untracked, never guessed into the wrong screen.
+        for indices in by_path.values():
+            steps_here = {self.session_state_steps[i] for i in indices
+                          if i in self.session_state_steps}
+            if len(steps_here) != 1:
+                continue
+            only_step = next(iter(steps_here))
+            for i in indices:
+                self.session_state_steps.setdefault(i, only_step)
         for index, step in enumerate(self.steps):
             filename = step.get("html") or ("step-" + str(index).zfill(3) + ".html")
             file = (self.directory / filename).resolve(strict=True)
