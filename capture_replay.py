@@ -415,8 +415,12 @@ def rewrite_css(value, base_url, asset_urls):
 
 
 class SnapshotSanitizer(HTMLParser):
-    DROP = {"script", "iframe", "object", "embed", "base", "noscript",
+    # Tags whose whole subtree is dropped (each has a matching end tag).
+    DROP = {"script", "iframe", "object", "embed", "noscript",
             "frame", "frameset", "foreignobject", "template"}
+    # Void tags removed on their own; they have no end tag, so they must never
+    # enter the dropped-subtree stack or the rest of the document is lost.
+    DROP_VOID = {"base"}
 
     def __init__(self, page_url, asset_urls, trusted_js_urls=None):
         super().__init__(convert_charrefs=False)
@@ -432,6 +436,8 @@ class SnapshotSanitizer(HTMLParser):
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
         if self.blocked:
+            # Track only real subtree tags so nested drops close correctly;
+            # void tags here are simply skipped.
             if tag in self.DROP:
                 self.blocked.append(tag)
             return
@@ -450,6 +456,8 @@ class SnapshotSanitizer(HTMLParser):
                 return
         if tag in self.DROP:
             self.blocked.append(tag)
+            return
+        if tag in self.DROP_VOID:
             return
         if tag == "meta" and values.get("http-equiv", "").lower() in {
             "refresh", "content-security-policy"}:
@@ -780,9 +788,16 @@ class CaptureReplay:
                     self.trusted_js_sources[digest] = raw
                     self.trusted_js_urls[url] = trusted_uri
                 continue
-            # Never execute captured JavaScript or serve active source files as
-            # browser assets; original executable scripts remain removed.
-            if any(s in mime.lower() for s in ("javascript", "html", "json", "svg", "xml")):
+            # Never execute captured JavaScript or serve active source files
+            # as browser assets. SVG images are allowed because the sanitizer
+            # only ever references them from <img>/srcset/CSS url(), where the
+            # browser does not run any script they contain; <object>, <embed>,
+            # <iframe> and inline <script> (incl. inside inline SVG) are
+            # already dropped. Served SVG is marked nosniff below.
+            low_mime = mime.lower()
+            is_svg_image = "svg" in low_mime
+            if any(s in low_mime for s in ("javascript", "html", "json")) or (
+                    "xml" in low_mime and not is_svg_image):
                 continue
             try:
                 raw = (base64.b64decode(body, validate=True)
@@ -793,7 +808,7 @@ class CaptureReplay:
             if len(raw) > MAX_ASSET_BYTES:
                 continue
             token = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
-            self.assets[token] = (raw, mime, url)
+            self.assets[token] = (raw, "image/svg+xml" if is_svg_image else mime, url)
             self.urls[url] = ASSETS + token
 
         # Re-map CSS url() references inside the recorded CSS bytes.
