@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout, Error as PlaywrightError
 from record_site import ROOT, sanitize_har
 from navigation_analysis import analyze_recording
+from session_lab import lab as session_lab
 
 MARKER = "__MOCK_AUTO_EVENT__"
 
@@ -210,6 +211,8 @@ class Recorder:
         self.saved_signature = ""
         self.current_index = -1
         self.state_index = {}
+        # Session-flow categories chosen by the operator, keyed by state.
+        self.labels = {}
         page.on("console", self.on_console)
         page.on("framenavigated", self.on_frame_navigation)
 
@@ -424,6 +427,34 @@ class Recorder:
         print(f"{'Revisited' if revisited else 'Auto snapshot'} {idx}: {reason} ({url})")
         return True
 
+    def label(self, category):
+        """Label the screen that is saved as current; refuse an unsaved one.
+
+        Labelling never creates a snapshot itself, so it cannot add a
+        transient state or change which action caused a transition.
+        """
+        if self.current_index < 0:
+            print("No screen saved yet.")
+            return None
+        state = self.state()
+        if state is not None and self.pending is None:
+            signature = hashlib.sha256((state[0] + "\n" + state[1]).encode()).hexdigest()
+            unsaved = signature != self.saved_signature
+        else:
+            unsaved = self.pending is not None
+        if unsaved:
+            print("This screen is not saved yet. Wait for the auto snapshot "
+                  "(or press s), then label it.")
+            return None
+        index = self.current_index
+        if category is None:
+            self.labels.pop(index, None)
+            print(f"Removed the label from state {index}.")
+        else:
+            self.labels[index] = category
+            print(f"Labelled state {index} as {category}.")
+        return index
+
     def poll(self):
         if not self.steps:
             self.snapshot("initial")
@@ -520,6 +551,10 @@ def main():
     print("Recording:", out)
     print("Navigate in Chrome; each changed screen is saved automatically.")
     print("In THIS PowerShell window: Enter = check, s + Enter = snapshot, q + Enter = stop.")
+    category_table = session_lab.categories()
+    print("Session flow labels for the current screen (optional): " +
+          " | ".join(f"{k} {v}" for k, v in category_table.items()) +
+          " | u = remove label | l = list labels")
     if args.allow_live_post:
         print("LIVE POST MODE: POST requests WILL reach the actual website.")
         print("Use only public, authorized, non-sensitive interactions; do not sign in.")
@@ -595,6 +630,14 @@ def main():
                         break
                     if command == "s":
                         recorder.snapshot("manual")
+                    elif command in category_table:
+                        recorder.label(category_table[command])
+                    elif command == "u":
+                        recorder.label(None)
+                    elif command == "l":
+                        print("Labels:", json.dumps(
+                            {str(k): v for k, v in sorted(recorder.labels.items())},
+                            ensure_ascii=False))
                 if running:
                     recorder.poll()
         except KeyboardInterrupt:
@@ -615,6 +658,10 @@ def main():
         "harFile": "trace.har", "harGetEntries": count, "exportedAssets": assets,
     }
     (out / "bundle.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
+    session_lab.save_labels(out, recorder.labels)
+    if recorder.labels:
+        print(f"Saved {len(recorder.labels)} session flow labels to {session_lab.LABELS_FILE}. "
+              "Edit later with label-recording-windows.bat.")
     (out / "transitions.json").write_text(json.dumps(transitions, indent=2), encoding="utf-8")
     (out / "action-events.json").write_text(
         json.dumps(recorder.action_events, indent=2), encoding="utf-8"

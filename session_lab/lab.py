@@ -49,6 +49,108 @@ def catalog():
     return sites
 
 
+LABELS_FILE = "session-labels.json"
+# Flows of offline recordings loaded by the running proxy, keyed by
+# "<app>/<recording id>". Synthetic site names cannot contain "/".
+RECORDED = {}
+
+
+def categories():
+    return read(ROOT / "categories.json")
+
+
+def resolve_category(value):
+    """Accept a category number from categories.json or its exact label."""
+    table = categories()
+    value = str(value).strip()
+    if value in table:
+        return table[value]
+    for label in table.values():
+        if value.lower() == label.lower():
+            return label
+    raise ValueError(f"Unknown category: {value}")
+
+
+def load_labels(directory):
+    """Return {state index: category} saved beside a recording, or {}.
+
+    Labels live in their own file so the recorded evidence in bundle.json
+    is never rewritten when a screen is labelled after the fact.
+    """
+    path = Path(directory) / LABELS_FILE
+    if not path.exists():
+        return {}
+    raw = read(path).get("labels", {})
+    if not isinstance(raw, dict):
+        raise ValueError(f"Invalid labels in {path}")
+    labels = {}
+    for key, value in raw.items():
+        if not str(key).isdecimal() or not isinstance(value, str):
+            raise ValueError(f"Invalid label entry in {path}: {key}")
+        labels[int(key)] = resolve_category(value)
+    return labels
+
+
+def save_labels(directory, labels):
+    path = Path(directory) / LABELS_FILE
+    if labels:
+        write(path, {"version": 1, "labels": {str(k): labels[k] for k in sorted(labels)}})
+    elif path.exists():
+        path.unlink()
+
+
+def recorded_flow(bundle, steps, labels, step_url):
+    """Build a session flow from labelled recorded states.
+
+    Each category is one flow step, ordered by the first recorded state that
+    carries it; several states (an error variant, say) may share a step.
+    Unlabelled states, such as loading screens, are not steps.
+    Returns (site key, pages, {state index: flow step}) or None.
+    """
+    labels = {i: c for i, c in labels.items() if 0 <= i < len(steps)}
+    if not labels:
+        return None
+    order = []
+    for index in sorted(labels):
+        if labels[index] not in order:
+            order.append(labels[index])
+    pages = [{"category": c, "states": [], "url": "", "recorded": True} for c in order]
+    state_steps = {}
+    for index in sorted(labels):
+        flow_step = order.index(labels[index])
+        state_steps[index] = flow_step
+        pages[flow_step]["states"].append(index)
+        if not pages[flow_step]["url"]:
+            pages[flow_step]["url"] = step_url(index)
+    key = f"{bundle.get('app') or 'recording'}/{bundle.get('id') or 'unnamed'}"
+    return key, pages, state_steps
+
+
+def register_recorded(key, pages):
+    RECORDED[key] = pages
+
+
+def all_sites():
+    return {**catalog(), **RECORDED}
+
+
+def track_recorded(key, body):
+    """Record a tracker event from a replayed recording page.
+
+    The proxy decides the site key from the request host, so a page can only
+    log events for its own recording. Only step numbers, the event type and
+    the session token are accepted; input values are never part of the event.
+    """
+    if not body or len(body) > 512:
+        raise ValueError("Invalid event request")
+    data = json.loads(body)
+    if not isinstance(data, dict) or data.get("site", key) != key:
+        raise ValueError("Invalid event")
+    data["site"] = key
+    initialize()
+    return track(data, {key: RECORDED[key]})
+
+
 def record(name, manager=False):
     if not NAME.fullmatch(name):
         raise ValueError("Use letters, numbers, underscores or hyphens for the site name")
@@ -203,7 +305,7 @@ def dispatch(path, method, body=None, mount=""):
             initialize()
             return json_response(200, track(json.loads(body), catalog()))
         if path == "/api/catalog":
-            return json_response(200, catalog())
+            return json_response(200, all_sites())
         if path == "/api/history":
             initialize()
             return json_response(200, history())

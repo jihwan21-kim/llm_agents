@@ -27,13 +27,16 @@ function renderSites(sites, runs) {
   list.replaceChildren();
   for (const [site, pages] of Object.entries(sites)) {
     const row = node("article", "");
+    const recorded = pages.some(page => page.recorded);
     const link = node("a", site);
-    link.href = mount + pages[0].path;
+    // Recorded flows open on their original replayed origin through the proxy.
+    link.href = recorded ? pages[0].url : mount + pages[0].path;
     link.target = "_blank";
     link.rel = "noopener";
     const count = runs.filter(run => run.site === site).length;
     row.append(link, node("span", pages.map(page => page.category).join("  →  ")),
-      node("small", pages.length + " pages · " + count + " sessions"));
+      node("small", (recorded ? "recorded site · " : "") +
+        pages.length + " steps · " + count + " sessions"));
     list.append(row);
   }
   if (!list.childElementCount) list.textContent = "No sites recorded yet.";

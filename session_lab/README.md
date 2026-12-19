@@ -45,3 +45,11 @@ Edit categories.json for future labels. Each sites/<name>/metadata.json contains
 - Entered marks page initialization. Filled marks the first nonempty input. Submitted marks the navigation click. A step may skip Filled. The database retains the first timestamp per event per step and the dashboard shows the furthest state reached.
 - Use dummy text only. Input contents stay in the browser. Session numbers, labels, paths, event types and UTC timestamps persist locally in sessions.sqlite3, ignored by Git.
 - The recorder saves a sequence of local simulation steps using the bundled preview. The session list covers these simulations only.
+
+## Recorded sites
+
+Real-site recordings made with `record-site-windows.bat` can be tracked here
+too: label their screens with categories while recording or with
+`label-recording-windows.bat`, then replay them with the mock proxy. They are
+listed as "recorded site" in the dashboard and open on their original
+replayed origin. See "Session tracking on recorded sites" in the main README.

@@ -14,7 +14,7 @@ from mitmproxy import http
 from mitmproxy.options import Options
 from mitmproxy.tools.dump import DumpMaster
 
-from capture_replay import CaptureReplay, SCRIPT_INDEX
+from capture_replay import CaptureReplay, SCRIPT_INDEX, SESSION_EVENTS
 from navigation_editor import (NavigationEditError, EDITOR, EDITOR_JS_PATH,
                                EDITOR_STATE, EDITOR_SAVE, EDITOR_HTML, EDITOR_JS,
                                SENSITIVE_PATH, SENSITIVE_ATTR)
@@ -22,6 +22,7 @@ from gym.fixture_receipt import parse_fixture_receipt, FixtureReceiptError
 from proxy_app import MockProxy, SITES
 from browser_mail import BrowserMailbox, MAIL_URL
 from mailbox_recordings import load_recording_directories
+from session_lab import lab as session_lab
 
 ROOT = Path(__file__).resolve().parent
 CSP = (
@@ -32,6 +33,40 @@ CSP = (
     "frame-ancestors 'none'"
 )
 ALLOWED_FIELDS = {"email", "password", "tel", "number", "other"}
+
+
+def register_session_flow(capture):
+    """Make a labelled recording visible to the session-lab dashboard."""
+    if not capture.session_flow:
+        return
+    key, pages = capture.session_flow
+    session_lab.register_recorded(key, pages)
+    print(f"Session tracking: {key} with steps "
+          + " -> ".join(page["category"] for page in pages)
+          + " (dashboard: http://mock.test/session-lab/)", flush=True)
+
+
+def session_event(request, capture):
+    """Handle the tracker's same-origin event POST for one recording.
+
+    Returns (status, JSON-serializable body). The site key comes from the
+    request host, never from the page. Only step, event type and session
+    token are stored; no request body is logged.
+    """
+    if not capture.session_flow:
+        return 404, "Session tracking is not enabled for this recording"
+    if request.method != "POST":
+        return 405, "Method not allowed"
+    if (request.headers.get("Origin") != request.scheme + "://" + capture.host
+            or request.headers.get("Content-Type", "").split(";", 1)[0].lower()
+            != "application/json"):
+        return 403, "Local event refused"
+    try:
+        return 200, session_lab.track_recorded(capture.session_flow[0],
+                                               request.raw_content or b"")
+    except (KeyError, TypeError, ValueError, UnicodeError,
+            session_lab.sqlite3.Error) as error:
+        return 400, str(error)[:180]
 
 
 class RecordedMockProxy(MockProxy):
@@ -58,6 +93,7 @@ class RecordedMockProxy(MockProxy):
                 self.capture.start_url).path or "/", "id": "recorded-page"},
         ])
         self.capture_events = []
+        register_session_flow(self.capture)
         print(f"Offline replay: {self.capture.host} with "
               f"{len(self.capture.steps)} snapshots and {len(self.capture.assets)} assets",
               flush=True)
@@ -140,6 +176,7 @@ class RecordedMockProxy(MockProxy):
                     # Rebuild the pages; do not alter bundle.json or HAR.
                     self.capture = CaptureReplay(
                         self.capture.directory, **self.replay_settings)
+                    register_session_flow(self.capture)
                 except (NavigationEditError, ValueError, OSError) as exc:
                     self._metadata_log("editor_rejected", path, "POST")
                     return self._respond(flow, 400, json.dumps({
@@ -159,6 +196,13 @@ class RecordedMockProxy(MockProxy):
                     self.capture.initial_step)).encode()
                 mime = "application/json; charset=utf-8"
             return self._respond(flow, 200, data if request.method == "GET" else b"", mime)
+
+        if path == SESSION_EVENTS:
+            status, data = session_event(request, self.capture)
+            self._metadata_log("session_event" if status == 200 else "session_event_rejected",
+                               path, request.method)
+            return self._respond(flow, status, json.dumps(data).encode(),
+                                 "application/json; charset=utf-8")
 
         if path == "/__mock_capture/fixture-receipt":
             # Only the packaged trusted demo may post fixed, non-sensitive
@@ -338,6 +382,7 @@ class ConfiguredMailboxProxy(MockProxy):
             if capture.host in self.captures:
                 raise ValueError(f"Two recordings use the same host: {capture.host}")
             self.captures[capture.host] = capture
+            register_session_flow(capture)
             safe = set()
             for index, step in enumerate(capture.steps):
                 step_url = urlsplit(step.get("url") or capture.start_url)
@@ -448,6 +493,10 @@ class ConfiguredMailboxProxy(MockProxy):
             return self.reply(flow, 403, b"Offline mock request blocked", "text/plain")
         if path == "/__mock_capture/event":
             return self._replay_click(flow, capture)
+        if path == SESSION_EVENTS:
+            status, data = session_event(request, capture)
+            return self.reply(flow, status, json.dumps(data).encode(),
+                              "application/json; charset=utf-8")
         # No external HTTP writes, original captured JS, or credential receipt.
         if request.method not in {"GET", "HEAD"}:
             return self.reply(flow, 405, b"Read-only recording", "text/plain")

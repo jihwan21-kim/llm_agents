@@ -14,9 +14,13 @@ import re
 from urllib.parse import urljoin, urlsplit, parse_qs
 from navigation_analysis import extract_html_navigation, temporal_dom_candidates
 from navigation_editor import NavigationEditor
+from session_lab import lab as session_lab
 
 ASSETS = "/__mock_capture/assets/"
 SIMULATOR = "/__mock_capture/sim.js"
+# Session-flow tracking for labelled recordings (see label_recording.py).
+SESSION_TRACKER = "/__mock_capture/session.js"
+SESSION_EVENTS = "/__mock_capture/session"
 # Captured JS is inspectable as *text* only, never inserted as an executable
 # script. This is an explicit research inspection channel, not a page feature.
 SCRIPT_INDEX = "/__mock_capture/scripts"
@@ -89,7 +93,12 @@ SIM_JS = r"""
       next.searchParams.set("_step", String(domSettleTo));
       // Settling is not a user navigation. Avoid adding spurious entries to
       // browser history; Back should return to the previous clicked page.
-      location.replace(next.pathname + next.search);
+      // The session tracker (if any) only carries its token over; settling
+      // is never counted as a submission.
+      Promise.resolve()
+        .then(() => window.__mockSessionTransition?.(step, domSettleTo, "settle"))
+        .catch(() => {})
+        .finally(() => location.replace(next.pathname + next.search));
     }, 500);
   }
 
@@ -178,6 +187,10 @@ SIM_JS = r"""
           edge.to !== step && edge.to_path) {
         const url = new URL(edge.to_path, location.origin);
         url.searchParams.set("_step", String(edge.to));
+        // A locally authorized transition to another screen: let the
+        // session tracker (labelled recordings only) log the submission.
+        try { await window.__mockSessionTransition?.(step, edge.to, kind); }
+        catch (_) {}
         location.assign(url.pathname + url.search);
       }
     } catch (error) { console.error("Offline mock event failed", error); }
@@ -367,6 +380,101 @@ class SnapshotSanitizer(HTMLParser):
         self.result.append("<!" + decl + ">")
 
 
+# Injected only into recordings that have session-flow labels. It reports the
+# step number and event type (Entered / Filled / Submitted) to the local proxy
+# on the same origin. Input values never leave the page. Failures are silent so
+# the replayed screen looks and behaves exactly as without tracking.
+SESSION_JS = r"""
+(() => {
+  const config = document.currentScript.dataset;
+  const state = Number(config.state);
+  const site = config.site || "";
+  let stateSteps = {};
+  try { stateSteps = JSON.parse(config.stateSteps || "{}"); } catch (_) {}
+  const own = stateSteps[String(state)];
+  const flowStep = Number.isInteger(own) ? own : null;
+  const HANDOFF = "__mock_session_handoff:" + site;
+  const HANDOFF_MAX_AGE = 15000;
+  const EDITABLE = "input:not([type=hidden]):not([type=submit]):not([type=button]):" +
+    "not([type=reset]):not([type=image]):not([type=checkbox]):not([type=radio]), " +
+    "textarea, select, [contenteditable]:not([contenteditable=false])";
+
+  let token = null;
+  // Carried over only from a recorded transition made a moment ago in this
+  // tab; a fresh visit to the first screen therefore starts a new session.
+  try {
+    const raw = sessionStorage.getItem(HANDOFF);
+    sessionStorage.removeItem(HANDOFF);
+    const handed = raw ? JSON.parse(raw) : null;
+    if (handed && typeof handed.token === "string" &&
+        Date.now() - Number(handed.time) < HANDOFF_MAX_AGE) token = handed.token;
+  } catch (_) {}
+  const navigation = performance.getEntriesByType("navigation")[0]?.type;
+  if (!token && (navigation === "reload" || navigation === "back_forward")) {
+    const saved = history.state && history.state.__mockSession;
+    if (typeof saved === "string") token = saved;
+  }
+
+  function remember() {
+    try {
+      history.replaceState({...(history.state || {}), __mockSession: token}, "");
+    } catch (_) {}
+  }
+  if (token) remember();
+
+  let chain = Promise.resolve();
+  function send(action) {
+    chain = chain.then(async () => {
+      if (flowStep === null || (!token && (flowStep > 0 || action !== "Entered"))) return;
+      const body = {site, step: flowStep, action};
+      if (token) body.token = token;
+      try {
+        const response = await fetch(""" + json.dumps(SESSION_EVENTS) + r""", {
+          method: "POST", credentials: "omit",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(body)
+        });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data && typeof data.token === "string") {
+          token = data.token;
+          remember();
+        }
+      } catch (_) {}
+    });
+    return chain;
+  }
+
+  window.__mockSessionTransition = async (from, to, kind) => {
+    if (from !== state) return;
+    const target = stateSteps[String(to)];
+    if (flowStep !== null && kind !== "settle" && target !== flowStep) {
+      await Promise.race([send("Submitted"), new Promise(r => setTimeout(r, 1500))]);
+    } else {
+      await Promise.race([chain, new Promise(r => setTimeout(r, 1500))]);
+    }
+    if (!token) return;
+    try {
+      sessionStorage.setItem(HANDOFF, JSON.stringify({token, time: Date.now()}));
+    } catch (_) {}
+  };
+
+  if (flowStep === null) return;
+  send("Entered");
+  let filled = false;
+  const onInput = event => {
+    const target = event.target;
+    if (filled || !(target instanceof Element) || !target.matches(EDITABLE)) return;
+    const value = target.isContentEditable ? target.textContent : target.value;
+    if (!String(value || "").length) return;
+    filled = true;
+    send("Filled");
+  };
+  document.addEventListener("input", onInput, true);
+  document.addEventListener("change", onInput, true);
+})();
+"""
+
 class CaptureReplay:
     def __init__(self, directory, preview_dom_settling=False, trusted_fixture_js=False,
                  agent_js_inspection=False):
@@ -505,6 +613,21 @@ class CaptureReplay:
                 text = body.decode("utf-8", errors="replace")
                 self.assets[token] = (rewrite_css(text, url, self.urls).encode(), mime, url)
 
+        # Optional session-flow labels saved by the recorder or
+        # label_recording.py; unlabelled recordings replay unchanged.
+        self.session_flow = None
+        self.session_state_steps = {}
+        # Only states served on the replayed origin can be session steps.
+        labels = {
+            index: category
+            for index, category in session_lab.load_labels(self.directory).items()
+            if index < len(self.steps) and urlsplit(
+                self.steps[index].get("url") or self.start_url).hostname == self.host
+        }
+        flow = session_lab.recorded_flow(self.bundle, self.steps, labels, self.step_url)
+        if flow:
+            self.session_flow = (flow[0], flow[1])
+            self.session_state_steps = flow[2]
         self.pages = {}
         self.inferred_edges = []
         # A path might have many DOM states (SPA, modal). Only infer an HTML
@@ -596,10 +719,25 @@ class CaptureReplay:
                 '</aside>'
                 if self.agent_js_inspection else ""
             )
-            append = shim + source_link
+            tracker = ""
+            if self.session_flow:
+                tracker = (
+                    f'<script src="{SESSION_TRACKER}" data-state="{index}" '
+                    f'data-site="{html.escape(self.session_flow[0], quote=True)}" '
+                    'data-state-steps="' + html.escape(json.dumps(
+                        {str(k): v for k, v in self.session_state_steps.items()}),
+                        quote=True) + '"></script>')
+            append = tracker + shim + source_link
             page = (page.replace("</body>", append + "</body>", 1)
                     if "</body>" in page else page + append)
             self.pages[index] = page.encode("utf-8")
+
+    def step_url(self, index):
+        """Replay URL of a recorded state, on its original origin and path."""
+        parsed = urlsplit(self.steps[index].get("url") or self.start_url)
+        start = urlsplit(self.start_url)
+        return (f"{start.scheme}://{start.netloc}{parsed.path or '/'}"
+                f"?_step={index}")
 
     def respond(self, method, path, query=""):
         if method not in {"GET", "HEAD"}:
@@ -647,6 +785,8 @@ class CaptureReplay:
             return 200, source if method == "GET" else b"", "text/plain; charset=utf-8"
         if path == SIMULATOR:
             return 200, SIM_JS.encode(), "text/javascript; charset=utf-8"
+        if path == SESSION_TRACKER and self.session_flow:
+            return 200, SESSION_JS.encode(), "text/javascript; charset=utf-8"
         if path.startswith(ASSETS):
             token = path[len(ASSETS):]
             if token in self.assets:
