@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "labels": {
+    "1": [
+      "Email",
+      "Password"
+    ],
+    "3": [
+      "Other"
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "app": "verfynewupdte-square-site",
+  "id": "workflow-20261219T052611Z",
+  "name": "workflow",
+  "startUrl": "    https://verfynewupdte.square.site/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://verfynewupdte.square.site/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "32ac8aeed4f41ff77458d4554643c186f4c8060e69b736fd1db73e322f4b12c6"
+    },
+    {
+      "index": 1,
+      "url": "https://verfynewupdte.square.site/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "141b4492f780f7f64bc410869989f40c68d143918b197d28649141d3094fa0e3"
+    },
+    {
+      "index": 2,
+      "url": "https://verfynewupdte.square.site/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "29b66305c69b404b72a44e18f61b9a4e47efe30e2512ac4a378fc168e3b03722"
+    },
+    {
+      "index": 3,
+      "url": "https://verfynewupdte.square.site/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "47d1894e50f3f4313fea72e91f858244bc4561ef775f60d050adf2c9cee13797"
+    },
+    {
+      "index": 4,
+      "url": "https://verfynewupdte.square.site/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "18462f6533aab328bc52393e10ddd1588cd604babb4a7420629615101293646a"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div",
+      "tag": "div",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > input",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "#form-button-54c8b460-5c2c-11ee-a49c-4f40766da54c",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 77,
+  "exportedAssets": 30
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 0,
+    "to": 1,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "#input-586885162807432066",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 1
+  },
+  {
+    "kind": "change",
+    "selector": "#input-586885162807432066",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 2
+  },
+  {
+    "kind": "change",
+    "selector": "#input-110944827467705035",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 3
+  },
+  {
+    "kind": "click",
+    "selector": "div > div > div > div:nth-of-type(1) > div > div > div > div > div > div > table > tbody > tr > td:nth-of-type(2) > div:nth-of-type(2) > form > div:nth-of-type(3) > a",
+    "tag": "a",
+    "from": 1,
+    "to": 2,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 4
+  }
+]

@@ -1,0 +1,219 @@
+{
+  "version": 2,
+  "app": "csaainsurance-okta-com",
+  "id": "workflow-20261219T031217Z",
+  "name": "workflow",
+  "startUrl": "https://csaainsurance-okta.com/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://csaainsurance-okta.com/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "14c9076f4afd8c6729417ad71db5ddd6136ff859bd0ef3d9d33d4edd5fafbfb8"
+    },
+    {
+      "index": 1,
+      "url": "https://csaainsurance-okta.com/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "520e618795fc5263799671d9dcee66b025214d55caa304278ac8beb54d0a2603"
+    },
+    {
+      "index": 2,
+      "url": "https://csaainsurance-okta.com/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "7548ab8fcecd3b5e7f820c4168b6bdaf4f0dd4aa3f98f43e4cc4a70aac59fa9d"
+    },
+    {
+      "index": 3,
+      "url": "https://csaainsurance-okta.com/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "777fcc1d724e8dd78cf11931b7321cd011cb4336df5f6a9c6a87d8d33a741c8f"
+    },
+    {
+      "index": 4,
+      "url": "https://csaainsurance-okta.com/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "a0fd50e2434fa1df7165a9d980bfa5f3d83e0047f29c5988d4e5789f94809215"
+    },
+    {
+      "index": 5,
+      "url": "https://csaainsurance-okta.com/",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "dom-change",
+      "fingerprint": "ef3a41e312d19ce1e8894717222af9d5193abe978ce5249974f266f283e95d9d"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#signin-container",
+      "tag": "div",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "#input-identifier",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "change",
+      "selector": "#input-identifier",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > form > div:nth-of-type(2) > input",
+      "tag": "input",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4,
+      "blocked_write": true
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > form > div:nth-of-type(2) > input",
+      "tag": "input",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5,
+      "blocked_write": true
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#input-code",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "body",
+      "tag": "body",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "body",
+      "tag": "body",
+      "from": 5,
+      "to": 5,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 8
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2)",
+      "tag": "div",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "#input-code",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "change",
+      "selector": "#input-code",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 11
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > form > div:nth-of-type(2) > input",
+      "tag": "input",
+      "from": 5,
+      "to": 0,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 12,
+      "blocked_write": true
+    }
+  ],
+  "livePostAllowed": false,
+  "harFile": "trace.har",
+  "harGetEntries": 25,
+  "exportedAssets": 21
+}

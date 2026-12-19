@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical System Alert</title>
+
+<style>
+:root{
+  --bg:#f3f4f6;
+  --panel:#ffffff;
+  --border:#cbd5e1;
+  --border-soft:#e5e7eb;
+  --text:#111827;
+  --muted:#4b5563;
+  --blue:#2563eb;
+  --red:#b91c1c;
+  --red-soft:#fee2e2;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ===== OS WINDOW ===== */
+.window{
+  width:100%;
+  max-width:780px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  box-shadow:0 22px 45px rgba(0,0,0,.2);
+}
+
+/* ===== TITLE BAR ===== */
+.titlebar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  background:#f9fafb;
+  border-bottom:1px solid var(--border-soft);
+  font-size:14px;
+  font-weight:600;
+}
+
+.os-icon{
+  width:16px;height:16px;
+  border-radius:3px;
+  background:#b91c1c;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+}
+
+/* ===== CONTENT ===== */
+.content{padding:18px 20px 22px}
+
+/* ===== COUNTDOWN ===== */
+.timer-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  background:var(--red-soft);
+  border:1px solid #fecaca;
+  margin-bottom:14px;
+}
+
+.timer-label{
+  font-size:14px;
+  font-weight:700;
+  color:#7f1d1d;
+}
+
+.timer{
+  font-family:Consolas, Menlo, monospace;
+  font-size:22px;
+  font-weight:900;
+  color:#b91c1c;
+  letter-spacing:1px;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{opacity:1}
+  50%{opacity:.55}
+  100%{opacity:1}
+}
+
+/* ===== ALERTS ===== */
+.alert{
+  display:flex;
+  gap:12px;
+  padding:14px;
+  border:1px solid;
+  margin-bottom:12px;
+  font-size:14px;
+}
+
+.alert-critical{
+  background:var(--red-soft);
+  border-color:#fecaca;
+}
+
+.alert .icon{
+  font-size:18px;
+  line-height:1;
+}
+
+.alert strong{
+  display:block;
+  margin-bottom:2px;
+}
+
+/* ===== DETAILS ===== */
+.section{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft);
+}
+
+.kv{
+  display:grid;
+  grid-template-columns:190px 1fr;
+  row-gap:8px;
+  font-size:14px;
+}
+.kv div:nth-child(odd){color:var(--muted)}
+
+/* ===== FINAL WARNING ===== */
+.final{
+  margin-top:16px;
+  padding:14px;
+  background:#fef2f2;
+  border:1px solid #fecaca;
+  font-size:14px;
+}
+
+.final strong{color:#b91c1c}
+
+/* ===== BUTTON BAR ===== */
+.actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft);
+}
+
+.btn{
+  min-width:180px;
+  padding:9px 16px;
+  font-size:14px;
+  font-weight:700;
+  border-radius:4px;
+  cursor:pointer;
+}
+
+.btn-primary{
+  background:#2563eb;
+  border:1px solid #1e40af;
+  color:#ffffff;
+}
+
+.btn-primary:hover{background:#1e40af}
+
+/* ===== FOOTER ===== */
+.footer{
+  margin-top:10px;
+  font-size:12px;
+  color:#6b7280;
+}
+</style>
+
+<!-- EXIT INTENT — CRITICAL -->
+<style>
+#exitOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(17,24,39,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+#exitDialog{
+  width:440px;
+  background:#ffffff;
+  border:1px solid #cbd5e1;
+  box-shadow:0 25px 60px rgba(0,0,0,.4);
+}
+
+#exitDialog .titlebar{
+  background:#fef2f2;
+  border-bottom:1px solid #fecaca;
+}
+
+#exitDialog .content{
+  font-size:14px;
+}
+
+#exitTimer{
+  margin-top:8px;
+  font-family:Consolas, Menlo, monospace;
+  font-size:18px;
+  font-weight:900;
+  color:#b91c1c;
+}
+</style>
+
+</head><body><div id="exitOverlay">
+  <div id="exitDialog">
+    <div class="titlebar">
+      <div class="os-icon">!</div>
+      Critical System Warning
+    </div>
+    <div class="content">
+      Leaving now will allow the automated purge process to continue.
+      <br><br>
+      <strong>Cloud data deletion begins in:</strong>
+      <div id="exitTimer">—</div>
+    </div>
+    <div class="actions">
+  <a href="#">
+    <button class="btn btn-primary">
+      Stop Deletion &amp; Restore
+    </button>
+  </a>
+</div>
+  </div>
+</div>
+
+
+
+
+
+<!-- ENTRY POPUP -->
+<style>
+#entryOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(17,24,39,.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+#entryDialog{
+  width:440px;
+  background:#fff;
+  border:1px solid #cbd5e1;
+  box-shadow:0 25px 60px rgba(0,0,0,.4);
+}
+
+#entryDialog .titlebar{
+  background:#fef2f2;
+  border-bottom:1px solid #fecaca;
+}
+
+#entryDialog .content{
+  font-size:14px;
+}
+
+#entryTimer{
+  margin-top:8px;
+  font-family:Consolas,Menlo,monospace;
+  font-size:18px;
+  font-weight:900;
+  color:#b91c1c;
+}
+</style>
+
+<div id="entryOverlay">
+  <div id="entryDialog">
+    <div class="titlebar">
+      <div class="os-icon">!</div>
+      Critical System Warning
+    </div>
+
+    <div class="content">
+      Your Cloud Storage subscription has expired and your files are scheduled for deletion.
+
+      <br><br>
+
+      <strong>Automatic deletion begins in:</strong>
+
+      <div id="entryTimer">09:57</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="entryBtn">
+        Stop Deletion &amp; Restore
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="window">
+  <div class="titlebar">
+    <div class="os-icon">!</div>
+    Critical Cloud Storage Alert
+  </div>
+
+  <div class="content">
+
+    <!-- COUNTDOWN -->
+    <div class="timer-box">
+      <div class="timer-label">AUTOMATED DATA DELETION IN PROGRESS</div>
+      <div class="timer" id="countdown">09:57</div>
+    </div>
+
+    <div class="alert alert-critical">
+      <div class="icon">⛔</div>
+      <div>
+        <strong>Immediate Data Loss Imminent</strong>
+        Your Cloud Storage subscription has lapsed and files are queued for deletion.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="kv">
+        <div>Storage status</div><div><strong>Disabled</strong></div>
+        <div>Affected data</div><div>Photos, videos, documents, backups</div>
+        <div>Deletion trigger</div><div>Retention window expired</div>
+        <div>System state</div><div style="color:#b91c1c">PURGE QUEUED</div>
+      </div>
+    </div>
+
+    <div class="final">
+      <strong>Final system warning:</strong><br>
+      If Cloud Storage is not restored before the countdown reaches zero,
+      all stored data will be permanently removed and cannot be recovered.
+    </div>
+
+   <div class="actions">
+  <button class="btn btn-primary">
+    Restore Cloud Storage Now
+  </button>
+</div>
+
+    <div class="footer">
+      Reference ID: CLD-CRIT-991 • Action required immediately
+    </div>
+
+  </div>
+</div>
+
+
+
+
+ 
+
+
+</body></html>

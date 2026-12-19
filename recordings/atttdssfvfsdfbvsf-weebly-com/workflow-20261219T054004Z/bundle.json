@@ -1,0 +1,98 @@
+{
+  "version": 2,
+  "app": "atttdssfvfsdfbvsf-weebly-com",
+  "id": "workflow-20261219T054004Z",
+  "name": "workflow",
+  "startUrl": "https://atttdssfvfsdfbvsf.weebly.com/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://atttdssfvfsdfbvsf.weebly.com/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "f22f7c085cb32533377e149214f517bfa24fa0d4570ea621b13032745612ae43"
+    },
+    {
+      "index": 1,
+      "url": "https://atttdssfvfsdfbvsf.weebly.com/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "c033ca79494799992ebaccf1fa4ad997253d289133ab12ef2f45a6e2c7b13a68"
+    },
+    {
+      "index": 2,
+      "url": "https://www.yahoo.com/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "manual",
+      "fingerprint": "44e1915a688906508699bc2e63fb5bb10ee22c94e35897d1874390f69673a3bc"
+    },
+    {
+      "index": 3,
+      "url": "https://www.yahoo.com/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "final",
+      "fingerprint": "bb3c10a99b973fea641476efbb7bd658e45d63b315b561251df294916fcbf41a"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#input-586885162807432066",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "#input-586885162807432066",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "change",
+      "selector": "#input-110944827467705035",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div:nth-of-type(1) > div > div > div > div > div > div > table > tbody > tr > td:nth-of-type(2) > div:nth-of-type(2) > form > div:nth-of-type(3) > a",
+      "tag": "a",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 1180,
+  "exportedAssets": 156
+}

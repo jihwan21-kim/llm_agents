@@ -1,0 +1,782 @@
+[
+  {
+    "file": "assets/6cbc66bab1918e6de933c3fa.css",
+    "mime": "text/css",
+    "url": "https://cdn11.editmysite.com/css/sites.css?buildtime=1796918582"
+  },
+  {
+    "file": "assets/22765b78776886792710f64c.css",
+    "mime": "text/css",
+    "url": "https://cdn11.editmysite.com/css/old/fancybox.css?buildtime=1796918582"
+  },
+  {
+    "file": "assets/02e101f3c1476782d4140bc0.css",
+    "mime": "text/css",
+    "url": "https://cdn11.editmysite.com/css/social-icons.css?buildtime=1796918582"
+  },
+  {
+    "file": "assets/bc2fb36b7a41b2d22796d224.css",
+    "mime": "text/css",
+    "url": "https://atttdssfvfsdfbvsf.weebly.com/files/main_style.css?1796926252"
+  },
+  {
+    "file": "assets/47830381967674cdd064bbd9.css",
+    "mime": "text/css",
+    "url": "https://cdn2.editmysite.com/fonts/Lato/font.css?2"
+  },
+  {
+    "file": "assets/5b07b7cc11056c2b320f28d5.css",
+    "mime": "text/css",
+    "url": "https://cdn2.editmysite.com/fonts/Montserrat/font.css?2"
+  },
+  {
+    "file": "assets/678c7c1e7b5510357b8a98fa.css",
+    "mime": "text/css",
+    "url": "https://cdn2.editmysite.com/fonts/Lora/font.css?2"
+  },
+  {
+    "file": "assets/590868398a380f4de01a4258.css",
+    "mime": "text/css",
+    "url": "https://cdn2.editmysite.com/fonts/Cookie/font.css?2"
+  },
+  {
+    "file": "assets/ee05cad8572f52d4c5ed2347.jpg",
+    "mime": "image/jpeg",
+    "url": "https://atttdssfvfsdfbvsf.weebly.com/uploads/1/5/6/6/156659562/new-att_orig.jpg"
+  },
+  {
+    "file": "assets/2091ce923f01e1c84db33f0a.jpg",
+    "mime": "image/jpeg",
+    "url": "https://atttdssfvfsdfbvsf.weebly.com/uploads/1/5/6/6/156659562/capture-yahoo-down_orig.jpg"
+  },
+  {
+    "file": "assets/e42d383c2de8be61633ef6b6.png",
+    "mime": "image/png",
+    "url": "https://cdn11.editmysite.com/images/site/footer/footer-toast-published-image-1.png"
+  },
+  {
+    "file": "assets/f0590551705610cd6f1247c3.woff2",
+    "mime": "font/woff2",
+    "url": "https://cdn2.editmysite.com/fonts/Montserrat/regular.woff2"
+  },
+  {
+    "file": "assets/e3eaef581648e55226f1f673.woff2",
+    "mime": "font/woff2",
+    "url": "https://cdn2.editmysite.com/fonts/Montserrat/bold.woff2"
+  },
+  {
+    "file": "assets/6d8c6984435f0aa9a7ff6f9a.woff2",
+    "mime": "font/woff2",
+    "url": "https://cdn2.editmysite.com/fonts/Lato/regular.woff2"
+  },
+  {
+    "file": "assets/5bd3b0df8e87f285e5595118.woff2",
+    "mime": "font/woff2",
+    "url": "https://cdn2.editmysite.com/fonts/Lato/light.woff2"
+  },
+  {
+    "file": "assets/aaf9583e6e9d77e000f771dc.css",
+    "mime": "text/css",
+    "url": "https://cdn11.editmysite.com/css/free-footer-v3.css?buildtime=1797636567"
+  },
+  {
+    "file": "assets/358458914c87fd9a2ef0b6da.woff2",
+    "mime": "font/woff2",
+    "url": "https://www.yahoo.com/_nca/_next/static/media/7553561d3efb1daf-s.p.woff2?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/98c221e370562721ae6e0873.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/1e5295c94fbac817.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/97e0280e029fabc382b1e46e.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/c28189b1906ac9b1.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/7beed2efbcd18822dbd0085a.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/8cd458221eff23e0.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/009542eb7e2b47b33e3103c0.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/d759e58fb234d1b4.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/2b694e218f241bd03ced7955.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/01d672aa41ee66fc.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/030956a13d5ba6a1ff47cd63.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/b181fdb50a33080b.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/ff902089b0a59ae99c46ffc6.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/c7fdcc02025e305f.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/806fd3ec723c13c0284f929f.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/9f875bcd3b4876c3630a5cd04e9c4eb02c274ddf99e0b5ad40373ad2b960e242/lightyear_networkapi/smartcrop_w124_h124_faces%3Bquality_90%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2F2026-12%2F8dad9d6f-0dfb-4072-ae01-f4ef889b6796"
+  },
+  {
+    "file": "assets/74d33f74505d80ac89b6d428.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/bc19a8fad9961b2f78937d6c43dd828047efa66e03973bcadc26a0cd3efd2c94/lightyear_networkapi/smartcrop_w124_h124_faces%3Bquality_90%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2F2026-12%2Fc373309f-a85a-4414-8481-4fa72c5239a5"
+  },
+  {
+    "file": "assets/c9767aa25dec9623c6aa5ce5.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/62df4c9d326db9eb1e21d268386621a216ebf058b254c68bf05d92bb412e1c33/lightyear_networkapi/smartcrop_w124_h124_faces%3Bquality_90%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fthumb-ap26344527094067_4945.jpg"
+  },
+  {
+    "file": "assets/ec94bef1a842567a3794c6e3.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/ece8b79bc581367c4cc90e88819389c1016d4bcbae4a8d70daf36e8ca75c22aa/lightyear_networkapi/smartcrop_w124_h124_faces%3Bquality_90%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fap.org%2F9602d06a854e28d459a8b0786ea9af28.jpg"
+  },
+  {
+    "file": "assets/8eb27246f3b7366a6857d16f.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/5e57824ddf5dfee02e67b4d2c109225a92ecae2484f12e3d4359e816324f3306/lightyear_networkapi/smartcrop_w124_h124_faces%3Bquality_90%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fla_times_articles_853%2F3c126df76592f93151d61c41c5411c80.jpg_up.jpg"
+  },
+  {
+    "file": "assets/b8874707c072d74ea9b37430.woff2",
+    "mime": "font/woff2",
+    "url": "https://www.yahoo.com/_nca/_next/static/media/f35b5e6220b536eb-s.woff2?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/d57a8407d6ac6ade00525837.woff2",
+    "mime": "font/woff2",
+    "url": "https://www.yahoo.com/_nca/_next/static/media/4c5a69d047c2b2dc-s.woff2?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/9117a501242160f0376d6cab.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/fd23af0cd6aa0ec4f15e2f0933b57020338a7f974de0cfde0284b3105ff81a56/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F81eb92de-44a6-4c53-b3a6-c8bb3a215a15_3576b9966142bfa122f0f44ec38a963e02b9ac8e98070bc95618af22e3ed34af.jpg"
+  },
+  {
+    "file": "assets/b2770e77544cd2f1ec90c7d4.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/950f7c70e9a5f5a7b6ebb3c4ddfbfc91487f5a6de5ba4806923c674608aa1dfb/lightyear_networkapi/smartcrop_w80_h80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F40285560-3db7-11f0-8cef-1ceddb7a473f_4101.png_7371d47347a9a0e836595c5ee438601a786d110bfbd4efd4913c80421567e02b.png"
+  },
+  {
+    "file": "assets/1f806cf0859bbc3f9e56272d.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/40edecdc58e2c3d5c5ebad612849edba60578324d8802ae7bdc22e27feafed02/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F70630223-3712-4128-bc8b-7a6471ebffb9_83c9616b553b0cdc748709186267198aac5562b930ea3a912ffd22a604f0b717.jpg"
+  },
+  {
+    "file": "assets/cf9e825f7c8a858207bbe909.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/4e1e73bd11c1d03c98abdf4db7e2eafd3890f922914d734f9219ee3fa742449f/lightyear_networkapi/smartcrop_w80_h80%3Bformat_webp/https%3A%2F%2Fs.yimg.com%2Fos%2Fcreatr-uploaded-images%2F2021-11%2Faacb3290-4bb5-11ec-9dff-c91b8179f931"
+  },
+  {
+    "file": "assets/f29c9a220e3f3b332819cd3b.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/44ee5f540ed0b08cbedf476fc40502fea6af0fdc360988b9e0cb805a1e09447e/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F7ede131e-3be7-493b-9a27-ac304d69c954_b92b1cfac4a77ea44aaffb357feab5c43c4b9e4cbd729fc32e4ee040a0aff223.jpg"
+  },
+  {
+    "file": "assets/be00d15cacaf79d3cdb07dee.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/9fa7dd9a49c0c3a6f7a7a05d347e6ee0f285b84f9d785aa4dd427a7f14d9a495/lightyear_networkapi/smartcrop_w534_h304%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F9b6252be-0dfb-4d52-bd55-463687beb669_793ccf0e5525f1a78bc095591bb563384740188d4fa26c7f41995e1387ef79ab.jpg"
+  },
+  {
+    "file": "assets/afb79c18d537645ff6746a64.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/0f2b806dafb9fd6e9b7ca1fdb39a801ce2d247badc62b6ffa6ce5e37a47a1a13/lightyear_networkapi/smartcrop_w80_h80%3Bformat_webp/https%3A%2F%2Fs.yimg.com%2Fos%2Fcreatr-uploaded-images%2F2020-11%2Fec491b50-2b0f-11eb-bbff-a10db874d9ea"
+  },
+  {
+    "file": "assets/9f37c306cbc1b2590d4c116c.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/23937588db30a9267cd419864ea6cc903cd1740158e77ed7b4bd9d384f184a98/lightyear_networkapi/smartcrop_w534_h304%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F3c126df76592f93151d61c41c5411c80.jpg_up.jpg_67a8ccccd770e0386ede5035bee2854482c769bf5dfa45e6d64060d2b00f7983.jpg"
+  },
+  {
+    "file": "assets/de75abe0d92a661780dacddb.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/5e6db3ccd29f297279aec52791bf7424cb6c54edf4984f0d777029fa91a4cdc0/lightyear_networkapi/smartcrop_w80_h80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2FPR-LAT-LOGO-STK-480x480.jpg_5910fe7c145588256449b962ef69bca7302aa23e551d05136823bd649f100088.jpg"
+  },
+  {
+    "file": "assets/2218fe26ad95a6454f9fd91d.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/4e7e7391f20b993314c9f14b194650a3b5fde84e1232a1c8979f55fe2802aad9/lightyear_networkapi/smartcrop_w534_h304%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Ff48a9181-86f3-4b7a-a788-587d4c183e06_f94a67ea4169a286ccef537db485814604bd14a2c295cbadf6163d07696db733.jpg"
+  },
+  {
+    "file": "assets/07ae7ee2e6c270d7863eeb1d.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/0aae039404f9d6356823fc2b38839342ddda8cf5c8ab62a2a8d4a66e9c03c1c1/lightyear_networkapi/smartcrop_w520_h286_faces%3Bquality_85%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fstylecaster_935%2F5fb5ea30a960376796ae37a19984b923.jpg"
+  },
+  {
+    "file": "assets/427b77e68977f8896200e9a4.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/461edd08071178d1a9b4756ab14f4bdc688b2e0d3702bfce5f544f273ddf7be7/lightyear_networkapi/smartcrop_w80_h80%3Bformat_webp/https%3A%2F%2Fs.yimg.com%2Fos%2Fcreatr-uploaded-images%2F2023-06%2F6a90d7b0-16d0-11ee-bf7a-aa299c2b24e9"
+  },
+  {
+    "file": "assets/4c874b18058b0f4f42e1d2a3.ico",
+    "mime": "image/vnd.microsoft.icon",
+    "url": "https://www.yahoo.com/favicon.ico?b0867f93a36b360e"
+  },
+  {
+    "file": "assets/675ed8c55c51da1b3c7db60c.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/65ba6aa5d911e644.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/b8e1868a8c2fd74aa398c9d1.gif",
+    "mime": "image/gif",
+    "url": "https://sb.scorecardresearch.com/p2?c5=2023538075&c9=&c1=2&c2=7241469&c7=https%3A%2F%2Fwww.yahoo.com%2F&c8=Yahoo%20%7C%20Mail%2C%20Weather%2C%20Search%2C%20Politics%2C%20News%2C%20Finance%2C%20Sports%20%26%20Videos&c14=-1&gdpr=0&gdpr_consent=&cs_ucfr=1&cs_fpdm=*null&cs_fpdt=*null&cs_fpid=P5BocwCCQBlcdX8PvS49jxo9qVYSy1DDXGGOjEWyR-U&cs_fpit=c&ns_c=UTF-8&ns__t=1797658823662"
+  },
+  {
+    "file": "assets/6c14f028eefb134bb69003c3.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/pv/games/images/nextgen/600_x_400_main.webp"
+  },
+  {
+    "file": "assets/4e76804f6a0e2981057c416a.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/pv/games/images/nextgen/FMV_heroimage_samsung_600x400.webp"
+  },
+  {
+    "file": "assets/fdb20347cfd96d2975cf3d7b.gif",
+    "mime": "image/gif",
+    "url": "https://ad-delivery.net/px.gif?ch=1"
+  },
+  {
+    "file": "assets/6684d79f10deec6d706e0222.gif",
+    "mime": "image/gif",
+    "url": "https://ad-delivery.net/px.gif?ch=2"
+  },
+  {
+    "file": "assets/d391738bb2c15ad1e3b50f20.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/e81d810896431320.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/8effd2c73dcbf266947f976e.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/6cedd0a1002a2c62.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/7584fed8ee8adf0cc1b3ddc2.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/e23cfac571e4148f.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/0ed46d756ec16c9125cd3366.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/bc4b39433b377e75.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/dc5f2a4604e409937204012f.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/1820510758e80ce42afc74dfcc27a215d2f7ff83b423cfbccae1960d1ae0026a/lightyear_networkapi/smartcrop_w520_h286_faces%3Bquality_85%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Ftravel.travelleisure.com%2F69e8c40e1e8b9b9b38a1ee785f17b037.jpg"
+  },
+  {
+    "file": "assets/23fa99675835517a956b4b7e.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/cc6562d5e5cb8aff3fff7eba9dea165e4b7758dfde96e15239105a1de88e692a/lightyear_networkapi/smartcrop_w80_h80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2FYahoo-travel-leisure-circle-logo-dark-480px.png_652d1d9fa20991c39b8093ac9eb4961433c14ac883cdf484b276ed63bbc0582b.png"
+  },
+  {
+    "file": "assets/aacd4be100d5b7a0ca30662b.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/640784082824fc48c7d8734cddc10effae73149c627187792c801966b1e7d364/lightyear_networkapi/smartcrop_w520_h286_faces%3Bquality_85%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Ffox_news_text_979%2F1941dec667a4bf0454359543a3737d14.jpg"
+  },
+  {
+    "file": "assets/98e37feb1cd08a1996bb90e3.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/65669538505d742687e836ad6d5b6108913d17cdb89df5c1534d1ae8588136aa/lightyear_networkapi/smartcrop_w80_h80%3Bformat_webp/https%3A%2F%2Fs.yimg.com%2Fos%2Fcreatr-uploaded-images%2F2021-03%2Fc6f4ca70-8d7a-11eb-ba4d-ac4cbcde9ebe"
+  },
+  {
+    "file": "assets/0dafdfc3483ac3cd405345d4.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/6015803d5b222d53f9b86e551ca48cdea7046c390743f434ea897c53dec9b297/lightyear_networkapi/smartcrop_w520_h286_faces%3Bquality_85%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fguessing_headlights_178%2F687565adf3aee514a799cdf283ac42a9.jpg"
+  },
+  {
+    "file": "assets/c69f5422c8e2c996e1e77b42.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/70c776d4bc8d92ebb15c3c4dd01202e9f9cd0405c114121f8f7d88d177f365ac/lightyear_networkapi/smartcrop_w80_h80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fgh_logo.png_de6a0c0f88b25ac8cb4f7ccdb4fec43fd90bab7894c1f1f3a32fd41e8fe7ceca.png"
+  },
+  {
+    "file": "assets/68d7ac06a75d39f8de8f441e.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/8b54e12b2154808dcbb322f301a7d9ab84dfb766d942e8f70b1f3a3a7408a5f2/lightyear_networkapi/smartcrop_w520_h286_faces%3Bquality_85%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Finstyle_846%2Fad9aa3d0e07fbb0dfbce71cb205efafb.jpg"
+  },
+  {
+    "file": "assets/a723ed66073873b9c5001b4b.svg",
+    "mime": "image/svg+xml",
+    "url": "https://s.yimg.com/pv/static/scout-pictograms/v1/default.svg"
+  },
+  {
+    "file": "assets/4ee9cf2c6eb43c536d301fec.gif",
+    "mime": "image/gif",
+    "url": "https://idpix.media6degrees.com/orbserv/hbpix?pixId=873265&pcv=118&ptid=144&tpuv=01&tpu=y-HVmyzwxE2pTXh2.sAwaM4RhlTDn110aF47X1xgJH~A"
+  },
+  {
+    "file": "assets/8f25d8d20f95564874a66e44.css",
+    "mime": "text/css",
+    "url": "https://www.yahoo.com/_nca/_next/static/css/e77eef2f4feb48bd.css?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/97d82a69e6cc719d330df320.gif",
+    "mime": "image/gif",
+    "url": "https://uipglob.semasio.net/oath/1/info2?sType=sync&_sdv&sExtCookieId=y-XWFaY59E2oP1oESG3kI_qSuYeHiLNAebrt8-~A&sInitiator=external"
+  },
+  {
+    "file": "assets/429317c4be803a284dc2b5c8.gif",
+    "mime": "image/gif",
+    "url": "https://dpm.demdex.net/demconf.jpg?et:ibs%7cdata:dpid=30646"
+  },
+  {
+    "file": "assets/71d42e7960802be07f85a43d.woff2",
+    "mime": "font/woff2",
+    "url": "https://www.yahoo.com/_nca/_next/static/media/f0b1e3f007006b62-s.woff2?dpl=sha-66ae30e"
+  },
+  {
+    "file": "assets/53cfa0f871f2b2666ea7e5d6.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/lo/mysterio/api/9C12FE4EB7C78CB667936A72AC9E79A58758CBC1D1E9A6F0CFA9F97DDC17BD6C/subgraphmysterio/smartcrop_w100_h100_faces/https:%2F%2Fs.yimg.com%2Fbj%2Fd48d%2Fd48d44066a0fb969da32995c7aa55483.jpg"
+  },
+  {
+    "file": "assets/b54f220b70c19a99210667ba.jpg",
+    "mime": "image/jpeg",
+    "url": "https://s.yimg.com/lo/mysterio/api/B5355E9BF19F86B4DD76088960279255FC0C5FA81DD38E7548678D1F8548E86C/subgraphmysterio/smartcrop_w100_h100_faces/https:%2F%2Fs.yimg.com%2Fbj%2Fba7e%2Fba7e2764017b94737d67822d662e30c8.jpg"
+  },
+  {
+    "file": "assets/9cea680d5438857afc42a4a4.jpg",
+    "mime": "image/jpeg",
+    "url": "https://s.yimg.com/lo/mysterio/api/5F59689E5C87576CC5E3DDDD04D6FA8869CD250BB5E04004C77AEB50FA521722/subgraphmysterio/smartcrop_w100_h100_faces/https:%2F%2Fs.yimg.com%2Fbj%2Fc278%2Fc278ede3c0541c011e8818cc9d2e4a96.jpg"
+  },
+  {
+    "file": "assets/536d87d6f828a8f56c7b0f9c.jpg",
+    "mime": "image/jpeg",
+    "url": "https://s.yimg.com/zb/imgv1/813ea728-5116-36b8-a42b-695d38805e76/t_140x140"
+  },
+  {
+    "file": "assets/84fb29c297ec2fafe79bfdf9.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/pv/games/images/nextgen/fmv_appicon_cowboop_120x120.webp"
+  },
+  {
+    "file": "assets/ff7a6ed4f9f2211713580b7e.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/bgwzXJoQwxSJnCfhj0wf.g--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/ncaaf/20190606/500x500/indiana_wbgs.png"
+  },
+  {
+    "file": "assets/b5032d0e2273442ffa612506.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/VzdW6.m8oXBCi5QF193sKA--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/20260702/BYU_Cougars_500_wbg.png"
+  },
+  {
+    "file": "assets/1c1e8a3d33ce43911a7ae1ce.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/R1gT2zgQYQpEQSj_0d7BLQ--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/ncaaf/20181217/500x500/cincinnati_wbgs.png"
+  },
+  {
+    "file": "assets/5d67949b46f99e9880c2f104.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/i9zxs6p9UpayQlVsDQeBLw--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/20260701/__Alabama_Crimson_Tide_500_wbg.png"
+  },
+  {
+    "file": "assets/6e4b166ade8253e6684dafc0.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/eDMqtgIBbaTCXtJ70nOw9A--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/soccer/20181206/500x500/VancouverWhitecaps_wbg.png"
+  },
+  {
+    "file": "assets/a2aabec38c34272974b5a07f.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/x7neGRHOAJDJEa5yG.mFcw--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/soccer/20230405/500x500/new-england-revolution_wbg.png"
+  },
+  {
+    "file": "assets/824ddc5d39fa72579c22af04.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/NYykGFCAqqtwi0414k1ygA--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/nba/20191016/500x500/warriors_wbg.png"
+  },
+  {
+    "file": "assets/133fe3255e4bcd2043292b93.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/poCUTDtyopKD247BFEalOA--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/nba/20190508/500x500/raptors_wbgs.png"
+  },
+  {
+    "file": "assets/9e992a3c9a4d955511521f15.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/RsYVS.y5tk24wATLNcoIIQ--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/ncaaf/20181212/500x500/connecticut_wbg.png"
+  },
+  {
+    "file": "assets/51214cecf9427c0035350819.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/wL8BlH84Cox2nIQ7GHH0Zg--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/20260701/Florida_Atlantic_Owls_500_wbg.png"
+  },
+  {
+    "file": "assets/898a58970dac7a8650683a7f.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/dagcZfW6OyBPOQh9MKa0cw--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/20181126/nhl/500x500/blackhawks_wbg.png"
+  },
+  {
+    "file": "assets/564561fbd5d1d45e6128dd73.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/iu/api/res/1.2/baMVyOh7CgaeU_llXtkwrQ--~B/YXBwaWQ9c2hhcmVkO2ZpPWZpbGw7cT03NTtoPTUwO3c9NTA-/https://s.yimg.com/cv/apiv2/default/nhl/20201006/500x500/senators_wbg.png"
+  },
+  {
+    "file": "assets/9ee0826ee94971f6d7b17964.png",
+    "mime": "image/png",
+    "url": "https://pbs.yahoo.com/setuid?bidder=amx&gdpr=0&gdpr_consent=&gpp=DBAA&gpp_sid=-1&f=b&uid=4f62ae40-8dc4-45db-8940-3d723944cab7"
+  },
+  {
+    "file": "assets/463414fd2198bc9404f1fc27.css",
+    "mime": "text/css",
+    "url": "https://cdn.taboola.com/static/22/228515c2-9c18-491a-a142-95df43dd9630.css"
+  },
+  {
+    "file": "assets/92b8e175cd88fd0d05710086.css",
+    "mime": "text/css",
+    "url": "https://cdn.taboola.com/static/6b/6b91a1bc-8217-4d34-9774-28dc8fd0cd05.css"
+  },
+  {
+    "file": "assets/6b1d67ca42264d6c2a6c041b.css",
+    "mime": "text/css",
+    "url": "https://cdn.taboola.com/static/impl/css/yahoo_cr3_beta.css"
+  },
+  {
+    "file": "assets/63c316bcae60c64d36738c8c.css",
+    "mime": "text/css",
+    "url": "https://cdn.taboola.com/static/impl/css/YahooCR4FontWeb.css"
+  },
+  {
+    "file": "assets/941fefdb8b5b624cd4ad1a1c.gif",
+    "mime": "image/gif",
+    "url": "https://pixel.rubiconproject.com/tap.php?v=223352&nid=4584&put=CFoQtU7w6gtIStVrD1LHD44uHoMYp_1jHHsCZxIPhZs"
+  },
+  {
+    "file": "assets/22a5d34d7150e8497040077f.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=one_tag&google_hm=AAABoozQyEdNCmG6-MuplsNv-X7lVkG3kU4s7w&gdpr=0&gdpr_consent="
+  },
+  {
+    "file": "assets/2ed6467869a31250794335a1.bin",
+    "mime": "application/octet-stream",
+    "url": "https://cdn.taboola.com/static/impl/woff2/HelveticaNeue-Roman.woff2"
+  },
+  {
+    "file": "assets/69bf20d85d2aa457de99b86b.png",
+    "mime": "image/png",
+    "url": "https://pbs.yahoo.com/setuid?bidder=criteo&gdpr=0&gdpr_consent=&gpp=DBAA&gpp_sid=-1&f=i&uid=k-2SOMnM2RFK8KzR_u51ZbY7sAjyRsr7th-bF88A"
+  },
+  {
+    "file": "assets/941fefdb8b5b624cd4ad1a1c.gif",
+    "mime": "image/gif",
+    "url": "https://pixel.rubiconproject.com/tap.php?v=223352&nid=4584&put=CFoQtU7w6gtIStVrD1LHD44uHoMYp_1jHHsCZxIPhZs"
+  },
+  {
+    "file": "assets/18877bf01b67566c9c0e707c.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=onetag_eb&gdpr=1&gdpr_consent=&google_cm"
+  },
+  {
+    "file": "assets/65fc03a6f46057603be18f6b.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=openx&google_hm=Y2RhY2JhMmUtNWM0NC0yNzJkLWMzMzAtYTFmZWU2ZjljYmZi"
+  },
+  {
+    "file": "assets/5525e9611478dbccc5d1bb80.gif",
+    "mime": "image/gif",
+    "url": "https://sync.bidmatic.io/csync?t=a&ep=778669&extuid=a12c1f19-5030-4d78-86d6-eafb22733c0f&gdpr=0&gdpr_consent=[GDPR_CONSENT]&gpp=[GPP]&gpp_sid=[GPP_SID]"
+  },
+  {
+    "file": "assets/433032daf70477fe47d46ef6.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/1a18ce0ab937b3f95fe8af1945ef038e926af32d2ad5fde4506d4baef3efc8d9/lightyear_networkapi/smartcrop_w326_h182_faces%3Bquality_90%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fcenter-frame_0541.png"
+  },
+  {
+    "file": "assets/30c3adcc1430014de4aa83e8.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=one_tag&google_hm=AAABoozQyNdIi8rAiW693UPteZu8fyUb47SdLg&gdpr=1&gdpr_consent="
+  },
+  {
+    "file": "assets/7de7c0afebc7f9eb66073a6e.gif",
+    "mime": "image/gif",
+    "url": "https://us-u.openx.net/w/1.0/sd?id=537072991&val=CAESEFH9e74IJVRtOvd7Ie6vi-g&google_cver=1"
+  },
+  {
+    "file": "assets/941fefdb8b5b624cd4ad1a1c.gif",
+    "mime": "image/gif",
+    "url": "https://pixel.rubiconproject.com/tap.php?v=223352&nid=4584&put=CFoQtU7w6gtIStVrD1LHD44uHoMYp_1jHHsCZxIPhZs"
+  },
+  {
+    "file": "assets/d596ded5da4f2134de9d5569.gif",
+    "mime": "image/gif",
+    "url": "https://match.deepintent.com/usersync/159"
+  },
+  {
+    "file": "assets/2bdaeab1964334cbf22bef7f.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=one_tag&google_hm=AAABoozQykgZkxormysznWcBhMl20oSOWBp7NA&gdpr=0&gdpr_consent="
+  },
+  {
+    "file": "assets/feb868c6efd65d31af5e8355.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_hm=QRjoLkINBd3vYLetJUjz&google_push=&google_nid=inmobi_new_eb"
+  },
+  {
+    "file": "assets/caa0593c22c7bb887558dcdf.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/57f9c3a415807267e0af81b58ef1ee1a4a032085bd521cd7e366d4316561b697/lightyear_networkapi/smartcrop_w1114_h556_faces%3Bquality_85%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fstylecaster_935%2F5fb5ea30a960376796ae37a19984b923.jpg"
+  },
+  {
+    "file": "assets/84278db43a01aedce5f55b5a.gif",
+    "mime": "image/gif",
+    "url": "https://us-u.openx.net/w/1.0/sd?id=537072971&val=462f93a1-1e9e-4485-bb66-99846336dedb&ttd_puid=e1c369e4-9533-7989-d6d0-fb472c1b059b&gdpr=0&gdpr_consent="
+  },
+  {
+    "file": "assets/2019708f8debb653c3a5c196.gif",
+    "mime": "image/gif",
+    "url": "https://us-u.openx.net/w/1.0/sd?id=537073025&val=y-FhR9n7BE2p97fF.scUTezKgt.FYZI5oTn14-~A"
+  },
+  {
+    "file": "assets/d72ca01eabb4d142cd38e2cb.gif",
+    "mime": "image/gif",
+    "url": "https://pixel.rubiconproject.com/tap.php?v=8981&nid=2307&put=462f93a1-1e9e-4485-bb66-99846336dedb&gdpr=0&gdpr_consent=&expires=30"
+  },
+  {
+    "file": "assets/61b526efc8fe79b8fc992a83.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=rubicon&google_hm=OGU1ZjM1M2NlZGZkYzI1YTg3NzA0YWRhYWUyMmQ1YzE0NWQzMjVkYw&gdpr=0"
+  },
+  {
+    "file": "assets/27df3ceb969e859540f0240f.gif",
+    "mime": "image/gif",
+    "url": "https://pixel.rubiconproject.com/tap.php?v=7751&nid=2249&expires=30&gdpr=0&put=CAESEKVeUm9lRSHlFf_U66Xv2nY&google_cver=1"
+  },
+  {
+    "file": "assets/a306b6ec2da8684f8ad5c668.gif",
+    "mime": "image/gif",
+    "url": "https://pixel.rubiconproject.com/tap.php?v=31950&nid=2974&put=y-HtNCYyhE2oKd_k3dSLfXakg3TXAaCimQERxfbw--~A&gdpr=0"
+  },
+  {
+    "file": "assets/56e254a47c320ccecc09cf1c.bin",
+    "mime": "image/jxl",
+    "url": "https://sync.inmobi.com/setuid?bidderID=97&dspUserId="
+  },
+  {
+    "file": "assets/af277d8a122c6a03433f03c2.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=rp&google_hm=TVhUWk5DTUgtMUQtSVg2MQ==&google_push=&gdpr=0"
+  },
+  {
+    "file": "assets/30b011cfc32360fc270dd8f4.png",
+    "mime": "image/png",
+    "url": "https://cdn.taboola.com/libtrc/static/thumbnails/f539211219b796ffbb49949997c764f0.png"
+  },
+  {
+    "file": "assets/6bf12381d13a4d0fc45c0d74.png",
+    "mime": "image/png",
+    "url": "https://s.yimg.com/cv/apiv2/icons/yahoo.png"
+  },
+  {
+    "file": "assets/9d983a417a438e8fde83d3e4.png",
+    "mime": "image/png",
+    "url": "https://pbs-bunny.receptivity.io/setuid?bidder=appnexus&gdpr=&gdpr_consent=&gpp=&gpp_sid=&f=i&uid=1935894334031821261"
+  },
+  {
+    "file": "assets/a1ed4dc3a22454bc2efac600.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=yieldmo_dbm&google_hm=d3pZMFZWVjg4MFY0MVp0dGZTVEw=&us_privacy=1YNN"
+  },
+  {
+    "file": "assets/d16c3290011776a34ce45efa.png",
+    "mime": "image/png",
+    "url": "https://pbs.yahoo.com/setuid?bidder=triplelift&uid=113948836118882352779&gdpr=0&gdpr_consent=&gpp=DBAA&gpp_sid="
+  },
+  {
+    "file": "assets/d9e76faadadf95a23db01314.gif",
+    "mime": "image/gif",
+    "url": "https://ads.yieldmo.com/v000/sync?extinit=0&userid=1935894334031821261&pn_id=an&us_privacy=1YNN"
+  },
+  {
+    "file": "assets/57826d6953d89f925eba779c.gif",
+    "mime": "image/gif",
+    "url": "https://ads.yieldmo.com/v000/sync?tdid=462f93a1-1e9e-4485-bb66-99846336dedb"
+  },
+  {
+    "file": "assets/1082c809677cef8f3309ef7c.gif",
+    "mime": "image/gif",
+    "url": "https://eb2.3lift.com/xuid?mid=3658&xuid=462f93a1-1e9e-4485-bb66-99846336dedb&dongle=0cfd&gdpr=0&gdpr_consent="
+  },
+  {
+    "file": "assets/711aadbf49387f9886f08478.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=triplelift&gdpr=0&gdpr_consent=&us_privacy=&google_hm=MTEzOTQ4ODM2MTE4ODgyMzUyNzc5"
+  },
+  {
+    "file": "assets/ad6eb679d14c1f3b50dc45a3.gif",
+    "mime": "image/gif",
+    "url": "https://eb2.3lift.com/xuid?mid=2662&xuid=y-NebfU01E2oTyazFFB.Jugb5nQ2V6JD1ElVg964m9EA--~A&dongle=0883&gdpr=0&gpp=DBAA"
+  },
+  {
+    "file": "assets/9318093e32f03fd1b3060ce2.gif",
+    "mime": "image/gif",
+    "url": "https://eb2.3lift.com/xuid?mid=5989&xuid=CAESEInPcA6-1qdqlXfbnYcKKKU&dongle=c627&gdpr=0&gdpr_consent=&google_cver=1"
+  },
+  {
+    "file": "assets/eb9737f90f71d84e794563be.png",
+    "mime": "image/png",
+    "url": "https://pbs-yahoo-us.ay.delivery/setuid?bidder=msft&gdpr=0&gdpr_consent=&gpp=DBAA&gpp_sid=-1&f=i&uid=1935894334031821261"
+  },
+  {
+    "file": "assets/83242d0b31ca2fd7cd1cbd80.gif",
+    "mime": "image/gif",
+    "url": "https://eb2.3lift.com/xuid?mid=2319&xuid=CiQwMWEyOGNkMC1kYTIzLTc2NDMtODAwYS0yZTVkMDJjYWM1MjEQBBoCTkEgYg&dongle=4430"
+  },
+  {
+    "file": "assets/8475539f271ff527c3f02a0c.gif",
+    "mime": "image/gif",
+    "url": "https://simage2.pubmatic.com/AdServer/Pug?vcode=bz0yJnR5cGU9MSZjb2RlPTM0MzEmdGw9MTI5NjAw&piggybackCookie=CiQwMWEyOGNkMC1kYTM0LTc0MzAtODg5MC0zNTU2ZGU3NjEwMDcQBBoCTkEgJQ&gdpr=0&gdpr_consent="
+  },
+  {
+    "file": "assets/fffca1a531cba24b2283cd78.gif",
+    "mime": "image/gif",
+    "url": "https://simage2.pubmatic.com/AdServer/Pug?vcode=bz0yJnR5cGU9MSZjb2RlPTQwNjQmdGw9NDMyMDA=&piggybackCookie=y-o2jtOKtE2oB7Uro2EFymNMvfNHmW9YAMArVAE1k-~A&gdpr=0"
+  },
+  {
+    "file": "assets/fffca1a531cba24b2283cd78.gif",
+    "mime": "image/gif",
+    "url": "https://simage2.pubmatic.com/AdServer/Pug?vcode=bz0yJnR5cGU9MSZjb2RlPTQwNjQmdGw9NDMyMDA=&piggybackCookie=y-o2jtOKtE2oB7Uro2EFymNMvfNHmW9YAMArVAE1k-~A&gdpr=0"
+  },
+  {
+    "file": "assets/be4ed123c7ec7b0090924260.gif",
+    "mime": "image/gif",
+    "url": "https://simage2.pubmatic.com/AdServer/Pug?vcode=bz0yJnR5cGU9MSZjb2RlPTI4NDkmdGw9MTI5NjAw&piggybackCookie=462f93a1-1e9e-4485-bb66-99846336dedb&gdpr=0&gdpr_consent="
+  },
+  {
+    "file": "assets/34d648429bdce4ab74278dc2.gif",
+    "mime": "image/gif",
+    "url": "https://ib.adnxs.com/prebid/setuid?bidder=connectad&gdpr=0&gdpr_consent=&f=i&uid=6f815d20-049d-45f5-bb35-e7fe63943d5d&us_privacy=1YNN"
+  },
+  {
+    "file": "assets/6b108e04eb4fb601b8ae482b.gif",
+    "mime": "image/gif",
+    "url": "https://us.ck-ie.com/krshme82.gif?gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT]&us_privacy=[CCPA]&coppa=[COPPA]&puid=[UID]"
+  },
+  {
+    "file": "assets/f7ec0b3ca63c225d43875c3c.gif",
+    "mime": "image/gif",
+    "url": "https://sync.go.sonobi.com/us.gif?nw=kr&nuid=[UID]"
+  },
+  {
+    "file": "assets/fe2179558d36faaac44caca0.gif",
+    "mime": "image/gif",
+    "url": "https://capi.connatix.com/us/pixel?puid=0a5523a9-a6bd-4347-9d1d-87a0a136b748&pId=43&gdpr_consent=&callback=&us_privacy="
+  },
+  {
+    "file": "assets/6d79976928331ceb2652ddda.png",
+    "mime": "image/png",
+    "url": "https://pbs-bunny.receptivity.io/setuid?bidder=unruly&gdpr=&gdpr_consent=&gpp=&gpp_sid=&f=i&uid=RX-e0a7bc44-2b01-4087-9660-7babc3fdc43c-005"
+  },
+  {
+    "file": "assets/941fefdb8b5b624cd4ad1a1c.gif",
+    "mime": "image/gif",
+    "url": "https://pixel.rubiconproject.com/tap.php?v=223352&nid=4584&put=CFoQtU7w6gtIStVrD1LHD44uHoMYp_1jHHsCZxIPhZs"
+  },
+  {
+    "file": "assets/3f937464354bdee5012f61f7.gif",
+    "mime": "image/gif",
+    "url": "https://simage2.pubmatic.com/AdServer/Pug?vcode=bz0yJnR5cGU9MSZjb2RlPTMzNDMmdGw9MTI5NjAw&piggybackCookie=24436f28-d407-4d91-af6f-a2cf9cd9ec1e&gdpr=0&us_privacy=1YNN"
+  },
+  {
+    "file": "assets/c049dc0eae9a850e3dd3e73a.gif",
+    "mime": "image/gif",
+    "url": "https://simage2.pubmatic.com/AdServer/Pug?vcode=bz0yJnR5cGU9MSZjb2RlPTc4JnRsPTE1NzY4MDA=&piggybackCookie=1935894334031821261&gdpr=0&gdpr_consent=&us_privacy=1YNN&gpp=&gpp_sid="
+  },
+  {
+    "file": "assets/67a00c7c2a03fd5e076e80c1.gif",
+    "mime": "image/gif",
+    "url": "https://sync.go.sonobi.com/us.gif?nw=td&nuid=462f93a1-1e9e-4485-bb66-99846336dedb&pubid=b812bd55d6"
+  },
+  {
+    "file": "assets/246f0ce69300dc1e6a1a4dbe.gif",
+    "mime": "image/gif",
+    "url": "https://sync.go.sonobi.com/us.gif?nw=st&nuid=CiQwMWEyOGNkMC1kYTM0LTc0MzAtODg5MC0zNTU2ZGU3NjEwMDcQBBoCTkEgJQ"
+  },
+  {
+    "file": "assets/d5aa6dca59278d41a8bf4c94.png",
+    "mime": "image/png",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=one_tag&google_hm=AAABoozQ3pNyAf_JllrSxEgdB34erJlm_JPaHQ&gdpr=0&gdpr_consent="
+  },
+  {
+    "file": "assets/62477d6ab47245065973fb5d.gif",
+    "mime": "image/gif",
+    "url": "https://us-u.openx.net/w/1.0/sd?id=537082476&val=CiQwMWEyOGNkMC1kYTM0LTc0MzAtODg5MC0zNTU2ZGU3NjEwMDcQBBoCTkEgJQ&gdpr=&gdpr_consent="
+  },
+  {
+    "file": "assets/b2c93eaedfb977faf055763e.gif",
+    "mime": "image/gif",
+    "url": "https://us-u.openx.net/w/1.0/sd?id=537138692&val=di_e56a0981e40e1d81adaf8"
+  },
+  {
+    "file": "assets/97735fd6ec5fc0424290154a.gif",
+    "mime": "image/gif",
+    "url": "https://bh.contextweb.com/bh/rtset?pid=562539&ev=1491198a-f0aa-4de2-9e37-d34f850303c3&rurl=https%3A%2F%2Fus-u.openx.net%2Fw%2F1.0%2Fsd%3Fid%3D545637763%26val%3D%%VGUID%%"
+  },
+  {
+    "file": "assets/a67ddf4e7ca5731de59f68ef.gif",
+    "mime": "image/gif",
+    "url": "https://us-u.openx.net/w/1.0/sd?id=537073061&val=8077874151128240010&gdpr=0&gdpr_consent=&us_privacy=1YNN"
+  },
+  {
+    "file": "assets/683b81a8e3c64b9af26358aa.gif",
+    "mime": "image/gif",
+    "url": "https://simage2.pubmatic.com/AdServer/Pug?vcode=bz0yJnR5cGU9MSZjb2RlPTM0MzImdGw9MTI5NjAw&piggybackCookie=adcb141c-ddcf-420c-a485-cda0efbef5b2&gpp_sid=null&gpp=null&us_privacy=1YNN&gdpr_consent=null&gdpr=0"
+  },
+  {
+    "file": "assets/8bcbf999a6d3729f972446fe.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/67853ce5f8dc97c836154d1ff3d47d3a374edafeebc45e5211b4be1a50fb93ef/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fc373309f-a85a-4414-8481-4fa72c5239a5_312fcbba4543ac4db4472dfb4c6d7af7e1f7153d384d8ce6a12849ba1e50c14c.jpg"
+  },
+  {
+    "file": "assets/91b7508b865262fbdd819183.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/7d07f73dc013fdd95171bba5a22de3462809bf4aa6923f2b3d801c04ccdc065a/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fe27f2c70-2f80-11f0-9fbf-1859b7d14b88_f9a3b9b4b6445bb3890b98f7e5d1d5b6a65604411e043ba59c84a27b1a45c48f.jpg"
+  },
+  {
+    "file": "assets/ca97ed80f8ff66e5857ade24.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/656d44e26bd65909a57c5e90f88719e8852b30295c33efd296e7b25e11f4dd2f/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fmcdavdo-wd064_4623.jpg_ea973a10c8b3b04a634b124633b73acbbc263e5516a525b079fe89a18943c44d.jpg"
+  },
+  {
+    "file": "assets/8bd42aebdf5cf25f7365bcbc.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/0530a8e324fb66f0a50ac8d54f5457eeb0224830a842da5df801c3912f09fe46/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F9bfa9030-0ffc-11f0-9ff7-87bf05b7aa12_626af16a33fa941b0f5bbc06296035e5c64dc70e9ee3f3ab84082fd47b2fa61a.jpg"
+  },
+  {
+    "file": "assets/3f3a6dd047d8aa27e8ac49a4.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/192b49130af84258012bba16a4b9ea084fd77ea4e68bd6f2efc94e4942802abf/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F3697b03c-4249-4d19-92ab-93bf05ef24c8_6e2202cc4a7b73e4159e55601acd235863ca942c470260f568639db1f3831bd4.jpg"
+  },
+  {
+    "file": "assets/4b54a3a83378227fea754b13.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/d0127d60124711ce42e9ce395d2a45d85f2abf42161a04f792c5922e1fbac521/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fthumb-advents-cal_7187.jpg"
+  },
+  {
+    "file": "assets/88c0d9a9377a4c653e760dcc.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/3de1b747ce177e47eb62df236e17d9914e21f7a2c049bac1bbdb3fd3db316fc7/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F7c101e13-7a34-4ff6-9cf9-9aa713685a38_64e988a63a4786949773ae0e6d78e281c2a72f51fab9c758581b5310e023275f.jpg"
+  },
+  {
+    "file": "assets/21aa8e9b28867dc908449fd7.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/dff62ba1e340433802c0d660213426c7c18a6d14b7672880567b6d2e873c64a6/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2F71c82f8bf55d7696a719b93449e162d7.jpg_up.jpg_426609389e09cfea5df8312ec746a9bc42bc17086c6d70a1414beb4861f00d8c.jpg"
+  },
+  {
+    "file": "assets/09e5fd456bc1a7f3af8aea47.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/8fd55a8ef04765e361c2738944bcfec1ce6bc448628568acb1842ed2b35c5d44/lightyear_networkapi/smartcrop_w80_h80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Fforbes-logo-circle_3139.png_00517e6998734cd4c8bd2beb231ccf4baa30a30aaf1183487804eb559b2c585b.png"
+  },
+  {
+    "file": "assets/76b6afd98652776e19f6d124.webp",
+    "mime": "image/webp",
+    "url": "https://s.yimg.com/lo/mysterio/api/9a8067a7d5f811bf94c58e797683cb7adeac9324036eac8b577d8a669331038f/lightyear_networkapi/smartcrop_w1104_h620%3Bquality_85%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2Fuser-uploaded%2Ff9f23a1b-9bef-4255-b2c1-ffa512cf64ae_7a8645c93473141173c4fb30fdfd8d77deec9063f7c3935543f54c20d6e5c3a4.jpg"
+  }
+]

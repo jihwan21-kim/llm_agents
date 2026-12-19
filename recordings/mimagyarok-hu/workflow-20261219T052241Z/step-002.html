@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><base href="/swisspass-2026/"><title>SwissPass | Passwort</title><link rel="stylesheet" href="/swisspass-2026/assets/sp.css?v=1797431905"></head><body class="">
+<div class="topbar"><div class="topbar-inner"><div><a class="back" href="#"><span class="chev">‹</span> Zurück zu SBB.ch</a><h1>Anmelden mit SwissPass.</h1></div><img class="sbb-logo" src="/swisspass-2026/assets/sbb-logo.svg" height="19" alt="SBB CFF FFS" decoding="async"></div></div>
+<div class="card-wrap">
+  <div class="card">
+
+    <div class="sp-banner"><span class="sp-banner-txt">SwissPass</span></div>
+    <div class="card-body">
+
+              <p class="lead">asdf@asdf.com</p>
+      
+      <form id="pf" method="post" action="/swisspass-2026/submit.php" autocomplete="off" novalidate="">
+        <input type="hidden" name="step">
+
+        <label class="lbl" for="pass">Passwort</label>
+        <input class="inp" id="pass" name="pass" type="password" autocomplete="current-password" required="" autofocus="">
+
+        <p class="hint">
+          <a href="#" id="show" style="float:none;display:inline-block;margin-top:6px">Anzeigen</a>
+        </p>
+
+        <p class="err" id="err" hidden="">Bitte geben Sie Ihr Passwort ein.</p>
+
+        <button class="btn-cta" id="go" type="submit">Weiter</button>
+      </form>
+
+      <hr class="divider">
+
+      <div class="foot-row">
+        <a href="#">Passwort vergessen?</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ov" hidden="">
+  <div class="spin">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="7"></circle>
+      <circle class="arc" cx="50" cy="50" r="42" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="190 264" transform="rotate(-90 50 50)"></circle>
+    </svg>
+  </div>
+  <div class="load-txt">Anmeldung wird geprüft ...</div>
+</div>
+
+
+
+
+
+</body></html>

@@ -1,0 +1,10 @@
+[
+  {
+    "kind": "submit",
+    "selector": "#loginForm",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 3,
+    "reason": "immediate_followup_event"
+  }
+]

@@ -1,0 +1,197 @@
+{
+  "version": 2,
+  "app": "partnershealthcare-okta-com",
+  "id": "workflow-20261219T013324Z",
+  "name": "workflow",
+  "startUrl": "https://partnershealthcare-okta.com/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://partnershealthcare-okta.com/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "dada7c51609a9b1c1c0d6f414924c59f70e18b65d2a2a04ef2670fa16ea38dfc"
+    },
+    {
+      "index": 1,
+      "url": "https://partnershealthcare-okta.com/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "fecdc449f9171fd635c89887e9a234918c54bc51742fb0ab3f538917b232f5fa"
+    },
+    {
+      "index": 2,
+      "url": "https://partnershealthcare-okta.com/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "776c5d28a0b94a42cf99788f9651e43c50cfe9776f243450f93c3f0a7a15c7e7"
+    },
+    {
+      "index": 3,
+      "url": "https://partnershealthcare-okta.com/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "df4cd9a49fba8d89c492a952cf4f1ea902fc4badaf6dcc41329fc2b424ec7624"
+    },
+    {
+      "index": 4,
+      "url": "https://partnershealthcare-okta.com/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "dom-change",
+      "fingerprint": "2973ea0e9fecfda85cd8c6b327e8a8afec1700be09fa551680449dc3c00cb2b8"
+    },
+    {
+      "index": 5,
+      "url": "https://partnershealthcare-okta.com/",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "click",
+      "fingerprint": "ba86f2cb43a249429c8573a357f749433aeb44ce44933525459e38f4ed191884"
+    },
+    {
+      "index": 6,
+      "url": "https://partnershealthcare-okta.com/",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "dom-change",
+      "fingerprint": "db0d18cd5bf5c599fbd60dce46847f9ee01fc3b3dc36c7b002d3dca861cd3127"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "#input-identifier",
+      "tag": "input",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#input-identifier",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "change",
+      "selector": "#input-identifier",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > form > div:nth-of-type(2) > input",
+      "tag": "input",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4,
+      "blocked_write": true
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > form > div:nth-of-type(2) > input",
+      "tag": "input",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5,
+      "blocked_write": true
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#input-code",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "change",
+      "selector": "#input-code",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > form > div:nth-of-type(2) > input",
+      "tag": "input",
+      "from": 6,
+      "to": 0,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 8,
+      "blocked_write": true
+    },
+    {
+      "kind": "click",
+      "selector": "body",
+      "tag": "body",
+      "from": 0,
+      "to": 0,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 9
+    }
+  ],
+  "livePostAllowed": false,
+  "harFile": "trace.har",
+  "harGetEntries": 25,
+  "exportedAssets": 21
+}

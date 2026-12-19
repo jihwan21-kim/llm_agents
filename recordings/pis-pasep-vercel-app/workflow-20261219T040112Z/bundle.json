@@ -1,0 +1,282 @@
+{
+  "version": 2,
+  "app": "pis-pasep-vercel-app",
+  "id": "workflow-20261219T040112Z",
+  "name": "workflow",
+  "startUrl": "https://pis-pasep.vercel.app/govbr-login.html",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://pis-pasep.vercel.app/govbr-login.html",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "b2e242ebde26f04df8ca2a2a706a1e3ad430db33e1eac197b12e6d013353e1d5"
+    },
+    {
+      "index": 1,
+      "url": "https://pis-pasep.vercel.app/govbr-login.html",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "9b39ff165e04a49b9c6e9a0aa4fe3424681c97e006d957ac4e0b9b061896c17f"
+    },
+    {
+      "index": 2,
+      "url": "https://pis-pasep.vercel.app/govbr-senha.html?cpf=421.643.123-05",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "60d193144e9ac80e340c8ce395527d8e19e0f5db87b7041492fa9a86e5658871"
+    },
+    {
+      "index": 3,
+      "url": "https://pis-pasep.vercel.app/govbr-senha.html?cpf=421.643.123-05",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "ff3ade17934e6ebfb6dc150f98f998803d87e5cc718c6d88a94bdfd8d223e7b2"
+    },
+    {
+      "index": 4,
+      "url": "https://pis-pasep.vercel.app/govbr-resgate.html",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "ad26e63da31345fe2aab118e7346e420209932d89d22cd58fe14cceb6d77c8b2"
+    },
+    {
+      "index": 5,
+      "url": "https://pis-pasep.vercel.app/govbr-resgate.html",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "dom-change",
+      "fingerprint": "ca8d276ffb114bc0c381681468921fa24b5a0e113a2d5ed0ccc7ec81ce856981"
+    },
+    {
+      "index": 6,
+      "url": "https://pis-pasep.vercel.app/govbr-resgate.html",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "click",
+      "fingerprint": "7670cea4da91f7a965494f3f3fe4efb4c507acc16ce9a95f27f7df0971ec17d5"
+    },
+    {
+      "index": 7,
+      "url": "https://pis-pasep.vercel.app/agendando.html",
+      "html": "step-007.html",
+      "screenshot": "step-007.png",
+      "reason": "click",
+      "fingerprint": "3c8f1b3800ce3f5b4a705bc54837f3e6a04de8226fbc7a0479cadf70d5049dfd"
+    },
+    {
+      "index": 8,
+      "url": "https://pis-pasep.vercel.app/comprovante-pix.html",
+      "html": "step-008.html",
+      "screenshot": "step-008.png",
+      "reason": "browser_navigation",
+      "fingerprint": "ffbb5fd14a41d6dcbfa0445e34de73537b15f44885fa77f82c75b947b4600baf"
+    },
+    {
+      "index": 9,
+      "url": "https://pis-pasep.vercel.app/comprovante-pix.html",
+      "html": "step-009.html",
+      "screenshot": "step-009.png",
+      "reason": "dom-change",
+      "fingerprint": "af2fefb28dc99cf76b43b84bdc4dd2dd6211447e59e8f09848116a479fd4875e"
+    },
+    {
+      "index": 10,
+      "url": "https://pis-pasep.vercel.app/comprovante-pix.html",
+      "html": "step-010.html",
+      "screenshot": "step-010.png",
+      "reason": "dom-change",
+      "fingerprint": "f352abf2eb24bfa7036b0451b386f987b99098a87f245d7329c8bcd580a872aa"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#cpf-input",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "#cpf-input",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3,
+      "blocked_write": true
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > button:nth-of-type(1)",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4,
+      "blocked_write": true
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "#modal-pix",
+      "tag": "div",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "change",
+      "selector": "#modal-pix",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "#modal-pix",
+      "tag": "div",
+      "from": 6,
+      "to": 6,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 8
+    },
+    {
+      "kind": "change",
+      "selector": "#modal-pix",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "#modal-confirmar",
+      "tag": "button",
+      "from": 6,
+      "to": 7,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 10,
+      "blocked_write": true
+    },
+    {
+      "kind": "browser_navigation",
+      "selector": "",
+      "tag": "",
+      "from": 7,
+      "to": 8,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": "nav-4",
+      "blocked_write": true
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 8,
+      "to": 9,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 9,
+      "to": 10,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#pix-erro",
+      "tag": "div",
+      "from": 10,
+      "to": 10,
+      "outcome": "unfinished",
+      "observed": false,
+      "action_id": 11
+    }
+  ],
+  "livePostAllowed": false,
+  "harFile": "trace.har",
+  "harGetEntries": 48,
+  "exportedAssets": 15
+}

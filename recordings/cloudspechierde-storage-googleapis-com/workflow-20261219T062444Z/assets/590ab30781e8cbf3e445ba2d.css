@@ -1,0 +1,285 @@
+select::-ms-expand {
+  display: none;
+}
+select{
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: url(../images/select-arrow.png) right center no-repeat #fff !important;
+}
+
+input.has-error,
+select.has-error {
+  border: 1px solid orange !important;
+  background: url(../images/error-input.png) 99.5% 50% no-repeat #fff !important;
+}
+
+input.no-error, 
+select.no-error {
+    color: #222 !important;
+  background: url(../images/tick-input.png) 99.5% 50% no-repeat #fff !important;
+  border: 1px solid green !important;
+}
+
+#app_common_modal,
+#error_handler_overlay {
+  overflow: hidden;
+}
+
+#app_common_modal .app_modal_body {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+.status-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eeecec;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    border: 1px #81807c solid;
+}
+
+ 
+.pulse-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    position: relative;
+}
+
+ 
+.pulse-dot::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(46, 204, 113, 0.7);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+    }
+}
+
+.plan-dropdown-wrapper {
+    justify-content: center;
+}
+
+.license-upsell-modal{
+    max-width: 640px !important;
+}
+
+.license-upsell-modal__close{
+    display: inline-block;
+    width: fit-content;
+}
+
+.license-upsell-modal__close:hover{
+    background: transparent;
+}
+
+.license-upsell-modal__tag{
+    margin-bottom: 0;
+}
+
+.license-upsell-modal__decline{
+    width:fit-content;
+    margin:0 auto;
+}
+
+.license-upsell-modal__decline:hover{
+    background: transparent;
+}
+
+@media screen and (min-width:320px) and (max-width:767px) and (orientation:landscape) {
+  #app_common_modal .app_modal_body {
+    min-height: 180px;
+    margin: 30px auto;
+  }
+  #app_common_modal .app_modal_body iframe {
+    min-height: 180px;
+  }
+}
+
+@media screen and (min-width:320px) and (max-width:1200px) and (orientation:landscape) {
+  #app_common_modal .app_modal_body {
+    min-height: 180px;
+    margin: 30px auto;
+  }
+  #app_common_modal .app_modal_body iframe {
+    min-height: 180px;
+    height: 180px;
+    overflow-y: scroll;
+  }
+  #app_common_modal .app_modal_body,
+  #error_handler_overlay .error_handler_body {
+    height: auto;
+  }
+  .error_handler_body ul li {
+    font-size: 12px;
+  }
+  #error_handler_overlay .error_handler_body ul {
+    height: 180px;
+    overflow: scroll;
+  }
+}
+
+#app_common_modal_close,
+#error_handler_overlay_close {
+  line-height: 26px;
+  top: -15px;
+}
+#error_handler_overlay .error_handler_body{
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+html{
+    -webkit-text-size-adjust: 100%;
+}
+a[href^="tel"]{
+    color:inherit;
+    text-decoration:none;
+}
+
+.forThanks span{
+    display: block;
+}
+
+#loading-indicator:after,
+#loading-indicator:before{
+    display:none;
+}
+.white_box{
+    background: #fff;
+    border-radius: 5px;
+    color: #000;
+    font-family: arial;
+    font-size: 16px;
+    height: 110px;
+    padding:10px;
+    max-width: 300px;
+    width:95%;
+    z-index: 1;
+    text-align:center;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+}
+.white_box i,
+.white_box span{
+    display:block;
+}
+.white_box img{
+    max-width: 64px;
+    width: 100%;
+    display: inline-block;
+}
+
+.mob-only{display: none;}
+
+@media screen and (max-width: 767px){
+    div#licenseUpsellModal {
+    width: 90% !important;
+    }
+}
+
+@media(max-width:550px){
+    .desk-only{
+        display: none;
+    }
+    .mob-only{display: block;}
+    .page-header-divided-orderform__form-total-block{
+        margin-bottom: 0px;
+        padding: 0px 0px;
+    }
+    .page-header-divided-orderform__column {
+        padding: 0 0 15px;
+    }
+    .page-header-divided-orderform__plan-name, .page-header-divided-orderform__discount-price{
+        font-weight: 600;
+    }
+    .page-header-divided-orderform__product-price .p{
+        font-weight: 400;
+        color: #777;
+    }
+    .page-header-divided-orderform__product-image{
+        margin: 0px 5px;
+    }
+    .product-cell{
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .product-desc{align-items: center !important;}
+    .page-header-divided-orderform__form-total-block__total-row{
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(90, 99, 109, .1);
+        padding-top: 0px;
+        border-top: none;
+    }
+    .expanded-divided-header--dark{
+            padding-top: 15px;
+    }
+    .expanded-divided-header__title{
+        margin: 15px 0px;
+    }
+    .expanded-divided-header__subtitle{
+        margin-bottom: 15px;
+    }
+    .page-header-divided-orderform{
+        padding-top: 0px;
+    }
+    .monthly-toggle{
+        margin: 10px auto 10px;
+    }
+    .page-header-divided-orderform .free-gift-block{
+        margin-bottom: 0px;
+    }
+    .page-header-divided-orderform .free-gift-block__gift{
+        padding: 12px 12px;
+        margin-bottom: 15px;
+    }
+    .expanded-divided-header__title {
+        font-size: 30px;
+        line-height: 40px;
+    }
+}
+
+@media(max-width:480px){
+    .white_box span{
+        font-size:14px;
+    }
+}
+
+.buy-now-one__app-store{
+    width: 130px;
+}
+.playsTORE{
+    width: 110px;
+    margin-bottom: 8px;
+}
+
+
+
+

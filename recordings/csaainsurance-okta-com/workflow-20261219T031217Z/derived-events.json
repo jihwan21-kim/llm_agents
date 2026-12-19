@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "submit",
+    "selector": "#form-identify",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 4,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#form2",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 5,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "body > div:nth-of-type(2) > div:nth-of-type(2) > main > div:nth-of-type(2) > div > div > div:nth-of-type(2) > form",
+    "trusted": true,
+    "from": 5,
+    "parent_action_id": 12,
+    "reason": "immediate_followup_event"
+  }
+]

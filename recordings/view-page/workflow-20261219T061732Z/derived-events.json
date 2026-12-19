@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "change",
+    "selector": "#fullname",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 2,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#cc",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 4,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#expm",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 10,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#expy",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 12,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#cvv",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 14,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#form",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 22,
+    "reason": "immediate_followup_event"
+  }
+]

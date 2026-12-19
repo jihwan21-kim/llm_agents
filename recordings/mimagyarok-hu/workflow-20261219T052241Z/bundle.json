@@ -1,0 +1,254 @@
+{
+  "version": 2,
+  "app": "mimagyarok-hu",
+  "id": "workflow-20261219T052241Z",
+  "name": "workflow",
+  "startUrl": "    https://mimagyarok.hu/swisspass-2026/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://mimagyarok.hu/swisspass-2026/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "5980e65b9b9f8c3aa5de89b3fe7cd71f9a0557a7535434925062c9bc84c68e8e"
+    },
+    {
+      "index": 1,
+      "url": "https://mimagyarok.hu/swisspass-2026/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "1b4477d2de6d03f85cb183bc07802367c6d893c2cd7f04fb055566259e34a49d"
+    },
+    {
+      "index": 2,
+      "url": "https://mimagyarok.hu/swisspass-2026/password.php",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "265a795b7018b3997b8c9aef55f79f67f1d9ba5f21d18f4592f17582f5eda17c"
+    },
+    {
+      "index": 3,
+      "url": "https://mimagyarok.hu/swisspass-2026/password.php",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "02acd33e1715821c02576564b8bfaf4263760a5b7bcd8a7546d3d2be85f6ed82"
+    },
+    {
+      "index": 4,
+      "url": "https://mimagyarok.hu/swisspass-2026/wait.php",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "ddd09888861f7cae41e07d751c03497a3b64dfe95af8ae43dd4f84852ce6e211"
+    },
+    {
+      "index": 5,
+      "url": "https://mimagyarok.hu/swisspass-2026/card.php",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "browser_navigation",
+      "fingerprint": "51d2122307e1bbc54e515cfd99a42312bdd25939e91466bd8ed97ac303763a67"
+    },
+    {
+      "index": 6,
+      "url": "https://mimagyarok.hu/swisspass-2026/card.php",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "dom-change",
+      "fingerprint": "40291c8d12156aac7bcc1d0ee8fefad197ee6f76ad0a162e541594ca3ac0621e"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "#go",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#go",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    },
+    {
+      "kind": "browser_navigation",
+      "selector": "",
+      "tag": "",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": "nav-3"
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#cnum",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "change",
+      "selector": "#cnum",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "#cexp",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "#ccvv",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 8
+    },
+    {
+      "kind": "change",
+      "selector": "#ccvv",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "#cname",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "#cname",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 11
+    },
+    {
+      "kind": "change",
+      "selector": "#cname",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 12
+    },
+    {
+      "kind": "click",
+      "selector": "#go",
+      "tag": "button",
+      "from": 6,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 13
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > div > div:nth-of-type(2)",
+      "tag": "div",
+      "from": 4,
+      "to": 4,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 14
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 62,
+  "exportedAssets": 10
+}

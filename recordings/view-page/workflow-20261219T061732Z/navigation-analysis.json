@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 5,
+  "observed_transition_count": 27,
+  "html_routes": [
+    {
+      "from": 1,
+      "source": "html_form",
+      "kind": "form",
+      "method": "POST",
+      "target_path": "/ujay/sbico/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_form",
+      "kind": "form",
+      "method": "POST",
+      "target_path": "/ujay/sbico/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_form",
+      "kind": "form",
+      "method": "POST",
+      "target_path": "/ujay/sbico/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_form",
+      "kind": "form",
+      "method": "POST",
+      "target_path": "/ujay/sbico/",
+      "verified": false
+    }
+  ],
+  "js_route_hints": [],
+  "html_coverage": {
+    "anchor_tags": 0,
+    "form_tags": 4,
+    "button_tags": 8,
+    "role_button_tags": 0
+  },
+  "har_coverage": {
+    "entries": 57,
+    "script_entries": 11,
+    "first_party_scripts": 4,
+    "external_scripts": 7,
+    "script_bodies_analyzed": 10,
+    "unavailable_script_bodies": 1
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "kind": "browser_navigation",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      }
+    ],
+    "temporal_dom_candidates": [
+      {
+        "from": 1,
+        "to": 2,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      }
+    ],
+    "potential_reachable_states": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "potentially_unreachable_states": [],
+    "invalid_edges": 0,
+    "no_change_edge_count": 23,
+    "reachable_states": [
+      0,
+      1
+    ],
+    "unreachable_states": [
+      2,
+      3,
+      4
+    ]
+  },
+  "html_route_count": 4,
+  "js_route_hint_count": 0
+}

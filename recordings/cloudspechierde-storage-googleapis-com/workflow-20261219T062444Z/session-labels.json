@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "labels": {
+    "0": [
+      "Confirmation"
+    ],
+    "4": [
+      "Email",
+      "Card",
+      "Personal Information",
+      "Address",
+      "Phone Number"
+    ]
+  }
+}

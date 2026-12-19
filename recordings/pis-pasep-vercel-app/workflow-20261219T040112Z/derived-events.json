@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "change",
+    "selector": "#cpf-input",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 2,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "click",
+    "selector": "#btn-pagar",
+    "trusted": false,
+    "from": 9,
+    "parent_action_id": null,
+    "reason": "script_generated"
+  }
+]

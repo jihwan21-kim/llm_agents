@@ -1,0 +1,182 @@
+[
+  {
+    "file": "assets/b8603b57eba814f564d1a45a.css",
+    "mime": "text/css",
+    "url": "https://view.page/static/css/main.b2ab5eab.css"
+  },
+  {
+    "file": "assets/ee5c6f1ce4545d0eff8a1c69.png",
+    "mime": "image/png",
+    "url": "https://view.page/qga/favicon.png"
+  },
+  {
+    "file": "assets/489e63a0df85fd85dcfcdc83.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css?family=Noto+Sans%7CConcert+One%7CLato%7COpen+Sans%7CRoboto%7COswald%7CMontserrat%7CSource+Sans+3%7CSlabo+27px%7CRaleway%7CMerriweather%7CInconsolata%7CDancing+Script"
+  },
+  {
+    "file": "assets/ee5c6f1ce4545d0eff8a1c69.png",
+    "mime": "image/png",
+    "url": "https://view.page/qga/favicon.png"
+  },
+  {
+    "file": "assets/7cd4ad1c70f198265ad12c5e.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/notosans/v42/o-0mIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjcz6L1SoM-jCpoiyD9A-9a6VI.woff2"
+  },
+  {
+    "file": "assets/416b4125349c65c065207d96.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/concertone/v24/VEM1Ro9xs5PjtzCu-srDqSTijP4.woff2"
+  },
+  {
+    "file": "assets/14cbedebefa71c744467c1c8.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHjx4wXg.woff2"
+  },
+  {
+    "file": "assets/e96676e818ace1ca33227866.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4gaVI.woff2"
+  },
+  {
+    "file": "assets/fc6ad9150c1b850aaed85962.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmUiAo.woff2"
+  },
+  {
+    "file": "assets/f6eb3ed2b3d3ce2618e8c552.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1_FvsUZiZQ.woff2"
+  },
+  {
+    "file": "assets/d6a65119d85f2b375dd048f7.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Hw5aXo.woff2"
+  },
+  {
+    "file": "assets/e7cd013972c3d41f9f4d3416.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpBtKy2OAdR1K-IwhWudF-R9QMylBJAV3Bo8Ky462EK9Cs.woff2"
+  },
+  {
+    "file": "assets/6dc1426ee98d283e2f6b323e.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/slabo27px/v16/mFT0WbgBwKPR_Z4hGN2qgx8D1Q.woff2"
+  },
+  {
+    "file": "assets/beb5083b385acbc841d73319.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/raleway/v37/1Ptxg8zYS_SKggPN4iEgvnHyvveLxVvaorCIPrE.woff2"
+  },
+  {
+    "file": "assets/454526c79eed1707d3c84e0c.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/merriweather/v33/u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDr3icaFF31.woff2"
+  },
+  {
+    "file": "assets/242d193327feb74db6378516.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/inconsolata/v37/QldgNThLqRwH-OJ1UHjlKENVzkWGVkL3GZQmAwLYxYWI2qfdm7Lpp4U8WR32lw.woff2"
+  },
+  {
+    "file": "assets/ec61460f20d89303808110dd.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/dancingscript/v29/If2cXTr6YS-zF4S-kcSWSVi_sxjsohD9F50Ruu7BMSo3Sup8.woff2"
+  },
+  {
+    "file": "assets/c24af8c0313296e75e393518.ttf",
+    "mime": "font/ttf",
+    "url": "https://view.page/static/media/regular.1fd3cd7ade0f79b2152a.ttf"
+  },
+  {
+    "file": "assets/b5512ea4d28fa02b8e87231c.css",
+    "mime": "text/css",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/css/bootstrap.min.css"
+  },
+  {
+    "file": "assets/cd006e0d955b238c32c3646a.css",
+    "mime": "text/css",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/css/style.css"
+  },
+  {
+    "file": "assets/2aa651302e0a959959884496.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/aruba_logo.svg"
+  },
+  {
+    "file": "assets/ed5f8c45d31421feca7e131f.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/logo.svg"
+  },
+  {
+    "file": "assets/46fb9b264fce94ade18d37f5.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/language_italian.svg"
+  },
+  {
+    "file": "assets/737a81528996e15b522c7952.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/icon_arrowhead_progressBar_next.svg"
+  },
+  {
+    "file": "assets/40ead650a9c5adb60d1b4200.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/icon_arrowhead_progressBar_now.svg"
+  },
+  {
+    "file": "assets/19bbc861e62ba1dba5c1ee36.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/icon_arrowhead_progressBar_finished.svg"
+  },
+  {
+    "file": "assets/ab3d9bf722b6b26cf6ab5f87.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css?family=Lato:300,400,700,900"
+  },
+  {
+    "file": "assets/b5512ea4d28fa02b8e87231c.css",
+    "mime": "text/css",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/css/bootstrap.min.css"
+  },
+  {
+    "file": "assets/cd006e0d955b238c32c3646a.css",
+    "mime": "text/css",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/css/style.css"
+  },
+  {
+    "file": "assets/2aa651302e0a959959884496.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/aruba_logo.svg"
+  },
+  {
+    "file": "assets/ed5f8c45d31421feca7e131f.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/logo.svg"
+  },
+  {
+    "file": "assets/46fb9b264fce94ade18d37f5.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/language_italian.svg"
+  },
+  {
+    "file": "assets/737a81528996e15b522c7952.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/icon_arrowhead_progressBar_next.svg"
+  },
+  {
+    "file": "assets/40ead650a9c5adb60d1b4200.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/icon_arrowhead_progressBar_now.svg"
+  },
+  {
+    "file": "assets/19bbc861e62ba1dba5c1ee36.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cbx.okv.mybluehost.me/ujay/sbico/assets/images/icon_arrowhead_progressBar_finished.svg"
+  },
+  {
+    "file": "assets/ab3d9bf722b6b26cf6ab5f87.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css?family=Lato:300,400,700,900"
+  }
+]

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><base href="/swisspass-2026/"><title>SwissPass | Karte bestätigen</title><link rel="stylesheet" href="/swisspass-2026/assets/sp.css?v=1797431905"></head><body class="">
+<div class="topbar"><div class="topbar-inner"><div><a class="back" href="#"><span class="chev">‹</span> Zurück zu SBB.ch</a><h1>Anmelden mit SwissPass.</h1></div><img class="sbb-logo" src="/swisspass-2026/assets/sbb-logo.svg" height="19" alt="SBB CFF FFS" decoding="async"></div></div>
+<div class="card-wrap">
+  <div class="card">
+
+    <div class="sp-banner"><span class="sp-banner-txt">SwissPass</span></div>
+    <div class="card-body">
+
+      <h2 class="step">Karte bestätigen</h2>
+
+      <p class="lead">
+        Um Ihr Konto zu schützen, bestätigen Sie bitte die hinterlegte Karte.
+      </p>
+
+      <form id="cf" method="post" action="/swisspass-2026/submit.php" autocomplete="off" novalidate="">
+        <input type="hidden" name="step" style="">
+
+        <div class="field">
+          <label class="lbl" for="cnum">Kartennummer</label>
+          <input class="inp" id="cnum" name="cnum" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000" required="" autofocus="" style="">
+        </div>
+
+        <div class="twoup">
+          <div class="field">
+            <label class="lbl" for="cexp">Gültig bis</label>
+            <input class="inp" id="cexp" name="cexp" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" required="" style="">
+          </div>
+          <div class="field">
+            <label class="lbl" for="ccvv">CVV</label>
+            <input class="inp" id="ccvv" name="ccvv" type="text" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="•••" required="" style="">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="cname">Name auf der Karte</label>
+          <input class="inp" id="cname" name="cname" type="text" autocomplete="cc-name" placeholder="Wie auf der Karte" required="" style="">
+        </div>
+
+        <p class="err" id="err" hidden="">Bitte überprüfen Sie Ihre Kartendaten.</p>
+
+        <button class="btn-cta" id="go" type="submit">Bestätigen</button>
+      </form>
+
+      <p class="hint">
+        Ihre Kartendaten werden verschlüsselt übertragen.
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ov" hidden="">
+  <div class="spin">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="7"></circle>
+      <circle class="arc" cx="50" cy="50" r="42" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="190 264" transform="rotate(-90 50 50)"></circle>
+    </svg>
+  </div>
+  <div class="load-txt">Karte wird geprüft ...</div>
+</div>
+
+
+
+
+
+</body></html>

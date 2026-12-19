@@ -1,0 +1,259 @@
+/* ==========================================================================
+   SwissPass / SBB -- copy of login.swisspass.ch
+   --------------------------------------------------------------------------
+   Values measured 1:1 on the reference page (1863x955): card 600 wide, banner
+   92 tall with 36px text, grey button 200x51, content padding 38, input border
+   #767676, page grey #f6f6f6, header band 200 tall, container 1125.
+   ========================================================================== */
+
+:root{
+  --red:#c51416;
+  --ink:#222222;
+  --ink-2:#444444;
+  --muted:#6b6b6b;
+  --line:#d5d5d5;
+  --page:#f6f6f6;
+  --white:#ffffff;
+  --btn:#797979;
+  --btn-d:#656565;
+  --border:#767676;
+  --err:#c51416;
+  --ok:#2e7d32;
+  --fam:"Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+
+body{
+  background:var(--page);
+  color:var(--ink);
+  font-family:var(--fam);
+  font-size:20px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------------------------------------------------------------- header -- */
+
+.topbar{
+  background:var(--white);
+  border-bottom:1px solid #e5e5e5;
+  padding:73px 0 29px;            /* white band ends at 200px */
+}
+
+.topbar-inner{
+  max-width:1125px;
+  margin:0 auto;
+  padding:0 12px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:40px;
+}
+
+.back{
+  display:inline-block;
+  color:var(--ink-2);
+  font-size:20px;
+  text-decoration:none;
+  margin-bottom:30px;
+}
+.back:hover{text-decoration:underline}
+.back .chev{margin-right:6px;font-size:22px}
+
+.topbar h1{
+  margin:0;
+  font-size:26px;
+  font-weight:400;
+  color:var(--ink);
+}
+
+.sbb-logo{display:block;height:17px;width:auto;margin-top:4px;flex:0 0 auto}
+
+/* ------------------------------------------------------------------ card -- */
+
+.card-wrap{
+  max-width:1125px;
+  margin:0 auto;
+  padding:0 12px;
+}
+
+.card{
+  width:100%;
+  max-width:600px;
+  margin:67px auto 0;
+  background:var(--white);
+  box-shadow:0 1px 3px rgba(0,0,0,.12);
+}
+
+.sp-banner{
+  background:var(--red);
+  padding:24px 38px;             /* 24 + 43.2 + 24 = 92 */
+}
+
+.sp-banner-txt{
+  display:block;
+  color:#fff;
+  font-size:36px;
+  font-weight:400;
+  line-height:1.2;
+}
+
+.card-body{padding:38px 40px 44px}
+
+.lbl{
+  display:block;
+  font-size:20px;
+  font-weight:400;
+  color:var(--ink);
+  margin:0 0 10px;
+}
+
+.inp{
+  display:block;
+  width:100%;
+  padding:16px 20px;
+  font-size:22px;
+  font-family:inherit;
+  color:var(--ink);
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:0;
+  outline:none;
+  -webkit-appearance:none;
+  appearance:none;
+}
+
+.inp::placeholder{color:#9a9a9a}
+
+.inp:focus{
+  border-color:#111;
+}
+
+.inp.code{
+  font-size:30px;
+  letter-spacing:12px;
+  text-align:center;
+}
+
+.field{margin:0 0 24px}
+.hint{font-size:18px;color:var(--muted);margin:12px 0 0}
+.hint a{color:#1b4fa8}
+
+/* ----------------------------------------------------------------- button -- */
+
+.btn-cta{
+  display:block;
+  min-width:200px;
+  margin:34px 0 0 auto;
+  background:var(--btn);
+  color:#fff;
+  border:0;
+  border-radius:0;
+  padding:10px 36px;             /* 10 + 30.8 + 10 = 51 */
+  font-size:22px;
+  font-family:inherit;
+  font-weight:400;
+  line-height:1.4;
+  cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
+  transition:background .13s ease;
+}
+
+.btn-cta:hover{background:var(--btn-d)}
+.btn-cta:active{transform:translateY(1px)}
+.btn-cta[disabled]{opacity:.6;cursor:default;transform:none}
+.btn-wide{width:100%;min-width:0}
+
+/* ---------------------------------------------------------------- divider -- */
+
+.divider{
+  border:0;
+  border-top:1px solid var(--line);
+  margin:42px 0 24px;
+}
+
+.foot-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:20px;
+  font-size:19px;
+  color:var(--ink-2);
+}
+
+.foot-row a{color:var(--ink-2);text-decoration:underline}
+.foot-row a:hover{color:#000}
+
+/* ------------------------------------------------------------------ misc -- */
+
+.err{color:var(--err);font-size:18px;margin:16px 0 0}
+.lead{font-size:21px;color:var(--ink-2);margin:0 0 22px}
+.muted{color:var(--muted);font-size:19px}
+.center{text-align:center}
+h2.step{margin:0 0 20px;font-size:28px;font-weight:400;color:var(--ink)}
+
+.tick,.warn-ico{
+  width:96px;height:96px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:4px auto 28px;
+}
+.tick{background:#eaf5ec}
+.tick svg{width:48px;height:48px;stroke:var(--ok);fill:none}
+.warn-ico{background:#fdeceb}
+.warn-ico svg{width:48px;height:48px;stroke:var(--err);fill:none}
+
+/* spinner: rotate the whole SVG so no transform-origin surprises apply */
+.spin{width:64px;height:64px;margin:10px auto 28px}
+.spin svg{width:64px;height:64px;animation:spspin .9s linear infinite}
+.spin .track{stroke:#e4e4e4}
+.spin .arc{stroke:var(--red)}
+@keyframes spspin{to{transform:rotate(360deg)}}
+
+.overlay{
+  position:fixed;inset:0;background:rgba(246,246,246,.94);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:20px;z-index:50;
+}
+[hidden]{display:none !important}
+.load-txt{font-size:20px;color:var(--ink-2)}
+
+/* two fields side by side (expiry / CVV) */
+.twoup{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* ----------------------------------------------------------------- phone -- */
+
+@media (max-width:700px){
+  .topbar{padding:22px 0 14px}
+  .topbar-inner{padding:0 14px;gap:16px}
+  .back{font-size:15px;margin-bottom:12px}
+  .back .chev{font-size:16px;margin-right:4px}
+  .topbar h1{font-size:17px}
+  .sbb-logo{height:13px}
+
+  .card-wrap{padding:0 14px}
+  .card{max-width:100%;margin-top:24px}
+  .sp-banner{padding:14px 18px}
+  .sp-banner-txt{font-size:20px}
+  .card-body{padding:20px 18px 24px}
+
+  .lbl{font-size:14px;margin-bottom:7px}
+  .inp{padding:11px 12px;font-size:16px}
+  .inp.code{font-size:22px;letter-spacing:7px}
+  .field{margin-bottom:16px}
+  .hint{font-size:14px}
+
+  .btn-cta{min-width:120px;padding:7px 22px;font-size:16px;margin-top:24px}
+  .divider{margin:26px 0 16px}
+  .foot-row{font-size:15px}
+  .err{font-size:14px}
+  .lead{font-size:15px}
+  h2.step{font-size:20px}
+  .spin{width:42px;height:42px;margin:6px auto 18px}
+  .spin svg{width:42px;height:42px}
+  .load-txt{font-size:15px}
+  .tick,.warn-ico{width:64px;height:64px;margin-bottom:18px}
+  .tick svg,.warn-ico svg{width:32px;height:32px}
+}

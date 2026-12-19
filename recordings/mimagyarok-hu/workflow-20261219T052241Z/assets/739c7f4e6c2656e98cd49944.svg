@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 167 17" width="167" height="17" role="img" aria-label="SBB CFF FFS">
+  <rect x="0" y="0" width="17" height="17" fill="#c51416"/>
+  <path d="M8.5 3.2l1.15 2.95h3.1L10.3 8.05l.92 2.95-2.72-1.85-2.72 1.85.92-2.95L4.25 6.15h3.1z" fill="#ffffff"/>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing=".3" fill="#222222">
+    <text x="23" y="13.2">SBB</text>
+    <text x="78" y="13.2">CFF</text>
+    <text x="130" y="13.2">FFS</text>
+  </g>
+</svg>

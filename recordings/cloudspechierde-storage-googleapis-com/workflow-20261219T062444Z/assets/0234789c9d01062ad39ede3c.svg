@@ -1,0 +1,11 @@
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                <g id="Star/Full" fill="#85CF32">
+                  <g id="5-Stars">
+                    <path
+                      d="M16,0 L16,16 L0,16 L0,0 L16,0 Z M10.43335,10.1666333 L8.00001667,10.7833 L11.4500167,13.2999667 L10.43335,10.1666333 Z M8.00001667,2.69996667 L6.68335,6.7333 L2.40001667,6.7333 L5.86668333,9.2333 L4.55001667,13.2666333 L8.01668333,10.7666333 L10.1500167,9.2333 L13.6000167,6.7333 L9.31668333,6.7333 L8.00001667,2.69996667 Z"
+                      id="Combined-Shape"></path>
+                  </g>
+                </g>
+              </g>
+            </svg>

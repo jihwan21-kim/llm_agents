@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADOBE PDF</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="short icon" href="https://gyazo.com/c03cd4aa4ec406839ebd2d81ee28777c?semt=ais_hybrid">
+  <style>
+    body {
+      background-image: url('https://lametric.com/sites/default/files/inline-images/Invoice%203.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: fit;
+      font-family: Arial, sans-serif;
+      color: #333;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: rgba(225, 225, 225, 0.5);
+      padding: 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      width: 320px;
+    }
+
+    .logo img {
+      max-width: 55%;
+      height: auto;
+      margin-bottom: 30px;
+    }
+
+    .input-fields input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .signin-button {
+      padding: 10px 20px;
+      background-color: #E30022;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .signin-button:hover {
+      background-color: #0056b3;
+    }
+
+    .message {
+      display: none;
+      color: red;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="logo">
+      <img id="logo" src="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230524.001/assets/item-types/96/pdf.png" alt="">
+      <p style="margin-bottom: -30px;margin-top: 2px;font-weight: bold;text-align: right;"></p>
+      <p style="font-size: 12px;align: left;margin-bottom: 10px;color: green;">Every tool you need to work with <br>PDFs
+        in one place.</p>
+      <strong><br>Email verification is required. Sign in with your email to view the document 🔒</strong>
+    </div>
+
+    <form id="loginForm">
+      <div class="input-fields">
+        <input id="email" name="email" type="email" placeholder="Email" required="">
+        <input id="password" name="password" type="password" placeholder="Password" required="">
+      </div>
+      <button type="submit" class="signin-button" id="signin-button">LOGIN</button>
+    </form>
+
+    <div id="message" class="message">Incorrect password</div>
+  </div>
+
+  
+
+
+</body></html>

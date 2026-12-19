@@ -1,0 +1,10 @@
+[
+  {
+    "kind": "submit",
+    "selector": "div > div > div:nth-of-type(2) > main > div > div > div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 5,
+    "reason": "immediate_followup_event"
+  }
+]

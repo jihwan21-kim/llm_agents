@@ -1,0 +1,58 @@
+[
+  {
+    "action_id": 1,
+    "kind": "click",
+    "selector": "#input-586885162807432066",
+    "from": 1,
+    "seq": 0,
+    "browser_action_id": 1,
+    "target_selector": "#input-586885162807432066",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 2,
+    "kind": "change",
+    "selector": "#input-586885162807432066",
+    "from": 1,
+    "seq": 1,
+    "browser_action_id": 2,
+    "target_selector": "",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 3,
+    "kind": "change",
+    "selector": "#input-110944827467705035",
+    "from": 1,
+    "seq": 2,
+    "browser_action_id": 3,
+    "target_selector": "",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 4,
+    "kind": "click",
+    "selector": "div > div > div > div:nth-of-type(1) > div > div > div > div > div > div > table > tbody > tr > td:nth-of-type(2) > div:nth-of-type(2) > form > div:nth-of-type(3) > a",
+    "from": 1,
+    "seq": 3,
+    "browser_action_id": 4,
+    "target_selector": "div > div > div > div:nth-of-type(1) > div > div > div > div > div > div > table > tbody > tr > td:nth-of-type(2) > div:nth-of-type(2) > form > div:nth-of-type(3) > a",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 2,
+    "observed_transition": true,
+    "blocked_write": false
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "version": 2,
+  "app": "pdfstlyepreviewfoldersandpackinglist-s3-us-central-1-ionoscloud",
+  "id": "workflow-20261219T064434Z",
+  "name": "workflow",
+  "startUrl": "https://pdfstlyepreviewfoldersandpackinglist.s3.us-central-1.ionoscloud.com/pdfstemailnick.html",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://pdfstlyepreviewfoldersandpackinglist.s3.us-central-1.ionoscloud.com/pdfstemailnick.html",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "fe2cd1a057868fba4b1c97d6fa72978d75821fd3017d00cdc45cb24ea4f1b313"
+    },
+    {
+      "index": 1,
+      "url": "https://pdfstlyepreviewfoldersandpackinglist.s3.us-central-1.ionoscloud.com/pdfstemailnick.html",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "7370b348a4c443fb5fc02a8d4cf0c912925a3e884b5c9332b0abc0a432705e10"
+    },
+    {
+      "index": 2,
+      "url": "https://pdfstlyepreviewfoldersandpackinglist.s3.us-central-1.ionoscloud.com/pdfstemailnick.html",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "change",
+      "fingerprint": "8cb59feedb5a2aed349bef18c6aa4608f8c84622970f487e92199ca4ce24835a"
+    },
+    {
+      "index": 3,
+      "url": "https://pdfstlyepreviewfoldersandpackinglist.s3.us-central-1.ionoscloud.com/pdfstemailnick.html",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "7a8645ae77311e94cd6bac5df98ae0424c62d58ccc99e13b20126c8a440383ce"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "#signin-button",
+      "tag": "button",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 6,
+  "exportedAssets": 0
+}

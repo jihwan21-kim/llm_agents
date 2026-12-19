@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="govbr.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendando PIX – Caixa Econômica Federal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0 24px 32px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: center;
+      padding: 32px 0 24px;
+    }
+
+    .logo { height: 64px; object-fit: contain; }
+
+    .divider { height: 1px; background: #e5e7eb; margin-bottom: 28px; }
+
+    .consult-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1351B4;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .consult-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .consult-name { color: #1351B4; }
+
+    .consult-cpf {
+      font-size: 13px;
+      color: #9ca3af;
+      text-align: center;
+      margin-bottom: 28px;
+      letter-spacing: 0.05em;
+    }
+
+    .spinner-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #dbeafe;
+      border-top-color: #1351B4;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .data-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .data-card {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0.4;
+      transition: opacity 0.4s, border-color 0.4s;
+    }
+
+    .data-card.loaded {
+      opacity: 1;
+      border-color: #bfdbfe;
+    }
+
+    .card-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .card-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .card-value.skeleton {
+      background: #f3f4f6;
+      border-radius: 4px;
+      color: transparent;
+      width: 140px;
+      height: 18px;
+      animation: shimmer 1.2s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.5; }
+      50%       { opacity: 1; }
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .data-card.loaded .card-icon { opacity: 1; }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #1351B4;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.6s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: #9ca3af;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="logo pis.webp" alt="PIS PASEP" class="logo">
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="consult-label">Agendamento PIX – Caixa Econômica Federal</p>
+    <h1 class="consult-title">Olá, <span class="consult-name" id="nome-tela">beneficiário</span></h1>
+    <p class="consult-cpf" id="cpf-tela">CPF: 421.643.123-05</p>
+
+    <div class="spinner-row">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="data-cards">
+
+      <div class="data-card loaded" id="card-0">
+        <div class="card-left">
+          <span class="card-label">Conexão com o banco</span>
+          <span class="card-value" id="val-0">Conectado ✓</span>
+        </div>
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1351B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="data-card loaded" id="card-1">
+        <div class="card-left">
+          <span class="card-label">Verificação do beneficiário</span>
+          <span class="card-value" id="val-1">Dados confirmados ✓</span>
+        </div>
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1351B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="data-card loaded" id="card-2">
+        <div class="card-left">
+          <span class="card-label">Chave PIX recebedora</span>
+          <span class="card-value" id="val-2">Validada pelo BACEN ✓</span>
+        </div>
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1351B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div class="data-card loaded" id="card-3">
+        <div class="card-left">
+          <span class="card-label">Agendamento do PIX</span>
+          <span class="card-value" id="val-3">R$ 5.934,50 agendado ✓</span>
+        </div>
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1351B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div class="data-card loaded" id="card-4">
+        <div class="card-left">
+          <span class="card-label">Autorização Banco Central</span>
+          <span class="card-value" id="val-4">Aprovado ✓</span>
+        </div>
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1351B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="prog" style="width: 100%;"></div>
+    </div>
+    <p class="progress-label" id="prog-label">Aguardando autorização do Banco Central...</p>
+  </div>
+
+  
+  
+
+
+</body></html>

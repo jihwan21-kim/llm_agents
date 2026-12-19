@@ -1,0 +1,237 @@
+[
+  {
+    "file": "assets/29d7b274e36341bce95f354f.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  {
+    "file": "assets/2ff5467db3cdf0937e3a24d9.webp",
+    "mime": "image/webp",
+    "url": "https://blog.blazingcdn.com/hubfs/Cloudflare_Logo.svg.png"
+  },
+  {
+    "file": "assets/6d5e7fb80500edbb2cccf970.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2"
+  },
+  {
+    "file": "assets/a5c409e23032048704461fb6.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+  },
+  {
+    "file": "assets/26586b17052e9114a83b42ee.css",
+    "mime": "text/css",
+    "url": "https://www.zatos.com/special/av/ht/assets/css/app.css"
+  },
+  {
+    "file": "assets/7c96be79e6c359da2e62a2cf.css",
+    "mime": "text/css",
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+  },
+  {
+    "file": "assets/43ea4efd8be90376fce2f7c7.css",
+    "mime": "text/css",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/css/checkout/global.min.css?v=1797661512"
+  },
+  {
+    "file": "assets/c1cb7917401e0eaface0c078.css",
+    "mime": "text/css",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/css/checkout/secure.min.css?v=1797661512"
+  },
+  {
+    "file": "assets/767c02843ff1ccaa4d788424.css",
+    "mime": "text/css",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/css/brand-svg-icons.min.css?v=1797661512"
+  },
+  {
+    "file": "assets/02658545956ca7a3f9a3547c.css",
+    "mime": "text/css",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/css/checkout/checkoutForm.css?v=1797661512"
+  },
+  {
+    "file": "assets/590ab30781e8cbf3e445ba2d.css",
+    "mime": "text/css",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/css/custom-new.css?v=1797661512"
+  },
+  {
+    "file": "assets/9a88e45bc96777a0b011e75c.css",
+    "mime": "text/css",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/css/checkout/newCheckout.css?v=1797661512"
+  },
+  {
+    "file": "assets/d32144eacee52d96a8ba1ddb.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@800;900&display=swap"
+  },
+  {
+    "file": "assets/09a054571f6871a722db09b8.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/trustpilot.png"
+  },
+  {
+    "file": "assets/0234789c9d01062ad39ede3c.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/starNew.svg"
+  },
+  {
+    "file": "assets/bc86d0a625e517bf37a45a64.webp",
+    "mime": "image/webp",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/zatosAV-v1.webp"
+  },
+  {
+    "file": "assets/a2c5ff03fe0dbeef6954b8ee.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/th.png"
+  },
+  {
+    "file": "assets/7fb587d74edb0df49ad5a3c2.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/lap_mob.png"
+  },
+  {
+    "file": "assets/73646bbc497edee7b5ee8ac7.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/os.png"
+  },
+  {
+    "file": "assets/a8a12dc70f97780c83e98ff2.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/zatosLogo.png?v=0"
+  },
+  {
+    "file": "assets/3433b4d52e99a3c2bb8b694d.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/newProductD.png"
+  },
+  {
+    "file": "assets/a999e902da69bf7816dbfd27.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/certification.png"
+  },
+  {
+    "file": "assets/e535ec8dde5c22604a81c895.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/trustIcon.png"
+  },
+  {
+    "file": "assets/3c214643d280d991e87f1bf9.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/paypal.svg"
+  },
+  {
+    "file": "assets/3090d9d713fa13ad81386bd1.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/apple-pay.png"
+  },
+  {
+    "file": "assets/2067de84bdad9bc954ea7673.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/google-pay-white.png"
+  },
+  {
+    "file": "assets/df2f8f45a87102d5a975158e.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/link-logo-white.png"
+  },
+  {
+    "file": "assets/d0d5d7348f936351f758dd5b.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/vpn/app/desktop/images/newCc.png"
+  },
+  {
+    "file": "assets/67601ace7327d4e86cb4ec9d.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/tav-awards2025.png"
+  },
+  {
+    "file": "assets/17a1e117457dbac0aa7c7277.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/Coins.png"
+  },
+  {
+    "file": "assets/ce206ed49f781d1b227f8cff.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/vpn/app/desktop/images/lockNew.png"
+  },
+  {
+    "file": "assets/c5e08f77b2b97b0b93e23082.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/green-guarantee-shield.svg"
+  },
+  {
+    "file": "assets/965143d41b88e02c7611ce92.gif",
+    "mime": "image/gif",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/loading.gif"
+  },
+  {
+    "file": "assets/66d39ba421040eea2101f18f.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+  },
+  {
+    "file": "assets/b877d76363543389ea0696e0.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/opensans/v44/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTS-muw.woff2"
+  },
+  {
+    "file": "assets/3c837b0f88f2311bfc567cca.css",
+    "mime": "text/css",
+    "url": "https://fonts.cdnfonts.com/css/sf-pro-display"
+  },
+  {
+    "file": "assets/d8c30647abfeffe6d17375f9.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2"
+  },
+  {
+    "file": "assets/3dac51d0c0ab812ae36e5686.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2"
+  },
+  {
+    "file": "assets/699f8bb4587888d52ddfda43.woff2",
+    "mime": "font/woff2",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/fonts/kondo_lined-icons.woff2"
+  },
+  {
+    "file": "assets/c9cd65148af3a3ad2f6f3053.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/opensans/v44/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTUGmu1aB.woff2"
+  },
+  {
+    "file": "assets/c8c527356a83eda9d4a13621.png",
+    "mime": "image/png",
+    "url": "https://maps.gstatic.com/mapfiles/api-3/images/powered-by-google-on-white3.png"
+  },
+  {
+    "file": "assets/d2b7fa2f9851974fa443a243.png",
+    "mime": "image/png",
+    "url": "https://maps.gstatic.com/mapfiles/api-3/images/autocomplete-icons.png"
+  },
+  {
+    "file": "assets/bec6aed7b060ff27a3867e77.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/faviconZatos-v1.png"
+  },
+  {
+    "file": "assets/021f80146e93f2febb4251e9.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.gstatic.com/instantbuy/svg/transparent_square.svg"
+  },
+  {
+    "file": "assets/021f80146e93f2febb4251e9.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.gstatic.com/instantbuy/svg/transparent_square.svg"
+  },
+  {
+    "file": "assets/a31fed2478d52729addfec53.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/tick-input.png"
+  },
+  {
+    "file": "assets/98ac05c8345866fe2ff90f50.png",
+    "mime": "image/png",
+    "url": "https://www.zatos.com/special/av/ht/app/desktop/images/error-input.png"
+  }
+]
