@@ -53,3 +53,11 @@ too: label their screens with categories while recording or with
 `label-recording-windows.bat`, then replay them with the mock proxy. They are
 listed as "recorded site" in the dashboard and open on their original
 replayed origin. See "Session tracking on recorded sites" in the main README.
+
+## Results view
+
+`http://mock.test/session-lab/results` (the **Results** tab at the top) shows
+each site's steps as dots joined by lines, one row per session, newest
+first: green = Submitted, orange = Filled only, red = the step where the
+session stopped, grey = not reached. Each site card also counts completed
+sessions and where the others stopped. Hover a dot for its time.

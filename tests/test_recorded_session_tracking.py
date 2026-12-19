@@ -379,6 +379,16 @@ class CleanUrlMultiHostTests(IsolatedLab):
         sys.modules.pop("run_capture_proxy", None)
 
 
+class ResultsViewTests(IsolatedLab):
+    def test_results_view_is_served_and_reserved(self):
+        status, body, mime = lab.dispatch("/results", "GET", mount="/session-lab")
+        self.assertEqual((status, mime), (200, "text/html"))
+        self.assertIn(b'id="results"', body)
+        self.assertIn(b'href="/session-lab/results"', body)
+        self.assertIn(b'href="/session-lab/lab.js"', body.replace(b"src=", b"href="))
+        self.assertIn("/results", lab.RESERVED)
+
+
 class DefaultAppIdTests(unittest.TestCase):
     def test_app_id_defaults_to_the_host_name(self):
         from automatic_capture import app_id_from_url
