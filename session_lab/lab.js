@@ -64,6 +64,60 @@ async function deleteRecording(item) {
   forceRefresh = true;
 }
 
+// Flatten runs to one record per (session, step) for analysis: the furthest
+// state of each step and the first time each state was reached.
+function exportRows(runs) {
+  const rows = [];
+  for (const run of runs) {
+    run.labels.forEach((category, step) => {
+      const timeOf = name => {
+        const ev = run.events.find(e => e[1] === step && e[2] === name);
+        return ev ? ev[0] : "";
+      };
+      rows.push({
+        site: run.site, session: run.number, token: run.token || "",
+        step: step + 1, category, state: run.states[step],
+        entered_at: timeOf("Entered"), filled_at: timeOf("Filled"),
+        submitted_at: timeOf("Submitted")
+      });
+    });
+  }
+  return rows;
+}
+
+function toCsv(rows) {
+  const cols = ["site", "session", "token", "step", "category", "state",
+                "entered_at", "filled_at", "submitted_at"];
+  const cell = v => {
+    const text = v === null || v === undefined ? "" : String(v);
+    return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  };
+  return [cols.join(","), ...rows.map(r => cols.map(c => cell(r[c])).join(","))].join("\r\n");
+}
+
+function download(name, text, type) {
+  const blob = new Blob([text], {type});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function exportSessions(format) {
+  const runs = await request("/api/history");
+  const stamp = new Date().toISOString().replace(/[:T]/g, "-").slice(0, 19);
+  if (format === "csv") {
+    download(`session-lab-${stamp}.csv`, toCsv(exportRows(runs)), "text/csv");
+  } else {
+    const payload = {exported_at: new Date().toISOString(), sessions: runs};
+    download(`session-lab-${stamp}.json`, JSON.stringify(payload, null, 2), "application/json");
+  }
+}
+
 async function deleteRuns(runs, label) {
   if (label && !confirm(label)) return;
   // One request per run keeps each body tiny and within the size limit.
@@ -100,7 +154,7 @@ function delButton(text, handler) {
 
 function renderRuns(runs) {
   const list = find("#runs");
-  find("#clear-all").hidden = !runs.length;
+  for (const id of ["clear-all", "export-csv", "export-json"]) find("#" + id).hidden = !runs.length;
   const expanded = new Set([...list.querySelectorAll("details[open]")].map(el => el.id));
   list.replaceChildren();
   // Group runs per site, then by identical outcome; expand to see each run.
@@ -297,7 +351,8 @@ function stopSummary(pages, siteRuns) {
 function renderResults(sites, runs) {
   const list = find("#result-sites");
   const openGroups = new Set([...list.querySelectorAll("details[open]")].map(el => el.id));
-  find("#clear-all-results").hidden = !runs.length;
+  for (const id of ["clear-all-results", "export-csv-results", "export-json-results"])
+    find("#" + id).hidden = !runs.length;
   list.replaceChildren();
   const active = Object.entries(sites).map(([site, pages]) => {
     const siteRuns = runs.filter(run => run.site === site);
@@ -436,5 +491,10 @@ for (const id of ["clear-all", "clear-all-results"]) {
     try { await clearSessions({}); } catch (error) { showError(error); }
     button.disabled = false;
   };
+}
+for (const [id, format] of [["export-csv", "csv"], ["export-json", "json"],
+                            ["export-csv-results", "csv"], ["export-json-results", "json"]]) {
+  const button = find("#" + id);
+  if (button) button.onclick = () => exportSessions(format).catch(showError);
 }
 ({dashboard, results, trial})[view]().catch(showError);

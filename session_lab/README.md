@@ -78,3 +78,12 @@ The path is validated to stay strictly inside `recordings/` — nothing outside
 it can be removed — and an emptied site folder is cleaned up. Deleting a
 recording the running proxy is serving is fine; it keeps serving from memory
 until the proxy restarts.
+
+## Exporting results
+
+The Sessions and Results tabs have **Export CSV** and **Export JSON** buttons.
+- CSV is one row per (session, step): site, session, token, step, category,
+  furthest state, and the first Entered/Filled/Submitted timestamps — ready
+  for a spreadsheet or pandas.
+- JSON holds each session with its labels, per-step states and full event log.
+Both download locally from the page; nothing is sent anywhere.
