@@ -741,6 +741,20 @@ class UrlNormalizationTests(unittest.TestCase):
             self.assertNotIn('href=""', body)                 # not an empty href
 
 
+class RecorderStealthTests(unittest.TestCase):
+    def test_stealth_masks_the_automation_fingerprint(self):
+        import automatic_capture as ac
+        # The masking script neutralises the signals cloaking kits check.
+        self.assertIn("navigator, 'webdriver'", ac.STEALTH_SCRIPT)
+        self.assertIn("chrome", ac.STEALTH_SCRIPT)
+
+    def test_no_stealth_flag_exists(self):
+        import automatic_capture as ac, inspect
+        src = inspect.getsource(ac.main)
+        self.assertIn("--no-stealth", src)
+        self.assertIn("AutomationControlled", inspect.getsource(ac))
+
+
 class DragGateFallbackTests(unittest.TestCase):
     def test_single_unresolvable_nav_edge_becomes_a_gate(self):
         import json as _json, tempfile as _tf
