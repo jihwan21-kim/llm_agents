@@ -148,6 +148,29 @@ Semantics on recordings:
   origin. Nothing is sent upstream and the proxy JSONL log records only the
   path. Unlabelled recordings are served exactly as before (no tracker).
 - Runs share `session_lab/sessions.sqlite3` (gitignored) with the synthetic lab.
+- A session continues across recorded domains: the leaving screen hands its
+  token to the proxy, and the next screen (on any recorded host) claims it.
+
+### Recorded URLs and multi-domain flows
+
+Both replay runners now show **only the recorded URL** in the address bar,
+including its original query string, with no `?_step=`. The proxy remembers
+which recorded state each host and path shows: a recorded transition sets
+the next state, and a reload or Back shows the state that path showed last.
+A link with `?_step=N` (dashboard, notes) is redirected to the clean URL of
+that state. The navigation editor (`--edit-navigation`) still uses `?_step=`.
+
+Every http(s) host the recording visited is replayed locally, so a flow that
+moves from one domain to another (for example an S3-hosted page that sends you
+to a separate domain) continues offline. All of these hosts stay local and are
+never contacted upstream.
+
+The replay starts on the first state of the entry URL that has an action the
+replay can perform; a state whose only recorded action was clicking into a
+text field (a focus artifact) is skipped.
+
+The expected next state is kept per proxy, not per browser tab, so run one
+participant or agent per proxy at a time.
 
 ## Live POST capture (explicit opt-in)
 
