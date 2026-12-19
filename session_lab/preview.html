@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Session lab · Local preview</title>
+<style>
+body {font: 18px system-ui; max-width: 540px; margin: 12vh auto; color: #15364a}
+button {font: inherit; padding: 10px 18px; margin-right: 10px}
+</style>
+<p>LOCAL PREVIEW</p>
+<h1></h1>
+<p id="help">Save with n in the terminal, then choose the button for this step.</p>
+<button disabled>Next</button><button disabled>Continue</button>
+<script>
+for (const button of document.querySelectorAll("button")) {
+  button.onclick = () => {
+    document.body.dataset.clicked = button.textContent;
+    document.querySelector("#help").textContent = "Select the next category in the terminal.";
+    document.querySelectorAll("button").forEach(item => item.disabled = true);
+  };
+}
+</script>

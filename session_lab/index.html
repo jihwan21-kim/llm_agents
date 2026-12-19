@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Session lab</title>
+  <link rel="stylesheet" href="/lab.css">
+  <script src="/lab.js" defer></script>
+</head>
+<body>
+  <header><a href="/">Session lab</a><span>Local simulation</span></header>
+  <main>
+    <p role="alert" hidden></p>
+    <section id="dashboard" hidden>
+      <h1>Sites</h1>
+      <div id="sites"></div>
+      <h2>Sessions</h2>
+      <div id="runs"></div>
+    </section>
+    <section id="trial" hidden>
+      <p id="position"></p>
+      <h1 id="category"></h1>
+      <label for="sample">Type any sample text to simulate input</label>
+      <input id="sample" autocomplete="off" placeholder="Use dummy text only" maxlength="32">
+      <button id="advance"></button>
+    </section>
+  </main>
+</body>
+</html>

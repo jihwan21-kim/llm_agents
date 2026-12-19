@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fa; color: #192e43; font: 16px/1.55 system-ui, sans-serif; }
+header { display: flex; align-items: center; justify-content: space-between; background: #152f46; color: #c6d9eb; padding: 18px 6%; }
+header a { color: white; text-decoration: none; font-size: 20px; font-weight: 700; }
+main { width: min(1080px, 90%); margin: 42px auto; }
+h1, h2 { letter-spacing: -0.03em; margin: 0 0 18px; }
+h2 { margin-top: 44px; }
+a { color: #1563ac; font-weight: 650; text-underline-offset: 4px; }
+article, details, #trial { background: white; border: 1px solid #dbe2ea; border-radius: 12px; margin: 10px 0; }
+article, summary, .event { padding: 18px 22px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+article a, summary strong { min-width: 135px; overflow-wrap: anywhere; }
+small, time, #position { color: #536578; }
+small { margin-left: auto; }
+summary { cursor: pointer; }
+summary::after { content: "⌄"; margin-left: auto; }
+details[open] summary::after { transform: rotate(180deg); }
+summary span { font-size: 14px; padding: 4px 10px; border-radius: 6px; background: #eff1f5; }
+.Entered { background: #e1efff; color: #184f92; }
+.Filled { background: #fff1cd; color: #7d4c00; }
+.Submitted { background: #d6f5e7; color: #106246; }
+.event { padding-block: 10px; border-top: 1px solid #edf1f5; font-size: 14px; }
+time { min-width: 200px; font-variant-numeric: tabular-nums; }
+.event strong { margin-left: auto; }
+#trial { max-width: 520px; padding: 34px; margin: 10vh auto; }
+#position { margin-top: 0; }
+input, button { display: block; font: inherit; border: 1px solid #acbac9; border-radius: 8px; padding: 12px; }
+input { width: 100%; margin: 8px 0 22px; }
+button { cursor: pointer; background: #155da1; color: white; padding-inline: 28px; border: none; }
+button:disabled { opacity: .6; }
+[role=alert] { color: #a52f21; }
+@media (max-width: 640px) {
+  article, summary { align-items: flex-start; flex-direction: column; }
+  small { margin: 0; }
+  summary::after { display: none; }
+  #trial { padding: 22px; }
+}
