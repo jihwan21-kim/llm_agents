@@ -43,28 +43,92 @@ function renderSites(sites, runs) {
   if (!list.childElementCount) list.textContent = "No sites recorded yet.";
 }
 
+async function clearSessions(body) {
+  await request("/api/clear", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body || {})
+  });
+  forceRefresh = true;
+}
+
+async function deleteRuns(runs, label) {
+  if (label && !confirm(label)) return;
+  // One request per run keeps each body tiny and within the size limit.
+  // A run with no token would otherwise clear everything, so skip it.
+  for (const run of runs) if (run.token) await clearSessions({token: run.token});
+}
+
+// Group a site's runs by the exact states they reached, newest group first.
+function groupRuns(runs) {
+  const groups = new Map();
+  for (const run of runs) {
+    const key = JSON.stringify(run.states);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(run);
+  }
+  return [...groups.values()].map(members => {
+    members.sort((a, b) => b.number - a.number);
+    const latest = members[0].events.map(e => e[0]).sort().pop() || "";
+    return {members, latest};
+  }).sort((a, b) => b.latest.localeCompare(a.latest));
+}
+
+function delButton(text, handler) {
+  const button = node("button", text, "del");
+  button.type = "button";
+  button.onclick = async event => {
+    event.preventDefault();
+    event.stopPropagation();
+    button.disabled = true;
+    try { await handler(); } catch (error) { showError(error); button.disabled = false; }
+  };
+  return button;
+}
+
 function renderRuns(runs) {
   const list = find("#runs");
+  find("#clear-all").hidden = !runs.length;
   const expanded = new Set([...list.querySelectorAll("details[open]")].map(el => el.id));
   list.replaceChildren();
+  // Group runs per site, then by identical outcome; expand to see each run.
+  const bySite = new Map();
   for (const run of runs) {
-    const details = node("details", "");
-    details.id = run.site + "-" + run.number;
-    details.open = expanded.has(details.id);
-    const summary = node("summary", "");
-    summary.append(node("strong", run.site + " #" + run.number));
-    run.labels.forEach((label, step) => {
-      const state = run.states[step];
-      summary.append(node("span", label + " · " + state, state.split(" ")[0]));
-    });
-    details.append(summary);
-    for (const [time, step, state] of run.events) {
-      const line = node("div", "", "event");
-      line.append(node("time", new Date(time).toLocaleString()),
-        node("span", (step + 1) + ". " + run.labels[step]), node("strong", state));
-      details.append(line);
+    if (!bySite.has(run.site)) bySite.set(run.site, []);
+    bySite.get(run.site).push(run);
+  }
+  for (const [site, siteRuns] of bySite) {
+    for (const {members} of groupRuns(siteRuns)) {
+      const sample = members[0];
+      const details = node("details", "", "group");
+      details.id = site + "::" + JSON.stringify(sample.states);
+      details.open = expanded.has(details.id);
+      const summary = node("summary", "");
+      summary.append(node("strong", site));
+      sample.labels.forEach((label, step) => {
+        const state = sample.states[step];
+        summary.append(node("span", label + " · " + state, state.split(" ")[0]));
+      });
+      if (members.length > 1) summary.append(node("span", "×" + members.length, "count"));
+      summary.append(delButton("Delete",
+        () => deleteRuns(members,
+          members.length > 1 ? `Delete these ${members.length} sessions?` : null)));
+      details.append(summary);
+      for (const run of members) {
+        const head = node("div", "", "subrun");
+        head.append(node("time", new Date(run.events[0]?.[0] || Date.now()).toLocaleString()),
+          node("strong", "#" + run.number));
+        head.append(delButton("Delete", () => deleteRuns([run])));
+        details.append(head);
+        for (const [time, step, state] of run.events) {
+          const line = node("div", "", "event");
+          line.append(node("time", new Date(time).toLocaleString()),
+            node("span", (step + 1) + ". " + run.labels[step]), node("strong", state));
+          details.append(line);
+        }
+      }
+      list.append(details);
     }
-    list.append(details);
   }
   if (!runs.length) list.textContent = "Open a site to start a session.";
 }
@@ -219,6 +283,8 @@ function stopSummary(pages, siteRuns) {
 
 function renderResults(sites, runs) {
   const list = find("#result-sites");
+  const openGroups = new Set([...list.querySelectorAll("details[open]")].map(el => el.id));
+  find("#clear-all-results").hidden = !runs.length;
   list.replaceChildren();
   const active = Object.entries(sites).map(([site, pages]) => {
     const siteRuns = runs.filter(run => run.site === site);
@@ -235,6 +301,8 @@ function renderResults(sites, runs) {
       node("small", (recorded ? "recorded site · " : "") + pages.length +
         (pages.length === 1 ? " step · " : " steps · ") +
         siteRuns.length + (siteRuns.length === 1 ? " session" : " sessions")));
+    if (siteRuns.length) head.append(delButton("Clear site",
+      () => deleteRuns(siteRuns, `Delete all ${siteRuns.length} sessions for ${site}?`)));
     card.append(head);
     if (!siteRuns.length) {
       card.append(node("p", "No sessions yet.", "empty"));
@@ -260,12 +328,9 @@ function renderResults(sites, runs) {
     });
     scroll.append(header);
 
-    for (const run of siteRuns) {
+    function dotsRow(run, who) {
       const row = node("div", "", "track");
       row.style.setProperty("--steps", pages.length);
-      const who = node("span", "#" + run.number, "who");
-      const started = run.events[0]?.[0];
-      if (started) who.append(node("time", new Date(started).toLocaleString()));
       row.append(who);
       run.states.forEach((state, step) => {
         const cell = node("span", "", "cell");
@@ -280,7 +345,37 @@ function renderResults(sites, runs) {
         cell.append(dot);
         row.append(cell);
       });
-      scroll.append(row);
+      return row;
+    }
+    // Identical outcomes collapse into one row with a count; expand for each.
+    for (const {members} of groupRuns(siteRuns)) {
+      const sample = members[0];
+      if (members.length === 1) {
+        const who = node("span", "#" + sample.number, "who");
+        const started = sample.events[0]?.[0];
+        if (started) who.append(node("time", new Date(started).toLocaleString()));
+        who.append(delButton("Delete", () => deleteRuns(members)));
+        scroll.append(dotsRow(sample, who));
+        continue;
+      }
+      const details = node("details", "", "group");
+      details.id = site + "::r::" + JSON.stringify(sample.states);
+      details.open = openGroups.has(details.id);
+      const summary = node("summary", "");
+      const who = node("span", "", "who");
+      who.append(node("span", "×" + members.length, "count"));
+      who.append(delButton("Delete",
+        () => deleteRuns(members, `Delete these ${members.length} sessions?`)));
+      summary.append(dotsRow(sample, who));
+      details.append(summary);
+      for (const run of members) {
+        const line = node("div", "", "subrun");
+        line.append(node("time", new Date(run.events[0]?.[0] || Date.now()).toLocaleString()),
+          node("strong", "#" + run.number));
+        line.append(delButton("Delete", () => deleteRuns([run])));
+        details.append(line);
+      }
+      scroll.append(details);
     }
     card.append(scroll);
     list.append(card);
@@ -288,6 +383,7 @@ function renderResults(sites, runs) {
   if (!list.childElementCount) list.textContent = "No sites yet.";
 }
 
+let forceRefresh = false;
 async function poll(render, withRecordings = false) {
   let previous = "";
   while (true) {
@@ -296,9 +392,10 @@ async function poll(render, withRecordings = false) {
         request("/api/catalog"), request("/api/history"),
         withRecordings ? request("/api/recordings") : Promise.resolve([])]);
       const signature = JSON.stringify([sites, runs, recordings]);
-      if (signature !== previous) {
+      if (signature !== previous || forceRefresh) {
         render(sites, runs, recordings);
         previous = signature;
+        forceRefresh = false;
       }
       find("[role=alert]").hidden = true;
     } catch (error) {
@@ -318,4 +415,13 @@ for (const tab of document.querySelectorAll("header .tab")) {
   if (tab.dataset.view === view) tab.setAttribute("aria-current", "page");
 }
 if (view === "trial") find("header nav").hidden = true;
+for (const id of ["clear-all", "clear-all-results"]) {
+  const button = find("#" + id);
+  if (button) button.onclick = async () => {
+    if (!confirm("Delete every session record? This cannot be undone.")) return;
+    button.disabled = true;
+    try { await clearSessions({}); } catch (error) { showError(error); }
+    button.disabled = false;
+  };
+}
 ({dashboard, results, trial})[view]().catch(showError);

@@ -61,3 +61,11 @@ each site's steps as dots joined by lines, one row per session, newest
 first: green = Submitted, orange = Filled only, red = the step where the
 session stopped, grey = not reached. Each site card also counts completed
 sessions and where the others stopped. Hover a dot for its time.
+
+## Deleting and grouping sessions
+
+On the dashboard, sessions with the identical outcome are grouped into one
+row with a count (e.g. ×3); expand it to see each run. This applies to both
+the Sessions tab and the Results tab. Each group, each single run, each site
+(Results) and a "Clear all sessions" button can delete records. Deletion
+removes rows from sessions.sqlite3 only; recordings and labels are untouched.
