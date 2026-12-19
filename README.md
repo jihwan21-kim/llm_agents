@@ -151,6 +151,25 @@ Semantics on recordings:
 - A session continues across recorded domains: the leaving screen hands its
   token to the proxy, and the next screen (on any recorded host) claims it.
 
+### See and open every recording from the dashboard
+
+`http://mock.test/session-lab/` lists every site under `recordings\`
+(the newest run first, older runs folded underneath), with its step labels,
+domains and screen count. To open them all from there, serve them together:
+
+```powershell
+.\start-all-recordings-windows.bat
+.\open-chrome-windows.bat --manager      # in another PowerShell window
+```
+
+This loads the newest run of every site folder, like the mailbox mode but
+without editing `mailbox-recordings.json`, and the inbox lists them too.
+Each served recording gets an **Open** button. A recording that cannot be
+served together (an HTTP-only recording, or a domain another recording
+already uses) is listed with the reason; open it alone with
+`start-har-mock-windows.bat`. With the other runners, the list still shows
+every recording and marks which ones that proxy serves.
+
 ### Recorded URLs and multi-domain flows
 
 Both replay runners now show **only the recorded URL** in the address bar,

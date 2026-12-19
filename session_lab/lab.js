@@ -36,7 +36,8 @@ function renderSites(sites, runs) {
     const count = runs.filter(run => run.site === site).length;
     row.append(link, node("span", pages.map(page => page.category).join("  →  ")),
       node("small", (recorded ? "recorded site · " : "") +
-        pages.length + " steps · " + count + " sessions"));
+        pages.length + (pages.length === 1 ? " step · " : " steps · ") +
+        count + (count === 1 ? " session" : " sessions")));
     list.append(row);
   }
   if (!list.childElementCount) list.textContent = "No sites recorded yet.";
@@ -68,12 +69,64 @@ function renderRuns(runs) {
   if (!runs.length) list.textContent = "Open a site to start a session.";
 }
 
+function recordingRow(item) {
+  const row = node("article", "", "recording");
+  const name = node("div", item.site, "name");
+  if (item.run) name.append(node("small", item.run));
+  const detail = node("div", "", "detail");
+  detail.append(node("span", item.flow.length ? item.flow.join("  →  ")
+                                          : "No step labels yet", item.flow.length ? "flow" : "flow none"));
+  detail.append(document.createTextNode(
+    item.hosts.join(", ") + " · " + item.screens + (item.screens === 1 ? " screen" : " screens")));
+  const state = node("div", "", "state");
+  if (item.served) {
+    const link = node("a", "Open");
+    link.href = item.open_url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    state.append(link);
+  } else {
+    state.append(node("span", "Not loaded by this proxy"));
+  }
+  if (item.note) state.append(node("small", item.note, "note"));
+  row.append(name, detail, state);
+  return row;
+}
+
+function renderRecordings(items) {
+  const list = find("#recordings");
+  const open = new Set([...list.querySelectorAll("details[open]")].map(el => el.dataset.site));
+  list.replaceChildren();
+  const bySite = new Map();
+  for (const item of items) {
+    if (!bySite.has(item.site)) bySite.set(item.site, []);
+    bySite.get(item.site).push(item);
+  }
+  for (const [site, runs] of bySite) {
+    // The newest run is what the all-recordings proxy serves; a single-run
+    // proxy may serve an older one, so a served run is always shown.
+    const main = runs.find(run => run.served) || runs[0];
+    list.append(recordingRow(main));
+    const rest = runs.filter(run => run !== main);
+    if (rest.length) {
+      const older = node("details", "", "older");
+      older.dataset.site = site;
+      older.open = open.has(site);
+      older.append(node("summary", rest.length + (rest.length === 1 ? " other run" : " other runs")));
+      rest.forEach(run => older.append(recordingRow(run)));
+      list.append(older);
+    }
+  }
+  if (!items.length) list.textContent = "No recordings found under recordings\\ yet.";
+}
+
 async function dashboard() {
   find("#dashboard").hidden = false;
-  await poll((sites, runs) => {
+  await poll((sites, runs, recordings) => {
+    renderRecordings(recordings);
     renderSites(sites, runs);
     renderRuns(runs);
-  });
+  }, true);
 }
 
 async function trial() {
@@ -179,7 +232,8 @@ function renderResults(sites, runs) {
     const head = node("div", "", "result-head");
     const recorded = pages.some(page => page.recorded);
     head.append(node("h2", site),
-      node("small", (recorded ? "recorded site · " : "") + pages.length + " steps · " +
+      node("small", (recorded ? "recorded site · " : "") + pages.length +
+        (pages.length === 1 ? " step · " : " steps · ") +
         siteRuns.length + (siteRuns.length === 1 ? " session" : " sessions")));
     card.append(head);
     if (!siteRuns.length) {
@@ -234,14 +288,16 @@ function renderResults(sites, runs) {
   if (!list.childElementCount) list.textContent = "No sites yet.";
 }
 
-async function poll(render) {
+async function poll(render, withRecordings = false) {
   let previous = "";
   while (true) {
     try {
-      const [sites, runs] = await Promise.all([request("/api/catalog"), request("/api/history")]);
-      const signature = JSON.stringify([sites, runs]);
+      const [sites, runs, recordings] = await Promise.all([
+        request("/api/catalog"), request("/api/history"),
+        withRecordings ? request("/api/recordings") : Promise.resolve([])]);
+      const signature = JSON.stringify([sites, runs, recordings]);
       if (signature !== previous) {
-        render(sites, runs);
+        render(sites, runs, recordings);
         previous = signature;
       }
       find("[role=alert]").hidden = true;
