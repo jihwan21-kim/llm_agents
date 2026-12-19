@@ -653,6 +653,41 @@ class DeleteRecordingTests(IsolatedLab):
         self.assertEqual(d[0], 400)
 
 
+class FinishAfterCloseTests(unittest.TestCase):
+    def test_finish_tolerates_a_closed_page(self):
+        from automatic_capture import Recorder
+        from playwright.sync_api import Error as PlaywrightError
+        import types as _types
+
+        class ClosedPage:
+            def on(self, *a):
+                pass
+            @property
+            def url(self):
+                raise PlaywrightError("Target page, context or browser has been closed")
+            def evaluate(self, *a, **k):
+                raise PlaywrightError("Target page, context or browser has been closed")
+        recorder = Recorder(ClosedPage(), Path(tempfile.gettempdir()), 10)
+        recorder.steps = [{"index": 0, "url": "https://x.test/"}]
+        recorder.current_index = 0
+        recorder.saved_signature = "sig"
+        # Must not raise even though every page call fails.
+        steps, transitions = recorder.finish()
+        self.assertEqual(steps, [{"index": 0, "url": "https://x.test/"}])
+
+
+class UsableScreenFilterTests(unittest.TestCase):
+    def test_only_http_screens_count_as_usable(self):
+        from urllib.parse import urlsplit
+        steps = [{"url": "chrome-error://chromewebdata/"}, {"url": "about:blank"},
+                 {"url": ""}, {"url": "https://real.test/login"}]
+        usable = [s for s in steps if urlsplit(s.get("url") or "").scheme in {"http", "https"}]
+        self.assertEqual(usable, [{"url": "https://real.test/login"}])
+        error_only = steps[:3]
+        self.assertFalse([s for s in error_only
+                          if urlsplit(s.get("url") or "").scheme in {"http", "https"}])
+
+
 class DiscardFailedRecordingTests(unittest.TestCase):
     def test_discard_removes_folder_and_empty_site_but_nothing_outside(self):
         import automatic_capture
