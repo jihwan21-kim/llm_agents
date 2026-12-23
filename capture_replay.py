@@ -1271,11 +1271,16 @@ class CaptureReplay:
                 # click, instead of guessing from the label.
                 # Forward-navigating clicks only. A link back to an earlier
                 # frame (an html-href edge to a lower state) is not a submit, so
-                # it must never mark the step Submitted.
+                # it must never mark the step Submitted. Submit-kind edges are
+                # excluded too: their selector is the <form>, and matching a
+                # click to it by closest() would fire on a press of any field
+                # inside the form (an input, a checkbox) before the user ever
+                # reaches the submit control. A real form submission is already
+                # tracked by the native "submit" listener below.
                 advance_selectors = sorted({
                     edge["selector"] for edge in edges
                     if edge.get("observed") and edge.get("selector")
-                    and edge.get("kind") in {"click", "submit"}
+                    and edge.get("kind") == "click"
                     and isinstance(edge.get("to"), int) and edge["to"] > index
                     and edge.get("outcome") in {
                         "changed", "html-href", "manual_navigation"}})

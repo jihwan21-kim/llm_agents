@@ -1398,3 +1398,44 @@ class RedirectedAssetTests(unittest.TestCase):
             served = [m for _, m, u in cap.assets.values() if "css" in m.lower()]
             self.assertTrue(served)
 
+
+
+class SubmitEdgeNotAdvanceSelectorTests(unittest.TestCase):
+    """A submit-kind forward edge's selector is the <form>, which must not become
+    an advance selector: isAdvanceClick matches by closest(), so it would mark
+    the step Submitted on a press of any field inside the form, before the user
+    reaches the submit control."""
+
+    def test_form_submit_selector_is_not_an_advance_selector(self):
+        from capture_replay import CaptureReplay
+        from session_lab import lab
+        import html as _html, re
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"; f.mkdir()
+            a, b = "https://s.test/one", "https://s.test/two"
+            (f / "bundle.json").write_text(json.dumps({
+                "startUrl": a,
+                "steps": [{"url": a, "html": "step-000.html"},
+                          {"url": b, "html": "step-001.html"}],
+                "transitions": [
+                    {"from": 0, "to": 1, "kind": "submit", "selector": "form",
+                     "outcome": "changed", "observed": True},
+                    {"from": 0, "to": 1, "kind": "click", "selector": "#go",
+                     "outcome": "changed", "observed": True},
+                ]}), encoding="utf-8")
+            (f / "step-000.html").write_text(
+                '<html><body><form><input id="u"><button id="go">Go</button>'
+                "</form></body></html>", encoding="utf-8")
+            (f / "step-001.html").write_text(
+                "<html><body><h1>Next</h1></body></html>", encoding="utf-8")
+            (f / "trace.har").write_text(json.dumps({"log": {"entries": []}}),
+                                         encoding="utf-8")
+            lab.save_labels(f, {0: ["Email", "Password"]})
+            cap = CaptureReplay(f, clean_urls=True)
+            page = cap.pages[0].decode()
+            m = re.search(r'data-advance-selectors="([^"]*)"', page)
+            selectors = json.loads(_html.unescape(m.group(1)))
+            # The button click selector stays; the bare "form" (submit) selector
+            # is excluded so a field press inside the form can't mark Submitted.
+            self.assertIn("#go", selectors)
+            self.assertNotIn("form", selectors)
