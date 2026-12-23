@@ -215,14 +215,32 @@ SIM_JS = r"""
   // background never advances (see gatePress below).
   let gateEdge = null;
   try {
-    const navEdges = edges.filter(e => e.to !== step && e.to_url
+    // Only a *forward* transition can be the single gate: a page often also
+    // carries anchors back to an earlier frame (html-href edges to a lower
+    // state), which must not be counted when deciding whether exactly one way
+    // forward exists.
+    const navEdges = edges.filter(e => e.to > step && e.to_url
       && (e.kind === "click" || e.kind === "submit")
       && (e.outcome === "changed" || e.outcome === "html-href"
           || e.outcome === "manual_navigation"));
     if (navEdges.length === 1) {
-      let resolves = false;
-      try { resolves = !!document.querySelector(navEdges[0].selector); } catch (_) {}
-      if (!resolves) gateEdge = navEdges[0];
+      let el = null;
+      try { el = document.querySelector(navEdges[0].selector); } catch (_) {}
+      // Activate the gate when the recorded selector no longer resolves, OR
+      // resolves to a non-interactive element. A positional nth-of-type path
+      // can drift onto an unrelated wrapper (a reCAPTCHA box, a layout div)
+      // once the snapshot is sanitised, so the real forward control sits
+      // elsewhere on the page. In both cases a press on an actual control
+      // advances; if the selector still points at a genuine control, normal
+      // matching handles it and the gate stays off.
+      const CTRL = "a[href], button, input[type=submit], input[type=button]," +
+        " input[type=image], [role=button], [onclick]";
+      let isControl = false;
+      try {
+        isControl = !!el && (el.matches(CTRL) || !!el.closest(CTRL)
+          || !!el.querySelector(CTRL));
+      } catch (_) {}
+      if (!el || !isControl) gateEdge = navEdges[0];
     }
   } catch (_) {}
   // Focusing an editable field is never navigation. Recording input content
@@ -426,7 +444,14 @@ SIM_JS = r"""
       ? bestEdge(form, "submit")
       : null;
     const gate = (gateEdge && gatePress(target)) ? gateEdge : null;
-    const candidate = edge || submitEdge || gate || null;
+    // A recorded no-op self-edge (e.g. an "interrupted" click captured on this
+    // same control) must not suppress the single forward gate: prefer a real
+    // forward transition, and fall back to a self-edge only for logging.
+    const candidate =
+      (edge && edge.to !== step ? edge : null)
+      || (submitEdge && submitEdge.to !== step ? submitEdge : null)
+      || gate
+      || edge || submitEdge || null;
     const interactive = target.closest(
       "button, a, input[type=submit], input[type=button], [role=button], [onclick], [tabindex]"
     );
@@ -759,11 +784,34 @@ SESSION_JS = r"""
     }
     return false;
   }
+  // Gate submit: when the screen's only recorded forward click selector no
+  // longer points at an interactive control (a positional selector that drifted
+  // onto a wrapper/reCAPTCHA box after sanitising), the real submit control sits
+  // elsewhere and isAdvanceClick can never match it. Mirror the replay's forward
+  // gate here: a press of any control is this screen's submit. If the selector
+  // still resolves to a genuine control, isAdvanceClick handles it and this
+  // stays off.
+  const GATE_CTRL = "a[href], button, input[type=submit], input[type=button]," +
+    " input[type=image], [role=button], [onclick]";
+  const PRESS_CTRL = "button, a, input[type=submit], input[type=button]," +
+    " input[type=image], [role=button], [onclick], [tabindex]";
+  function isGateSubmit(el) {
+    if (advanceSelectors.length !== 1) return false;
+    let node = null;
+    try { node = document.querySelector(advanceSelectors[0]); } catch (_) { return false; }
+    let isCtrl = false;
+    try {
+      isCtrl = !!node && (node.matches(GATE_CTRL) || !!node.closest(GATE_CTRL)
+        || !!node.querySelector(GATE_CTRL));
+    } catch (_) {}
+    if (node && isCtrl) return false;
+    try { return !!(el && el.closest(PRESS_CTRL)); } catch (_) { return false; }
+  }
   document.addEventListener("click", event => {
     const chain = event.composedPath ? event.composedPath() : [];
     const target = chain.find(el => el instanceof Element)
       || (event.target instanceof Element ? event.target : null);
-    if (target && (isSubmitPress(target) || isAdvanceClick(target)))
+    if (target && (isSubmitPress(target) || isAdvanceClick(target) || isGateSubmit(target)))
       limit(send("Submitted"));
   }, true);
   document.addEventListener("submit", () => { limit(send("Submitted")); }, true);
@@ -1180,10 +1228,14 @@ class CaptureReplay:
                 # which is unreliable on JS-rendered SPA buttons (an empty label,
                 # type="button"). The tracker marks the step Submitted on such a
                 # click, instead of guessing from the label.
+                # Forward-navigating clicks only. A link back to an earlier
+                # frame (an html-href edge to a lower state) is not a submit, so
+                # it must never mark the step Submitted.
                 advance_selectors = sorted({
                     edge["selector"] for edge in edges
                     if edge.get("observed") and edge.get("selector")
                     and edge.get("kind") in {"click", "submit"}
+                    and isinstance(edge.get("to"), int) and edge["to"] > index
                     and edge.get("outcome") in {
                         "changed", "html-href", "manual_navigation"}})
                 tracker = (
