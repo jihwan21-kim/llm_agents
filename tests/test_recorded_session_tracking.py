@@ -81,6 +81,25 @@ class IsolatedLab(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
 
 
+class DisabledControlStripTests(unittest.TestCase):
+    def test_disabled_and_readonly_are_stripped(self):
+        from capture_replay import SnapshotSanitizer
+        raw = ("<html><body><form>"
+               "<input id='email' type='email' readonly>"
+               "<button id='buy' disabled aria-disabled='true'>Buy Now</button>"
+               "</form></body></html>")
+        san = SnapshotSanitizer("https://shop.test/", {}, {})
+        san.feed(raw); san.close()
+        page = "".join(san.result)
+        # The captured JS that would enable these never runs in replay, so the
+        # controls must not stay disabled/read-only.
+        self.assertNotIn("disabled", page.lower())
+        self.assertNotIn("readonly", page.lower())
+        # The controls themselves survive.
+        self.assertIn("id=\"email\"", page)
+        self.assertIn("id=\"buy\"", page)
+
+
 class SiblingFrameTransitionTests(unittest.TestCase):
     def test_same_url_sibling_inherits_session_flow_step(self):
         from capture_replay import CaptureReplay
