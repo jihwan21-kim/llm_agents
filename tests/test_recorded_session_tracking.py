@@ -82,6 +82,31 @@ class IsolatedLab(unittest.TestCase):
 
 
 class SiblingFrameTransitionTests(unittest.TestCase):
+    def test_same_url_sibling_inherits_session_flow_step(self):
+        from capture_replay import CaptureReplay
+        from session_lab import lab
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"; f.mkdir()
+            start = "https://pay.test/checkout"
+            # The checkout page is captured as two same-URL frames; only the
+            # second (state 1) carries the session labels. Replay may show the
+            # first (state 0), so it must inherit the same flow step or field
+            # fills record nothing.
+            steps = [{"url": start, "html": "s0.html"}, {"url": start, "html": "s1.html"}]
+            (f / "bundle.json").write_text(json.dumps(
+                {"app": "pay", "id": "x", "startUrl": start, "steps": steps,
+                 "transitions": [{"from": 0, "to": 1, "selector": "body", "kind": "click",
+                                  "outcome": "changed", "observed": True}]}), encoding="utf-8")
+            for name in ("s0.html", "s1.html"):
+                (f / name).write_text(
+                    "<html><body><input type='email'></body></html>", encoding="utf-8")
+            (f / "trace.har").write_text(json.dumps({"log": {"entries": []}}), encoding="utf-8")
+            lab.save_labels(f, {1: ["Email", "Card"]})
+            cap = CaptureReplay(f, clean_urls=True)
+            self.assertEqual(cap.session_state_steps.get(1), 0)
+            # The unlabelled same-URL sibling (shown frame) inherits the step.
+            self.assertEqual(cap.session_state_steps.get(0), 0)
+
     def test_same_url_sibling_button_advances(self):
         from capture_replay import CaptureReplay
         import html as _html, re
