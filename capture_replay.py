@@ -748,11 +748,23 @@ SESSION_JS = r"""
     const label = (ctrl.innerText || ctrl.value || ctrl.getAttribute("aria-label") || "").trim();
     return label.length > 0 && label.length < 48 && SUBMIT_TEXT.test(label);
   }
+  // The recorded forward-navigating clicks of this screen. Clicking one is the
+  // screen's submit/continue action regardless of the button's label or type,
+  // which is unreliable on JS-rendered SPA buttons.
+  let advanceSelectors = [];
+  try { advanceSelectors = JSON.parse(config.advanceSelectors || "[]"); } catch (_) {}
+  function isAdvanceClick(el) {
+    for (const selector of advanceSelectors) {
+      try { if (el.closest(selector)) return true; } catch (_) {}
+    }
+    return false;
+  }
   document.addEventListener("click", event => {
     const chain = event.composedPath ? event.composedPath() : [];
     const target = chain.find(el => el instanceof Element)
       || (event.target instanceof Element ? event.target : null);
-    if (target && isSubmitPress(target)) limit(send("Submitted"));
+    if (target && (isSubmitPress(target) || isAdvanceClick(target)))
+      limit(send("Submitted"));
   }, true);
   document.addEventListener("submit", () => { limit(send("Submitted")); }, true);
 })();
@@ -1162,9 +1174,23 @@ class CaptureReplay:
             )
             tracker = ""
             if self.session_flow:
+                # The recorded forward-navigating clicks of this screen (its own
+                # and its same-URL siblings'). Clicking one is the screen's
+                # submit/continue action, whatever the button's text or type —
+                # which is unreliable on JS-rendered SPA buttons (an empty label,
+                # type="button"). The tracker marks the step Submitted on such a
+                # click, instead of guessing from the label.
+                advance_selectors = sorted({
+                    edge["selector"] for edge in edges
+                    if edge.get("observed") and edge.get("selector")
+                    and edge.get("kind") in {"click", "submit"}
+                    and edge.get("outcome") in {
+                        "changed", "html-href", "manual_navigation"}})
                 tracker = (
                     f'<script src="{SESSION_TRACKER}" data-state="{index}" '
                     f'data-site="{html.escape(self.session_flow[0], quote=True)}" '
+                    'data-advance-selectors="' + html.escape(json.dumps(
+                        advance_selectors), quote=True) + '" '
                     'data-state-steps="' + html.escape(json.dumps(
                         {str(k): v for k, v in self.session_state_steps.items()}),
                         quote=True) + '"></script>')
