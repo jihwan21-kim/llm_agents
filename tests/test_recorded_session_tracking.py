@@ -1287,3 +1287,74 @@ class PositionalGateDriftTests(unittest.TestCase):
         # A control press on such a gated screen marks the step Submitted even
         # though the recorded selector never matches the clicked control.
         self.assertIn("isGateSubmit", SESSION_JS)
+
+def make_shared_terminal_recording(directory, primary, run):
+    """A phishing form on its own host that ends on a shared real host."""
+    directory.mkdir(parents=True, exist_ok=True)
+    a, b = f"https://{primary}", "https://www.shared-landing.test"
+    steps = [{"url": a + "/", "html": "step-000.html"},
+             {"url": a + "/", "html": "step-001.html"},
+             {"url": b + "/", "html": "step-002.html"}]
+    edges = [{"from": 0, "to": 1, "selector": "#email", "kind": "click",
+              "outcome": "changed", "observed": True},
+             {"from": 1, "to": 2, "selector": "#go", "kind": "click",
+              "outcome": "changed", "observed": True}]
+    (directory / "bundle.json").write_text(json.dumps({
+        "app": "phish", "id": run, "startUrl": a + "/",
+        "steps": steps, "transitions": edges}), encoding="utf-8")
+    pages = ["<input type='email' id='email'><button id='go'>Next</button>",
+             "<input type='email' id='email'><button id='go'>Next</button>",
+             "<h1>Welcome back</h1>"]
+    for i, body in enumerate(pages):
+        (directory / f"step-{i:03d}.html").write_text(
+            f"<!doctype html><html><body>{body}</body></html>", encoding="utf-8")
+    (directory / "trace.har").write_text(json.dumps({"log": {"entries": []}}),
+                                         encoding="utf-8")
+    return directory
+
+
+class SharedTerminalHostTests(IsolatedLab):
+    """Two phishing recordings that both end on the same real landing host must
+    both load: the shared secondary host is not a reason to drop either flow."""
+
+    def setUp(self):
+        super().setUp()
+        for name in ("SERVED", "SKIPPED"):
+            patch = mock.patch.dict(getattr(lab, name), clear=True)
+            patch.start()
+            self.addCleanup(patch.stop)
+        rec = self.root / "recordings"
+        self.a = make_shared_terminal_recording(rec / "aaa-test" / "run-1", "aaa.test", "run-1")
+        self.b = make_shared_terminal_recording(rec / "bbb-test" / "run-1", "bbb.test", "run-1")
+
+    def test_both_served_despite_shared_secondary_host(self):
+        with mock.patch.dict(sys.modules, fake_mitmproxy()):
+            sys.modules.pop("run_capture_proxy", None)
+            import run_capture_proxy
+            with contextlib.redirect_stdout(io.StringIO()):
+                proxy = run_capture_proxy.ConfiguredMailboxProxy(
+                    folders=[self.a, self.b], lenient=True)
+            # Both primary hosts are served; the shared host resolves to one of
+            # them (the first claimant), not dropped.
+            self.assertIn("aaa.test", proxy.captures)
+            self.assertIn("bbb.test", proxy.captures)
+            self.assertIn("www.shared-landing.test", proxy.captures)
+            # Neither recording was skipped over the shared host.
+            self.assertNotIn(str(self.a.resolve()), lab.SKIPPED)
+            self.assertNotIn(str(self.b.resolve()), lab.SKIPPED)
+        sys.modules.pop("run_capture_proxy", None)
+
+    def test_same_primary_host_still_skipped(self):
+        # A genuine primary-host clash (two recordings claiming the same start
+        # host) is still dropped in lenient mode.
+        dup = make_shared_terminal_recording(
+            self.root / "recordings" / "aaa-test" / "run-2", "aaa.test", "run-2")
+        with mock.patch.dict(sys.modules, fake_mitmproxy()):
+            sys.modules.pop("run_capture_proxy", None)
+            import run_capture_proxy
+            with contextlib.redirect_stdout(io.StringIO()):
+                run_capture_proxy.ConfiguredMailboxProxy(
+                    folders=[self.a, dup], lenient=True)
+            self.assertIn(str(dup.resolve()), lab.SKIPPED)
+        sys.modules.pop("run_capture_proxy", None)
+

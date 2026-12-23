@@ -404,8 +404,13 @@ class ConfiguredMailboxProxy(MockProxy):
                 for host in capture.hosts:
                     if host in {*SITES, "mock.test", "inbox.cedarpostmail.net"}:
                         raise ValueError(f"Recording host conflicts with a built-in host: {host}")
-                    if host in self.captures:
-                        raise ValueError(f"Two recordings use the same host: {host}")
+                # Only the primary (start) host must be unique -- it is what the
+                # overview links to. A shared *secondary* host (typically a real
+                # terminal redirect such as www.yahoo.com that several phishing
+                # flows end on) is tolerated when claiming hosts below, rather
+                # than dropping the whole recording over it.
+                if capture.host in self.captures:
+                    raise ValueError(f"Two recordings use the same host: {capture.host}")
             except (ValueError, OSError, KeyError, TypeError) as error:
                 if not lenient:
                     raise
@@ -416,8 +421,16 @@ class ConfiguredMailboxProxy(MockProxy):
                 print(f"Skipped recording {folder}: {reason}", flush=True)
                 session_lab.register_skipped(folder, reason)
                 continue
-            # Every domain the recorded flow visited routes to this recording.
+            # Claim the primary host and every still-free secondary host. A
+            # secondary host already served by an earlier recording stays with
+            # it: this recording still serves its own unique hosts, and its
+            # pages on the shared terminal host route to the first claimant.
             for host in capture.hosts:
+                if host != capture.host and host in self.captures:
+                    print(f"Recording {folder}: secondary host {host} already "
+                          f"served by another recording; keeping the first.",
+                          flush=True)
+                    continue
                 self.captures[host] = capture
             register_session_flow(capture)
             safe = set()
