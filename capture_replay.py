@@ -12,7 +12,8 @@ import mimetypes
 from pathlib import Path
 import re
 import time
-from urllib.parse import urljoin, urlsplit, urlunsplit, parse_qs, parse_qsl, urlencode
+from urllib.parse import (urljoin, urlsplit, urlunsplit, parse_qs, parse_qsl,
+                          urlencode, unquote, quote)
 from navigation_analysis import extract_html_navigation, temporal_dom_candidates
 from navigation_editor import NavigationEditor
 from session_lab import lab as session_lab
@@ -169,10 +170,14 @@ def _iter(node):
 def normalize_asset_url(url):
     """Canonicalize an asset URL so a page's reference matches the captured one.
 
-    Browsers resolve "/js/../css/x" to "/css/x" and encode spaces to %20 before
-    fetching, so the HAR stores the resolved form while the page's HTML keeps
-    the author's raw form. Collapse dot segments and encode spaces on both
-    sides so the lookup matches; the fragment is dropped.
+    Browsers resolve "/js/../css/x" to "/css/x", and may percent-encode a URL
+    differently from how the page's HTML author wrote it: the HAR might store
+    "tailwindcss@%5E2" where the <link> says "tailwindcss@^2" (same character,
+    one encoded, one not), and a space may be raw in the HTML but "%20" in the
+    HAR. Collapse dot segments, then re-encode the path and query to one
+    canonical form (decode every percent-escape, then quote again) so the two
+    match whichever way each side happened to be encoded; the fragment is
+    dropped.
     """
     parts = urlsplit(url)
     segments = []
@@ -184,8 +189,8 @@ def normalize_asset_url(url):
             continue
         else:
             segments.append(segment)
-    path = "/".join(segments).replace(" ", "%20")
-    query = parts.query.replace(" ", "%20")
+    path = quote(unquote("/".join(segments)), safe="/")
+    query = quote(unquote(parts.query), safe="=&")
     return urlunsplit((parts.scheme, parts.netloc, path, query, ""))
 
 
@@ -952,11 +957,29 @@ class CaptureReplay:
         self.script_sources, self.script_index = {}, []
         self.script_sources_skipped = 0
         total_source_bytes = 0
+        # A redirect (e.g. unpkg "@^2" -> "@2.2.19") is recorded as its own HAR
+        # entry with no body. The page's <link>/<script> still points at the
+        # pre-redirect URL, so remember where each redirect led and alias the
+        # source to the final asset after every asset is loaded.
+        redirects = {}
         for entry in har.get("log", {}).get("entries", []):
             req, response = entry.get("request") or {}, entry.get("response") or {}
             payload = response.get("content") or {}
             url, body = normalize_asset_url(req.get("url", "")), payload.get("text")
-            if req.get("method") not in {"GET", "HEAD"} or not isinstance(body, str):
+            if req.get("method") not in {"GET", "HEAD"}:
+                continue
+            status = response.get("status") or 0
+            target = response.get("redirectURL") or ""
+            if not target and 300 <= int(status) < 400:
+                for header in response.get("headers") or []:
+                    if header.get("name", "").lower() == "location":
+                        target = header.get("value") or ""
+                        break
+            if target:
+                redirects[url] = normalize_asset_url(
+                    urljoin(req.get("url", ""), target))
+                continue
+            if not isinstance(body, str):
                 continue
             mime = str(payload.get("mimeType") or mimetypes.guess_type(urlsplit(url).path)[0]
                        or "application/octet-stream")
@@ -1025,6 +1048,19 @@ class CaptureReplay:
             token = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
             self.assets[token] = (raw, "image/svg+xml" if is_svg_image else mime, url)
             self.urls[url] = ASSETS + token
+
+        # Point every pre-redirect URL at the asset its redirect chain ended on,
+        # so a <link>/<script>/<img> that still references the original URL
+        # resolves to the captured file (e.g. a CDN semver redirect).
+        for source, target in redirects.items():
+            if source in self.urls:
+                continue
+            seen = {source}
+            while target in redirects and target not in seen:
+                seen.add(target)
+                target = redirects[target]
+            if target in self.urls:
+                self.urls[source] = self.urls[target]
 
         # Re-map CSS url() references inside the recorded CSS bytes.
         for token, (body, mime, url) in list(self.assets.items()):

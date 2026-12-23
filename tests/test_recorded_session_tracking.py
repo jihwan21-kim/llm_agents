@@ -1358,3 +1358,36 @@ class SharedTerminalHostTests(IsolatedLab):
             self.assertIn(str(dup.resolve()), lab.SKIPPED)
         sys.modules.pop("run_capture_proxy", None)
 
+class RedirectedAssetTests(unittest.TestCase):
+    def test_link_to_pre_redirect_cdn_url_resolves_to_the_asset(self):
+        from capture_replay import CaptureReplay
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "rec"; folder.mkdir()
+            url = "https://s.test/"
+            (folder / "bundle.json").write_text(json.dumps({
+                "startUrl": url, "steps": [{"url": url, "html": "step-000.html"}]}),
+                encoding="utf-8")
+            # The page links the semver-range URL (literal ^); the CDN 302s it to
+            # a resolved version, and only the resolved URL carries the CSS body.
+            (folder / "step-000.html").write_text(
+                '<html><head><link rel="stylesheet" '
+                'href="https://cdn.test/tw@^2/x.css"></head><body>hi</body></html>',
+                encoding="utf-8")
+            (folder / "trace.har").write_text(json.dumps({"log": {"entries": [
+                {"request": {"method": "GET", "url": "https://cdn.test/tw@%5E2/x.css"},
+                 "response": {"status": 302,
+                              "redirectURL": "https://cdn.test/tw@2.2.19/x.css",
+                              "content": {"text": "", "mimeType": "text/plain"}}},
+                {"request": {"method": "GET", "url": "https://cdn.test/tw@2.2.19/x.css"},
+                 "response": {"status": 200, "content": {
+                     "text": "body{color:red}", "mimeType": "text/css"}}},
+            ]}}), encoding="utf-8")
+            cap = CaptureReplay(folder, clean_urls=True)
+            page = cap.pages[0].decode()
+            # The <link> is rewritten to the local asset, not left pointing at
+            # the blocked CDN URL.
+            self.assertIn('href="/__mock_capture/assets/', page)
+            self.assertNotIn("cdn.test", page)
+            served = [m for _, m, u in cap.assets.values() if "css" in m.lower()]
+            self.assertTrue(served)
+
