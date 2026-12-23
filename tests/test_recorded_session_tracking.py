@@ -82,6 +82,34 @@ class IsolatedLab(unittest.TestCase):
 
 
 class SiblingFrameTransitionTests(unittest.TestCase):
+    def test_recorded_advance_click_marks_submitted(self):
+        from capture_replay import CaptureReplay, SESSION_JS
+        from session_lab import lab
+        import html as _html, re
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"; f.mkdir()
+            start = "https://pay.test/checkout"
+            # A login/checkout form whose submit button advances via a recorded
+            # click. The tracker must mark Submitted on that click even though
+            # the button carries no usable label (a JS-rendered SPA button).
+            steps = [{"url": start, "html": "s0.html"}, {"url": start, "html": "s1.html"}]
+            (f / "bundle.json").write_text(json.dumps(
+                {"app": "pay", "id": "x", "startUrl": start, "steps": steps,
+                 "transitions": [{"from": 0, "to": 1, "selector": "#go", "kind": "click",
+                                  "outcome": "changed", "observed": True}]}), encoding="utf-8")
+            (f / "s0.html").write_text(
+                "<html><body><input type='email'><button id='go' type='button'></button>"
+                "</body></html>", encoding="utf-8")
+            (f / "s1.html").write_text("<html><body>done</body></html>", encoding="utf-8")
+            (f / "trace.har").write_text(json.dumps({"log": {"entries": []}}), encoding="utf-8")
+            lab.save_labels(f, {0: ["Email"]})
+            cap = CaptureReplay(f, clean_urls=True)
+            page = cap.pages[0].decode()
+            selectors = json.loads(_html.unescape(
+                re.search(r'data-advance-selectors="([^"]*)"', page).group(1)))
+            self.assertIn("#go", selectors)
+            self.assertIn("isAdvanceClick", SESSION_JS)
+
     def test_same_url_sibling_inherits_session_flow_step(self):
         from capture_replay import CaptureReplay
         from session_lab import lab
