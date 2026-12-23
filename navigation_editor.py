@@ -391,10 +391,14 @@ class NavigationEditor:
         for i, step in enumerate(self.steps):
             url = urlsplit(step.get("url") or self.start_url)
             filename = step.get("html") or f"step-{i:03d}.html"
-            path = (self.recording / filename).resolve(strict=True)
+            path = (self.recording / filename).resolve()
             if not path.is_relative_to(self.recording):
                 raise NavigationEditError("Unsafe snapshot path")
-            raw = path.read_text(encoding="utf-8", errors="replace")
+            # A frame the recorder could not snapshot (e.g. a chrome-error page)
+            # leaves no HTML file; treat it as empty rather than failing to load
+            # the whole recording.
+            raw = (path.read_text(encoding="utf-8", errors="replace")
+                   if path.is_file() else "")
             parser = SensitivePageParser()
             parser.feed(raw)
             # All paths and states are based on recorded snapshots, never

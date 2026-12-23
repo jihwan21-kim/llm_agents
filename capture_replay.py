@@ -1130,11 +1130,21 @@ class CaptureReplay:
                 self.session_state_steps.setdefault(i, only_step)
         for index, step in enumerate(self.steps):
             filename = step.get("html") or ("step-" + str(index).zfill(3) + ".html")
-            file = (self.directory / filename).resolve(strict=True)
+            file = (self.directory / filename).resolve()
             if not file.is_relative_to(self.directory):
                 raise ValueError("Snapshot path escapes recording")
             source = step.get("url") or self.start_url
-            raw_page = file.read_text(encoding="utf-8", errors="replace")
+            if file.is_file():
+                raw_page = file.read_text(encoding="utf-8", errors="replace")
+            else:
+                # The recorder could not save this frame's DOM (e.g. a
+                # chrome-error page, or a still-loading first frame that is never
+                # actually served because the entry settles past it). Serve a
+                # blank placeholder so the rest of the recording still loads
+                # instead of failing the whole flow on one missing snapshot.
+                raw_page = ("<!doctype html><html><head><meta charset=\"utf-8\">"
+                            "<title>Snapshot unavailable</title></head>"
+                            "<body></body></html>")
             parser = SnapshotSanitizer(source, self.urls, self.trusted_js_urls)
             parser.feed(raw_page)
             parser.close()

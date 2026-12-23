@@ -1439,3 +1439,36 @@ class SubmitEdgeNotAdvanceSelectorTests(unittest.TestCase):
             # is excluded so a field press inside the form can't mark Submitted.
             self.assertIn("#go", selectors)
             self.assertNotIn("form", selectors)
+
+
+class MissingSnapshotTests(unittest.TestCase):
+    """A frame the recorder could not snapshot (a chrome-error page, or a
+    still-loading first frame) leaves a state with a screenshot but no HTML. The
+    whole recording must still load, serving a placeholder for that one state."""
+
+    def test_recording_loads_when_a_step_html_is_missing(self):
+        from capture_replay import CaptureReplay
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"; f.mkdir()
+            url = "https://hwy.test/x"
+            (f / "bundle.json").write_text(json.dumps({
+                "startUrl": url,
+                "steps": [{"url": url, "html": "step-000.html"},
+                          {"url": url, "html": "step-001.html"}],
+                # The first frame settles into the real screen.
+                "transitions": [{"from": 0, "to": 1, "kind": "dom_settle",
+                                 "outcome": "changed"}]}), encoding="utf-8")
+            # step-000.html is deliberately NOT written (unsnapshottable frame).
+            (f / "step-001.html").write_text(
+                '<html><body><form><input id="u">'
+                '<button id="go" type="submit">Go</button></form></body></html>',
+                encoding="utf-8")
+            (f / "trace.har").write_text(json.dumps({"log": {"entries": []}}),
+                                         encoding="utf-8")
+            cap = CaptureReplay(f, clean_urls=True)
+            # Both states build; the missing one is a placeholder, the real one
+            # renders; the entry settles onto the real screen.
+            self.assertIn(0, cap.pages)
+            self.assertIn(1, cap.pages)
+            self.assertIn("go", cap.pages[1].decode())
+            self.assertEqual(cap.initial_step, 1)
