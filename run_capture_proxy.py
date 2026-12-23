@@ -20,6 +20,18 @@ from navigation_editor import (NavigationEditError, EDITOR, EDITOR_JS_PATH,
                                SENSITIVE_PATH, SENSITIVE_ATTR)
 from gym.fixture_receipt import parse_fixture_receipt, FixtureReceiptError
 from proxy_app import MockProxy, SITES
+
+
+def _origin_path(request):
+    """The request path with its query and fragment removed, keeping every
+    leading slash. An origin-form path that begins with "//" (a recorded URL
+    whose path is e.g. "////%22https://...") is misread by urlsplit() as an
+    authority, which drops the leading slashes and no longer matches the stored
+    step path. Split the query off directly instead."""
+    raw = request.path or "/"
+    if raw[:1] == "/":
+        return raw.split("?", 1)[0].split("#", 1)[0]
+    return urlsplit(raw).path
 from browser_mail import BrowserMailbox, MAIL_URL
 from mailbox_recordings import load_recording_directories, latest_recording_directories
 from session_lab import lab as session_lab
@@ -145,7 +157,7 @@ class RecordedMockProxy(MockProxy):
 
     def handle(self, flow):
         request = flow.request
-        path = urlsplit(request.path).path
+        path = _origin_path(request)
         # Keep the original manager and legacy mock sites unchanged.
         if request.host == "mock.test" and path == "/__mock_capture/events":
             if request.method != "GET":
@@ -548,7 +560,7 @@ class ConfiguredMailboxProxy(MockProxy):
         capture = self.captures.get(host)
         if capture is None:
             return super().handle(flow)
-        path = urlsplit(request.path).path
+        path = _origin_path(request)
         if (request.port not in {80, 443} or request.headers.get("Upgrade")
                 or request.headers.get("Origin") not in {
                     None, "http://" + host, "https://" + host
