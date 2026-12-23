@@ -968,6 +968,47 @@ class GateControlAndSubmitTests(unittest.TestCase):
         self.assertIn('addEventListener("submit"', SESSION_JS)
 
 
+class AnchorNavMultiStatePageTests(unittest.TestCase):
+    def test_every_anchor_to_a_multiframe_page_navigates(self):
+        from capture_replay import CaptureReplay
+        import html as _html, re
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"; f.mkdir()
+            base = "https://w.test/form/"
+            pick = base + "device.html"
+            verify = base + "verify.html"
+            # verify.html is captured as two same-URL frames (entry + dom-change),
+            # so an anchor to it is ambiguous by path. Every device-option link
+            # must still navigate there, not only the one that was clicked.
+            steps = [{"url": pick, "html": "s0.html"},
+                     {"url": verify, "html": "s1.html"},
+                     {"url": verify, "html": "s2.html"}]
+            (f / "bundle.json").write_text(json.dumps(
+                {"startUrl": pick, "steps": steps,
+                 "transitions": [{"from": 0, "to": 1, "selector": "#c3", "kind": "click",
+                                  "outcome": "changed", "observed": True},
+                                 {"from": 1, "to": 2, "selector": "", "kind": "dom_settle",
+                                  "outcome": "changed"}]}), encoding="utf-8")
+            (f / "s0.html").write_text(
+                "<html><body>"
+                "<a id='c1' href='./verify.html'>opt1</a>"
+                "<a id='c2' href='./verify.html'>opt2</a>"
+                "<a id='c3' href='./verify.html'>opt3</a>"
+                "<a id='back' href='device.html'>back</a>"
+                "</body></html>", encoding="utf-8")
+            (f / "s1.html").write_text("<html><body>verify</body></html>", encoding="utf-8")
+            (f / "s2.html").write_text("<html><body>security info</body></html>", encoding="utf-8")
+            (f / "trace.har").write_text(json.dumps({"log": {"entries": []}}), encoding="utf-8")
+            cap = CaptureReplay(f, clean_urls=True)
+            page = cap.pages[0].decode()
+            edges = json.loads(_html.unescape(
+                re.search(r'data-transitions="([^"]*)"', page).group(1)))
+            verify_edges = [e for e in edges if e["to_path"] == "/form/verify.html"]
+            # All three option links resolve to verify.html's entry frame (1).
+            self.assertGreaterEqual(len(verify_edges), 3)
+            self.assertTrue(all(e["to"] == 1 for e in verify_edges))
+
+
 class DeadEndForwardSettleTests(unittest.TestCase):
     def test_same_url_dead_end_forwards_to_actionable_duplicate(self):
         import json as _json, tempfile as _tf
