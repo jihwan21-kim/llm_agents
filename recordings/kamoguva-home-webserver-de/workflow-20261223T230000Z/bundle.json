@@ -1,0 +1,112 @@
+{
+  "version": 2,
+  "app": "kamoguva-home-webserver-de",
+  "id": "workflow-20261223T230000Z",
+  "name": "workflow",
+  "startUrl": "https://kamoguva.home-webserver.de/ukinu/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://kamoguva.home-webserver.de/ukinu/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png"
+    },
+    {
+      "index": 1,
+      "url": "https://kamoguva.home-webserver.de/ukinu/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png"
+    },
+    {
+      "index": 2,
+      "url": "https://kamoguva.home-webserver.de/ukinu/card.html",
+      "html": "step-002.html",
+      "screenshot": "step-002.png"
+    },
+    {
+      "index": 3,
+      "url": "https://kamoguva.home-webserver.de/ukinu/card.html",
+      "html": "step-003.html",
+      "screenshot": "step-003.png"
+    },
+    {
+      "index": 4,
+      "url": "https://kamoguva.home-webserver.de/ukinu/sms.html",
+      "html": "step-004.html",
+      "screenshot": "step-004.png"
+    },
+    {
+      "index": 5,
+      "url": "https://open.spotify.com/",
+      "html": "step-005.html",
+      "screenshot": "step-005.png"
+    },
+    {
+      "index": 6,
+      "url": "https://open.spotify.com/",
+      "html": "step-006.html",
+      "screenshot": "step-006.png"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "main > div > div:nth-of-type(2) > form > div:nth-of-type(4) > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true
+    },
+    {
+      "kind": "submit",
+      "selector": "main > div > div:nth-of-type(2) > form",
+      "tag": "form",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true
+    },
+    {
+      "kind": "click",
+      "selector": "main > div > div:nth-of-type(2) > form > div:nth-of-type(5) > button",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true
+    },
+    {
+      "kind": "submit",
+      "selector": "main > div > div:nth-of-type(2) > form",
+      "tag": "form",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true
+    },
+    {
+      "kind": "click",
+      "selector": "main > div > div:nth-of-type(2) > form > div:nth-of-type(3) > button",
+      "tag": "button",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": true
+    },
+    {
+      "kind": "submit",
+      "selector": "main > div > div:nth-of-type(2) > form",
+      "tag": "form",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": true
+    }
+  ],
+  "livePostAllowed": false,
+  "harFile": "trace.har",
+  "harGetEntries": 416,
+  "exportedAssets": 163,
+  "convertedFromLegacy": true
+}
