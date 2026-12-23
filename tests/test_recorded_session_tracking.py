@@ -1193,3 +1193,72 @@ class DefaultAppIdTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PositionalGateDriftTests(unittest.TestCase):
+    """A same-URL screen whose single forward click selector drifted onto a
+    non-interactive wrapper after sanitising (e.g. a Weebly submit recorded as a
+    click that now resolves to a reCAPTCHA box). The real control sits elsewhere
+    and the page also links back to an earlier frame."""
+
+    def _recording(self, folder):
+        from session_lab import lab
+        base = "https://wb.test/"
+        steps = [{"index": i, "url": base, "html": f"step-{i:03d}.html",
+                  "screenshot": f"step-{i:03d}.png"} for i in range(3)]
+        (folder / "bundle.json").write_text(json.dumps({
+            "version": 2, "startUrl": base, "steps": steps,
+            "transitions": [
+                {"from": 0, "to": 1, "selector": "#em", "kind": "click",
+                 "outcome": "changed", "observed": True},
+                # Forward submit: the recorded positional selector resolves to a
+                # reCAPTCHA wrapper, not the visible ODESLAT control.
+                {"from": 1, "to": 2, "selector": ".recaptcha", "kind": "click",
+                 "outcome": "changed", "observed": True},
+            ]}), encoding="utf-8")
+        bodies = [
+            "<form><input type='email' id='em'></form>",
+            # state 1: non-control forward target + the real (href-less) control
+            # + a link back to the entry frame.
+            "<form><input type='email' id='em'><input type='password' id='pw'>"
+            "<div class='recaptcha' id='g-recaptcha-1'><div></div></div>"
+            "<a class='wsite-button'>ODESLAT</a>"
+            "<input type='submit' aria-label='ODESLAT'></form>"
+            "<a href='/'>home</a>",
+            "<h1>Thank you</h1>",
+        ]
+        for i, b in enumerate(bodies):
+            (folder / f"step-{i:03d}.html").write_text(
+                f"<!doctype html><html><body>{b}</body></html>", encoding="utf-8")
+        (folder / "trace.har").write_text(json.dumps({"log": {"entries": []}}),
+                                          encoding="utf-8")
+        lab.save_labels(folder, {1: ["Email", "Password"]})
+        return folder
+
+    def test_advance_selectors_are_forward_only(self):
+        from capture_replay import CaptureReplay
+        import html as _h, re
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"; f.mkdir()
+            self._recording(f)
+            cap = CaptureReplay(f, clean_urls=True)
+            page = _h.unescape(cap.pages[1].decode())
+            m = re.search(r'data-advance-selectors="([^"]*)"', cap.pages[1].decode())
+            self.assertIsNotNone(m)
+            selectors = json.loads(_h.unescape(m.group(1)))
+            # Only the forward submit selector; the back-link anchor is excluded.
+            self.assertIn(".recaptcha", selectors)
+            self.assertTrue(all("recaptcha" in s for s in selectors), selectors)
+
+    def test_gate_activates_on_non_control_selector(self):
+        from capture_replay import SIM_JS
+        # The forward gate now fires when the single forward selector resolves to
+        # a non-interactive element, not only when it fails to resolve.
+        self.assertIn("isControl", SIM_JS)
+        self.assertIn("e.to > step", SIM_JS)
+
+    def test_session_has_gate_submit(self):
+        from capture_replay import SESSION_JS
+        # A control press on such a gated screen marks the step Submitted even
+        # though the recorded selector never matches the clicked control.
+        self.assertIn("isGateSubmit", SESSION_JS)
