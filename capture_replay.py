@@ -1075,17 +1075,25 @@ class CaptureReplay:
             for hint in extract_html_navigation(raw_page, source):
                 if hint["kind"] != "anchor":
                     continue
-                dests = by_path.get((urlsplit(source).netloc.lower(), hint["target_path"]), [])
-                if len(dests) != 1 or dests[0] == index:
+                dests = [d for d in by_path.get(
+                    (urlsplit(source).netloc.lower(), hint["target_path"]), [])
+                    if d != index]
+                if not dests:
                     continue
+                # The page the link points to may have been captured as several
+                # same-URL frames (an entry snapshot plus later dom-change ones).
+                # Navigate to its entry frame and let settle() advance to the
+                # finished screen, so every anchor to that page works -- not only
+                # the one the recording happened to click.
+                dest = min(dests)
                 # Explicitly distinguish inferred anchor navigation from
                 # browser-observed clicks. Not usable to claim task success.
                 proposed = {
                     "kind": "click", "selector": hint["selector"],
-                    "observed": False, "to": dests[0],
-                    "settled_to": self.settled(dests[0]),
+                    "observed": False, "to": dest,
+                    "settled_to": self.settled(dest),
                     "to_path": hint["target_path"],
-                    "to_url": self.display_url(self.settled(dests[0])),
+                    "to_url": self.display_url(self.settled(dest)),
                     "outcome": "html-href", "source": "html_href",
                 }
                 if not any(e["selector"] == proposed["selector"]
