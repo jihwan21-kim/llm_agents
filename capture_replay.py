@@ -565,7 +565,12 @@ class SnapshotSanitizer(HTMLParser):
             low = key.lower()
             if low.startswith("on") or low in {
                 "integrity", "nonce", "crossorigin", "formaction", "target",
-                "srcdoc", "ping", "autofocus", "data-mock-link-index"}:
+                "srcdoc", "ping", "autofocus", "data-mock-link-index",
+                # The captured page's JavaScript enables controls after its own
+                # validation; that script never runs in replay, so a button or
+                # field left disabled/read-only would be stuck greyed-out and
+                # unclickable. Drop these so the recorded flow stays usable.
+                "disabled", "aria-disabled", "readonly"}:
                 continue
             value = value or ""
             if low in {"src", "href", "poster", "action", "xlink:href", "data"}:
