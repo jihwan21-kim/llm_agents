@@ -1508,3 +1508,41 @@ class ProxyMissingSnapshotTests(IsolatedLab):
                 self.assertNotIn(str(rec.resolve()), lab.SKIPPED)
             sys.modules.pop("run_capture_proxy", None)
 
+
+
+class LeadingSlashPathTests(unittest.TestCase):
+    """A recorded URL whose path begins with // (e.g. hwy.pages.dev////%22http://
+    ...) must still be served. urlsplit() of a bare origin-form path misreads the
+    leading // as an authority and drops slashes, so the proxy derives the path
+    by splitting the query off directly."""
+
+    def test_origin_path_preserves_leading_slashes(self):
+        import run_capture_proxy
+        class Req:
+            def __init__(self, path): self.path = path
+        self.assertEqual(
+            run_capture_proxy._origin_path(Req("////%22https://x//y?a=1")),
+            "////%22https://x//y")
+        self.assertEqual(run_capture_proxy._origin_path(Req("/foo?b=2")), "/foo")
+
+    def test_recording_with_double_slash_path_is_served(self):
+        from capture_replay import CaptureReplay
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "r"; f.mkdir()
+            url = "https://hwy.test////%22https://tapestry.test//1?p=9"
+            (f / "bundle.json").write_text(json.dumps({
+                "startUrl": url,
+                "steps": [{"url": url, "html": "step-000.html"}],
+                "transitions": []}), encoding="utf-8")
+            (f / "step-000.html").write_text(
+                "<html><body><h1>Login</h1></body></html>", encoding="utf-8")
+            (f / "trace.har").write_text(json.dumps({"log": {"entries": []}}),
+                                         encoding="utf-8")
+            cap = CaptureReplay(f, clean_urls=True)
+            from urllib.parse import urlsplit
+            saved = urlsplit(url)
+            # The path the proxy now derives (query split off, slashes kept).
+            path = saved.path
+            status, body, _ = cap.respond("GET", path, saved.query, "hwy.test")
+            self.assertEqual(status, 200)
+            self.assertIn(b"Login", body)
