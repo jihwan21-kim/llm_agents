@@ -1262,3 +1262,10 @@ class PositionalGateDriftTests(unittest.TestCase):
         # A control press on such a gated screen marks the step Submitted even
         # though the recorded selector never matches the clicked control.
         self.assertIn("isGateSubmit", SESSION_JS)
+
+    def test_gate_targets_nearest_forward_state(self):
+        from capture_replay import SIM_JS
+        # A same-URL screen inherits its sibling frames' later transitions (to a
+        # further state). The gate must target the nearest next state, not treat
+        # the inherited further edge as a competing way forward.
+        self.assertIn("nearestEdges", SIM_JS)

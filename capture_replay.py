@@ -215,22 +215,27 @@ SIM_JS = r"""
   // background never advances (see gatePress below).
   let gateEdge = null;
   try {
-    // Only a *forward* transition can be the single gate: a page often also
-    // carries anchors back to an earlier frame (html-href edges to a lower
-    // state), which must not be counted when deciding whether exactly one way
-    // forward exists.
+    // Only a *forward* transition can be the gate: a page often also carries
+    // anchors back to an earlier frame (html-href edges to a lower state).
     const navEdges = edges.filter(e => e.to > step && e.to_url
       && (e.kind === "click" || e.kind === "submit")
       && (e.outcome === "changed" || e.outcome === "html-href"
           || e.outcome === "manual_navigation"));
-    if (navEdges.length === 1) {
+    // The gate targets the *nearest* next state (smallest to). A same-URL page
+    // also inherits its sibling frames' later transitions (to a further state);
+    // those must not make the immediate step look ambiguous. Gate only when a
+    // single edge leads to that nearest state.
+    let nearest = Infinity;
+    for (const e of navEdges) if (e.to < nearest) nearest = e.to;
+    const nearestEdges = navEdges.filter(e => e.to === nearest);
+    if (nearestEdges.length === 1) {
       let el = null;
-      try { el = document.querySelector(navEdges[0].selector); } catch (_) {}
+      try { el = document.querySelector(nearestEdges[0].selector); } catch (_) {}
       // Activate the gate when the recorded selector no longer resolves, OR
       // resolves to a non-interactive element. A positional nth-of-type path
-      // can drift onto an unrelated wrapper (a reCAPTCHA box, a layout div)
-      // once the snapshot is sanitised, so the real forward control sits
-      // elsewhere on the page. In both cases a press on an actual control
+      // can drift onto an unrelated element (a reCAPTCHA box, a text field, a
+      // layout div) once the snapshot is sanitised, so the real forward control
+      // sits elsewhere on the page. In both cases a press on an actual control
       // advances; if the selector still points at a genuine control, normal
       // matching handles it and the gate stays off.
       const CTRL = "a[href], button, input[type=submit], input[type=button]," +
@@ -240,7 +245,7 @@ SIM_JS = r"""
         isControl = !!el && (el.matches(CTRL) || !!el.closest(CTRL)
           || !!el.querySelector(CTRL));
       } catch (_) {}
-      if (!el || !isControl) gateEdge = navEdges[0];
+      if (!el || !isControl) gateEdge = nearestEdges[0];
     }
   } catch (_) {}
   // Focusing an editable field is never navigation. Recording input content
