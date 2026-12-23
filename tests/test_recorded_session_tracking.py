@@ -167,6 +167,27 @@ class SiblingFrameTransitionTests(unittest.TestCase):
             self.assertTrue(any(e["selector"] == "div.content" and e["to"] == 2 for e in edges))
 
 
+class HttpRecordingInAllRecordingsTests(unittest.TestCase):
+    def test_http_start_url_recording_loads(self):
+        import json as _json, tempfile as _tf
+        from pathlib import Path as _P
+        import run_capture_proxy as rp
+        from session_lab import lab as _lab
+        with _tf.TemporaryDirectory() as t:
+            f = _P(t) / "rec"; f.mkdir()
+            start = "http://phish.test/login"
+            (f / "bundle.json").write_text(_json.dumps(
+                {"startUrl": start,
+                 "steps": [{"url": start, "html": "s0.html"}],
+                 "transitions": []}), encoding="utf-8")
+            (f / "s0.html").write_text("<html><body><input></body></html>", encoding="utf-8")
+            (f / "trace.har").write_text(_json.dumps({"log": {"entries": []}}), encoding="utf-8")
+            _lab.DATABASE = str(_P(t) / "s.sqlite3")
+            addon = rp.ConfiguredMailboxProxy(folders=[str(f)], lenient=True)
+            # An http:// start URL now loads in the all-recordings proxy.
+            self.assertIn("phish.test", addon.captures)
+            self.assertTrue(addon.captures["phish.test"].start_url.startswith("http://"))
+
 class RobustHarAndSaveTests(unittest.TestCase):
     def test_chunked_reader_round_trips_large_json(self):
         from record_site import read_json_lenient
@@ -717,7 +738,7 @@ class AllRecordingsTests(IsolatedLab):
         self.assertFalse(by_run[("shop-example-test", "run-1")]["latest"])
         self.assertFalse(by_run[("shop-example-test", "run-1")]["served"])
 
-    def test_all_recordings_proxy_skips_what_it_cannot_serve(self):
+    def test_all_recordings_proxy_loads_http_and_https(self):
         from mailbox_recordings import latest_recording_directories
         with mock.patch.dict(sys.modules, fake_mitmproxy()):
             sys.modules.pop("run_capture_proxy", None)
@@ -725,11 +746,15 @@ class AllRecordingsTests(IsolatedLab):
             with contextlib.redirect_stdout(io.StringIO()):
                 proxy = run_capture_proxy.ConfiguredMailboxProxy(
                     folders=latest_recording_directories(self.root), lenient=True)
+            # An http:// recording (a phishing page served over plain HTTP) now
+            # loads in the unified proxy alongside the https ones.
             self.assertEqual(set(proxy.captures),
-                             {"docs.example.test", "gate.other.test", "shop.example.test"})
-            self.assertIn("HTTP recording", lab.SKIPPED[str(self.http.resolve())])
+                             {"docs.example.test", "gate.other.test",
+                              "shop.example.test", "flow.example.test"})
+            self.assertNotIn(str(self.http.resolve()), lab.SKIPPED)
             self.assertIn(str(self.new.resolve()), lab.SERVED)
-            with self.assertRaises(ValueError), contextlib.redirect_stdout(io.StringIO()):
+            # A non-lenient load of the http recording no longer raises.
+            with contextlib.redirect_stdout(io.StringIO()):
                 run_capture_proxy.ConfiguredMailboxProxy(folders=[self.http])
         sys.modules.pop("run_capture_proxy", None)
 
