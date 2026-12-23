@@ -1472,3 +1472,39 @@ class MissingSnapshotTests(unittest.TestCase):
             self.assertIn(1, cap.pages)
             self.assertIn("go", cap.pages[1].decode())
             self.assertEqual(cap.initial_step, 1)
+
+
+
+class ProxyMissingSnapshotTests(IsolatedLab):
+    """The all-recordings proxy scans each step's HTML to classify benign pages;
+    a missing snapshot must not stop the whole recording from loading."""
+
+    def test_mailbox_proxy_loads_recording_with_missing_snapshot(self):
+        with mock.patch.dict(lab.SERVED, clear=True), \
+             mock.patch.dict(lab.SKIPPED, clear=True):
+            rec = self.root / "recordings" / "hwy-pages-dev" / "wf"
+            rec.mkdir(parents=True)
+            url = "https://hwy.pages.dev/x"
+            (rec / "bundle.json").write_text(json.dumps({
+                "startUrl": url,
+                "steps": [{"url": url, "html": "step-000.html"},
+                          {"url": url, "html": "step-001.html"}],
+                "transitions": [{"from": 0, "to": 1, "kind": "dom_settle",
+                                 "outcome": "changed"}]}), encoding="utf-8")
+            # step-000.html is intentionally absent (unsnapshottable frame).
+            (rec / "step-001.html").write_text(
+                "<html><body><form><input id='u'>"
+                "<button id='go' type='submit'>Go</button></form></body></html>",
+                encoding="utf-8")
+            (rec / "trace.har").write_text(json.dumps({"log": {"entries": []}}),
+                                           encoding="utf-8")
+            with mock.patch.dict(sys.modules, fake_mitmproxy()):
+                sys.modules.pop("run_capture_proxy", None)
+                import run_capture_proxy
+                with contextlib.redirect_stdout(io.StringIO()):
+                    proxy = run_capture_proxy.ConfiguredMailboxProxy(
+                        folders=[rec], lenient=True)
+                self.assertIn("hwy.pages.dev", proxy.captures)
+                self.assertNotIn(str(rec.resolve()), lab.SKIPPED)
+            sys.modules.pop("run_capture_proxy", None)
+

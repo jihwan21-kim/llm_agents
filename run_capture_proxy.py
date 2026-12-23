@@ -440,8 +440,13 @@ class ConfiguredMailboxProxy(MockProxy):
                         SENSITIVE_PATH.search(step_url.path)):
                     continue
                 filename = step.get("html") or f"step-{index:03d}.html"
-                raw = (capture.directory / filename).read_text(
-                    encoding="utf-8", errors="replace")
+                snapshot = capture.directory / filename
+                # A frame the recorder could not snapshot (a chrome-error page, a
+                # still-loading first frame) has no HTML file; it is never served
+                # as a benign page, so skip it rather than failing to load.
+                if not snapshot.is_file():
+                    continue
+                raw = snapshot.read_text(encoding="utf-8", errors="replace")
                 parser = _BenignPageParser()
                 parser.feed(raw)
                 if not parser.sensitive:
