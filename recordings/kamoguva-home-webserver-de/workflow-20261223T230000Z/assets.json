@@ -1,0 +1,817 @@
+[
+  {
+    "file": "assets/5793ba87534dad13b00ebdf7.css",
+    "mime": "text/css",
+    "url": "https://kamoguva.home-webserver.de/ukinu/res/app.css"
+  },
+  {
+    "file": "assets/f08bce2b302ae805ab786cb9.png",
+    "mime": "image/png",
+    "url": "https://kamoguva.home-webserver.de/ukinu/res/logo.png"
+  },
+  {
+    "file": "assets/b1e7a87c04634e5e0f8fe5f1.png",
+    "mime": "image/png",
+    "url": "https://kamoguva.home-webserver.de/ukinu/res/remember.png"
+  },
+  {
+    "file": "assets/5793ba87534dad13b00ebdf7.css",
+    "mime": "text/css",
+    "url": "https://kamoguva.home-webserver.de/ukinu/res/app.css"
+  },
+  {
+    "file": "assets/f08bce2b302ae805ab786cb9.png",
+    "mime": "image/png",
+    "url": "https://kamoguva.home-webserver.de/ukinu/res/logo.png"
+  },
+  {
+    "file": "assets/5793ba87534dad13b00ebdf7.css",
+    "mime": "text/css",
+    "url": "https://kamoguva.home-webserver.de/ukinu/res/app.css"
+  },
+  {
+    "file": "assets/f08bce2b302ae805ab786cb9.png",
+    "mime": "image/png",
+    "url": "https://kamoguva.home-webserver.de/ukinu/res/logo.png"
+  },
+  {
+    "file": "assets/e59ff4035cdf59933c8e2ed9.woff",
+    "mime": "font/woff",
+    "url": "https://encore.scdn.co/fonts/SpotifyMixUI-Regular-76c92fb1a35c462f73429fa8865163eb.woff2"
+  },
+  {
+    "file": "assets/f783f3f2a91e073c26d5b712.woff",
+    "mime": "font/woff",
+    "url": "https://encore.scdn.co/fonts/SpotifyMixMono-Regular-134eeb986fc0f94a9f0acb9cedaeb584.woff2"
+  },
+  {
+    "file": "assets/3fcd8374b9f40cf86951e11a.woff",
+    "mime": "font/woff",
+    "url": "https://encore.scdn.co/fonts/SpotifyMixUITitleVariable-08bab3354d40f74e5177917b5ae80894.woff2"
+  },
+  {
+    "file": "assets/14528202895c541e98e16b72.woff",
+    "mime": "font/woff",
+    "url": "https://encore.scdn.co/fonts/SpotifyMixUI-Bold-09c45a3a0ce9d2971e62cb26e97760fb.woff2"
+  },
+  {
+    "file": "assets/032bad7de14963566a32e522.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/web-player.53565b31.css"
+  },
+  {
+    "file": "assets/f5d85005d9d58f18c9ffadf6.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-page-error-template.c2a8cced.css"
+  },
+  {
+    "file": "assets/0a231d5e4d105beeb784c5f8.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-search.57bf8c2b.css"
+  },
+  {
+    "file": "assets/41c3d0df484c5684ab64dca3.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/home-ads-container.a499c441.css"
+  },
+  {
+    "file": "assets/4e3b929bda310494f519dd28.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-offline-browse.8cc71998.css"
+  },
+  {
+    "file": "assets/5fac748f464552b68c0cc944.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-offline-empty-state.a9428dba.css"
+  },
+  {
+    "file": "assets/eb3f2ffc441cc4f005fe0522.css",
+    "mime": "text/css",
+    "url": "https://www.gstatic.com/recaptcha/releases/nY0xPItgwtlvjEjk2TqdwOQz/styles__ltr.css"
+  },
+  {
+    "file": "assets/88e4b9cfe01f51311b0a965a.ico",
+    "mime": "image/vnd.microsoft.icon",
+    "url": "https://open.spotifycdn.com/cdn/images/favicon.0f31d2ea.ico"
+  },
+  {
+    "file": "assets/3282a9c3812bd62d52385b59.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-feedback-bar.12de9935.css"
+  },
+  {
+    "file": "assets/a71b7530260307c7040eb04d.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-your-library-x.1621b3c9.css"
+  },
+  {
+    "file": "assets/5b5e9320ffb6a7e7320c66e5.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/2902.c0d34ca1.css"
+  },
+  {
+    "file": "assets/e49b0d8565027c8d909aa709.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-now-playing-bar.db55592f.css"
+  },
+  {
+    "file": "assets/b3f007670e2c1914c523d251.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-top-bar.3bacadd2.css"
+  },
+  {
+    "file": "assets/d0087f520793a3c27d0000d0.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-home-header.eec2cf26.css"
+  },
+  {
+    "file": "assets/e9d01919db5abc956e4fd289.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/3988.8e7ca2fc.css"
+  },
+  {
+    "file": "assets/1db8015f660769c81b906bba.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/7338.ce67cf92.css"
+  },
+  {
+    "file": "assets/d365e43d1aee68cbe08087cc.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-home-chips-row.5c09f041.css"
+  },
+  {
+    "file": "assets/53670fa13112771a8aae2ff7.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-video-player.85c381c9.css"
+  },
+  {
+    "file": "assets/70d5f31342f97797f786ae90.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-panel-section.1b102c35.css"
+  },
+  {
+    "file": "assets/ffaf9f1e1faf2dd651bba26f.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-root-dialogs.fbba6ff3.css"
+  },
+  {
+    "file": "assets/3996d23115be34fdda0afc74.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-watch-feed-view-container.0f71bea5.css"
+  },
+  {
+    "file": "assets/a1cd07a5299a3aeff1b3d55e.woff",
+    "mime": "font/woff",
+    "url": "https://encore.scdn.co/fonts/SpotifyMixUI-Regular-cc3b1de388efa4cbca6c75cebc24585e.woff2"
+  },
+  {
+    "file": "assets/7dbeaeebf5c0295c94050431.woff",
+    "mime": "font/woff",
+    "url": "https://encore.scdn.co/fonts/SpotifyMixUI-Bold-4264b799009b1db5c491778b1bc8e5b7.woff2"
+  },
+  {
+    "file": "assets/0fd15fe509f16dc7a8f4a03a.webp",
+    "mime": "image/webp",
+    "url": "https://open.spotifycdn.com/cdn/images/ylx-row-placeholder.ea7b0f5d.webp"
+  },
+  {
+    "file": "assets/4141530e6b8d1bded8333557.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/1272.485a4647.css"
+  },
+  {
+    "file": "assets/c1c68fcdf073d96a79b99afc.woff",
+    "mime": "font/woff",
+    "url": "https://encore.scdn.co/fonts/SpotifyMixUITitleVariable-8769ccfde3379b7ebcadd9529b49d0cc.woff2"
+  },
+  {
+    "file": "assets/8fcb38d19f50c3b7c9806fcd.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/listening-stats-modal.29fe6689.css"
+  },
+  {
+    "file": "assets/8fdb697ac73d9e73abf0d413.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-user-comments.e1afff43.css"
+  },
+  {
+    "file": "assets/6a31dd199199d829ae76bbe7.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/1847.880f50c9.css"
+  },
+  {
+    "file": "assets/b79a6ee39fa7ec210c78c69a.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02280adcd77284ed590f9a4d7b"
+  },
+  {
+    "file": "assets/db35086a1f98c6b62e6a2ca6.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e0280028ec6e7fb8f21fb3ba153"
+  },
+  {
+    "file": "assets/42b47a6b8da30486d3d85e48.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02fa3db827a24dd8dbaa1bf245"
+  },
+  {
+    "file": "assets/7a53070278993ccc9a42bd62.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02206dab5443ba01afdd5d16e5"
+  },
+  {
+    "file": "assets/0a6257232618f43212555aee.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e021d74ee0d7d31d8222a654cb8"
+  },
+  {
+    "file": "assets/2ab03ded368adfc568299882.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e020893a0c33fd4b8497b0ef2f6"
+  },
+  {
+    "file": "assets/40ec45eda32c819691124a9e.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e020f32427e085d0ddf600fd1cf"
+  },
+  {
+    "file": "assets/1260d9286f27d2739b8316f8.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02356c832b0a891de81ab76270"
+  },
+  {
+    "file": "assets/f7061cf573adc25ad6f64201.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02405b5e55a249197107a442d5"
+  },
+  {
+    "file": "assets/767717204a086b7bc147aa93.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab6761610000517439ba6dcd4355c03de0b50918"
+  },
+  {
+    "file": "assets/cf3bc4307e824b335e9a4a64.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab676161000051744293385d324db8558179afd9"
+  },
+  {
+    "file": "assets/8083c6423ef5dc65a96c3b90.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616100005174c1719ac9e6a75c1c25835018"
+  },
+  {
+    "file": "assets/3b752a2d5dc91d796750586a.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab6761610000517498a9ee5f9cac5e3efa057f30"
+  },
+  {
+    "file": "assets/3164ed68f18bf04f2ba8bd56.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616100005174e17c0aa1714a03d62b5ce4e0"
+  },
+  {
+    "file": "assets/dba89bf73d1a458972b1b5f7.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616100005174cb565a8e684e3be458d329ac"
+  },
+  {
+    "file": "assets/92bfa13d2554d3878bf81f7c.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616100005174aadc18cac8d48124357c38e6"
+  },
+  {
+    "file": "assets/47c570d9df8e59051b1afca5.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab676161000051744a21b4760d2ecb7b0dcdc8da"
+  },
+  {
+    "file": "assets/37fa70ba3b18c4cf864fbae6.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab6761610000517412184bdd29403de54cb9d9c7"
+  },
+  {
+    "file": "assets/bd120658217df64e4e67210b.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e0235ea219ce47813b5e2dc3745"
+  },
+  {
+    "file": "assets/64bc343e70c8edc7df8c02da.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02bbd45c8d36e0e045ef640411"
+  },
+  {
+    "file": "assets/3426d0f3f90f0836740afc26.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02f8e1043df4c08b991aaec9cf"
+  },
+  {
+    "file": "assets/f0a1bba2ca440ee317644784.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e0271d62ea7ea8a5be92d3c1f62"
+  },
+  {
+    "file": "assets/41f5766b9a2b21221c6794d8.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02e2a0a166493a2bde5480a420"
+  },
+  {
+    "file": "assets/f5d504cae326e2a054c3f5f6.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02b5a28a256eae6dc0424fef59"
+  },
+  {
+    "file": "assets/dd1b34154c7dbda5c804bbda.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e026b219c8d8462bfe254a20469"
+  },
+  {
+    "file": "assets/8ef10d97440d5904e28e3c27.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02d72fb5571087bca0a2fed008"
+  },
+  {
+    "file": "assets/fd48d8da5c21ca4438b31ce4.jpg",
+    "mime": "image/jpeg",
+    "url": "https://i.scdn.co/image/ab67616d00001e02882265cd9bdded9ea9a153b9"
+  },
+  {
+    "file": "assets/bb35560bae2faaa62554b3ea.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/2759.70442d78.css"
+  },
+  {
+    "file": "assets/5b5e9320ffb6a7e7320c66e5.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/2902.c0d34ca1.css"
+  },
+  {
+    "file": "assets/72c69082a0c207bcfa085730.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/3079.b686945e.css"
+  },
+  {
+    "file": "assets/aef0769bc16bbf96607b0c6f.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/3210.93361d53.css"
+  },
+  {
+    "file": "assets/7f4f58762d4ef946f8cd67af.css",
+    "mime": "text/css",
+    "url": "https://cdn.cookielaw.org/scripttemplates/202601.2.0/assets/otCommonStyles.css"
+  },
+  {
+    "file": "assets/99ba184108c6417e53caec3b.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/3565.65db2e6c.css"
+  },
+  {
+    "file": "assets/755feee250c6145ec003711e.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cdn.cookielaw.org/logos/static/ot_guard_logo.svg"
+  },
+  {
+    "file": "assets/fffea0bb28cff4611b7502f1.png",
+    "mime": "image/png",
+    "url": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png"
+  },
+  {
+    "file": "assets/f189ed73a24fed02acd2ef56.svg",
+    "mime": "image/svg+xml",
+    "url": "https://cdn.cookielaw.org/logos/static/powered_by_logo.svg"
+  },
+  {
+    "file": "assets/dfd7363c5bd2a324f7abc6d2.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/3879.70f8f3c8.css"
+  },
+  {
+    "file": "assets/e9d01919db5abc956e4fd289.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/3988.8e7ca2fc.css"
+  },
+  {
+    "file": "assets/1db8015f660769c81b906bba.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/7338.ce67cf92.css"
+  },
+  {
+    "file": "assets/be5ddeed27d389d3af7ebcbc.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/7788.97d7c7bb.css"
+  },
+  {
+    "file": "assets/fe98a592d85028b4220f0978.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/7905.aece018c.css"
+  },
+  {
+    "file": "assets/00188db6d9a28d8ab4f003e0.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/8869.3616f679.css"
+  },
+  {
+    "file": "assets/bd1ed6a172d1df52a0535a6c.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/8971.9e583f8c.css"
+  },
+  {
+    "file": "assets/ce862afc87a0fd3f70357a2e.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/9493.8c3f616b.css"
+  },
+  {
+    "file": "assets/15f0b93d6f22cfba841f8e49.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/9739.a5c7b439.css"
+  },
+  {
+    "file": "assets/14f9a4f74e079ce98029d9d0.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/browse-v2.a1f81340.css"
+  },
+  {
+    "file": "assets/a69862f01648f062bad0d0db.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/concerts-on-tour-playlist-card.b69ace5f.css"
+  },
+  {
+    "file": "assets/ee1a542570032d9303deb3d4.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/desktop-update-notification.851c0b96.css"
+  },
+  {
+    "file": "assets/3ec255059ed593d49dafbe80.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-error-page.353b349b.css"
+  },
+  {
+    "file": "assets/3282a9c3812bd62d52385b59.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-feedback-bar.12de9935.css"
+  },
+  {
+    "file": "assets/d365e43d1aee68cbe08087cc.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-home-chips-row.5c09f041.css"
+  },
+  {
+    "file": "assets/d0087f520793a3c27d0000d0.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-home-header.eec2cf26.css"
+  },
+  {
+    "file": "assets/39e8adee902dc1003e09d175.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-leaderboard-component.f3293fc8.css"
+  },
+  {
+    "file": "assets/e49b0d8565027c8d909aa709.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-now-playing-bar.db55592f.css"
+  },
+  {
+    "file": "assets/5fac748f464552b68c0cc944.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-offline-empty-state.a9428dba.css"
+  },
+  {
+    "file": "assets/f5d85005d9d58f18c9ffadf6.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-page-error-template.c2a8cced.css"
+  },
+  {
+    "file": "assets/70d5f31342f97797f786ae90.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-panel-section.1b102c35.css"
+  },
+  {
+    "file": "assets/420bf03a7d78aa716725b5a7.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-premium-page.d6a3b66b.css"
+  },
+  {
+    "file": "assets/609010f46fc4981486914fa4.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-premium-upsell-page.2db2b510.css"
+  },
+  {
+    "file": "assets/771b6ac06d64e09f19dde487.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-promptedPlaylists.3529b73e.css"
+  },
+  {
+    "file": "assets/7ab029e8dad4fe0af0cca973.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-socialPrompting.5a4fbd46.css"
+  },
+  {
+    "file": "assets/b3f007670e2c1914c523d251.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-top-bar.3bacadd2.css"
+  },
+  {
+    "file": "assets/1ece60fec10f0399c0ecebcb.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-tuna.9afc5e94.css"
+  },
+  {
+    "file": "assets/8fdb697ac73d9e73abf0d413.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-user-comments.e1afff43.css"
+  },
+  {
+    "file": "assets/53670fa13112771a8aae2ff7.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-video-player.85c381c9.css"
+  },
+  {
+    "file": "assets/0155354c8e58cc6ae0211546.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-video-takeover.4458c633.css"
+  },
+  {
+    "file": "assets/3996d23115be34fdda0afc74.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-watch-feed-view-container.0f71bea5.css"
+  },
+  {
+    "file": "assets/34de1cbf040db6e1b43b8546.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/dwp-whats-new-feed.f8e04627.css"
+  },
+  {
+    "file": "assets/41c3d0df484c5684ab64dca3.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/home-ads-container.a499c441.css"
+  },
+  {
+    "file": "assets/adf92c1e4eb35cfd63a89229.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/home-subfeed.a8bce2ff.css"
+  },
+  {
+    "file": "assets/8fcb38d19f50c3b7c9806fcd.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/listening-stats-modal.29fe6689.css"
+  },
+  {
+    "file": "assets/93d90681c73f4aeb86b2dfdc.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/pip-mini-player.c2af8d23.css"
+  },
+  {
+    "file": "assets/500349bf01037c728347e1dd.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/playlist-leavebehinds.7c888179.css"
+  },
+  {
+    "file": "assets/d8fb1b9041f887c4c517fd13.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/podcast-charts-hub.90cea109.css"
+  },
+  {
+    "file": "assets/5ace3e2c048f4aea5af8e2fb.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/podcast-charts.afb26f2b.css"
+  },
+  {
+    "file": "assets/ee4d8e70dd1539fef7ceaa38.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/this-is-playlist-concerts-carousel.b6be24c8.css"
+  },
+  {
+    "file": "assets/8883ada4a94a89e729bb0c24.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/trending-near-you-toolbar.3b4cd4aa.css"
+  },
+  {
+    "file": "assets/45f0f52fd6d13075222b9633.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/ubi-highlighting.b67ebbd9.css"
+  },
+  {
+    "file": "assets/032bad7de14963566a32e522.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/web-player.53565b31.css"
+  },
+  {
+    "file": "assets/5bc8cad797f86dd40aa0eda6.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-debug-window-contents.8793d9aa.css"
+  },
+  {
+    "file": "assets/36ff87f2281d1f79a1da9e14.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-desktop-modals.cc8b4376.css"
+  },
+  {
+    "file": "assets/35cb0d8fc3f41ded345c7923.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.de6ad7da.css"
+  },
+  {
+    "file": "assets/ffaf9f1e1faf2dd651bba26f.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-root-dialogs.fbba6ff3.css"
+  },
+  {
+    "file": "assets/8a7188c92ebf9f7d9cd1b4bb.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-album-prerelease.bfdee8eb.css"
+  },
+  {
+    "file": "assets/636fdd9554d246abfccc41be.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-album.4a007b7e.css"
+  },
+  {
+    "file": "assets/49ea692017742062140a8ffc.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-all-show-ads.9fa9e707.css"
+  },
+  {
+    "file": "assets/9f575f8054896a9ca2dee0e6.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-artist.453ff87b.css"
+  },
+  {
+    "file": "assets/798d747e08246dabdefd6ada.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-blend.d9ebab93.css"
+  },
+  {
+    "file": "assets/dc335dbcc7f730819e6fb4e0.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-buddy-feed.4ef977e1.css"
+  },
+  {
+    "file": "assets/3ad2eef7df195f042679ba12.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-collection-concert-gallery.76398795.css"
+  },
+  {
+    "file": "assets/6f8eb3aecfe672045c26ecbd.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-collection-concerts.ab27243f.css"
+  },
+  {
+    "file": "assets/8b5d7f177007709b9d677f84.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-collection-episodes.b6563b04.css"
+  },
+  {
+    "file": "assets/bd7f27dbbbe5a253f33128ed.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-collection-local-files.8ec2d9d5.css"
+  },
+  {
+    "file": "assets/ffd60bf0374117c159481852.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-collection-songs.8acd5411.css"
+  },
+  {
+    "file": "assets/06b5f92228c253fb3936bc51.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-concert-campaign.3470555b.css"
+  },
+  {
+    "file": "assets/009d06b557cbe835ba103151.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-concert.dfb2a6f4.css"
+  },
+  {
+    "file": "assets/102a14af783d583fb30bc64f.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-country-hub-section.1d90477a.css"
+  },
+  {
+    "file": "assets/d9ab87db83601a7a064d585e.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-country-hub.30d16fdf.css"
+  },
+  {
+    "file": "assets/c2631bf3434a4171e8e405e6.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-cultural-moment-hub.0b71ebe7.css"
+  },
+  {
+    "file": "assets/ffae0a1b20e52639c66d9b34.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-episode-more-like-this.4ba3c316.css"
+  },
+  {
+    "file": "assets/e52dafa20df2f21a745c8a41.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-episode.97cfb776.css"
+  },
+  {
+    "file": "assets/cedba6f6240b3176c1439ad1.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-label-artists.7d459bd8.css"
+  },
+  {
+    "file": "assets/d44f2bd8f99cfc1f0fb327a5.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-label.9383b0c5.css"
+  },
+  {
+    "file": "assets/63ecad817cd203b3cbeea9d8.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-music-video-prerelease.bcf91516.css"
+  },
+  {
+    "file": "assets/4e3b929bda310494f519dd28.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-offline-browse.8cc71998.css"
+  },
+  {
+    "file": "assets/b5e5f0128175b503bb4fc314.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-playlist.4f7ab8d4.css"
+  },
+  {
+    "file": "assets/7fe6e91ef67c811cbd6bbdd6.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-podcast-chapter.4657a820.css"
+  },
+  {
+    "file": "assets/5023149ffd4db624d7d8f6d0.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-premium-page.e0eeaefb.css"
+  },
+  {
+    "file": "assets/41dd57389b878184f249d444.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-profile.72480c98.css"
+  },
+  {
+    "file": "assets/04464173fb57bcf71a2f37ee.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-recent-searches.20cf1a47.css"
+  },
+  {
+    "file": "assets/4ac940f37e6b0b470cf44638.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-recently-played.456ca8a2.css"
+  },
+  {
+    "file": "assets/1b4f1988ac48131481af1eca.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-recents.ec4d2869.css"
+  },
+  {
+    "file": "assets/0a231d5e4d105beeb784c5f8.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-search.57bf8c2b.css"
+  },
+  {
+    "file": "assets/2552424d7ab95f830be6e8ec.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-see-all-playlist-leavebehinds.3b382ffd.css"
+  },
+  {
+    "file": "assets/f2e37d9253044fb1ff55a07d.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-show-more-like-this.9befa47c.css"
+  },
+  {
+    "file": "assets/5f6f0be09aecc6d8946d8a10.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-show.6dd857cc.css"
+  },
+  {
+    "file": "assets/f4729d9a7288ee9b600df070.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-stage-page.89809139.css"
+  },
+  {
+    "file": "assets/730e573b007785671f2813b6.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-taste-profile.0826dec1.css"
+  },
+  {
+    "file": "assets/127abc75576b09c14abf745e.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-track-v2.36f290d9.css"
+  },
+  {
+    "file": "assets/922f07d8c3f8b57b674cde96.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-venues.24297801.css"
+  },
+  {
+    "file": "assets/7e35b3d7c8480378bc41ab2a.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-web-settings.afbdcac5.css"
+  },
+  {
+    "file": "assets/a71b7530260307c7040eb04d.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/xpui-routes-your-library-x.1621b3c9.css"
+  },
+  {
+    "file": "assets/ec974decb9b736c271424544.css",
+    "mime": "text/css",
+    "url": "https://open.spotifycdn.com/cdn/build/web-player/your-sound-capsule-modal.f5598f1c.css"
+  }
+]
