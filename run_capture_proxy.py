@@ -170,7 +170,7 @@ class RecordedMockProxy(MockProxy):
             if path == EDITOR_SAVE:
                 if (request.method != "POST" or
                         request.headers.get("Origin") !=
-                        "https://" + self.capture.host):
+                        request.scheme + "://" + self.capture.host):
                     return self._respond(flow, 403, b"Editor write denied")
                 if request.headers.get("Content-Type", "").split(";", 1)[0].lower() != "application/json":
                     return self._respond(flow, 415, b"JSON required")
@@ -399,8 +399,8 @@ class ConfiguredMailboxProxy(MockProxy):
             try:
                 capture = CaptureReplay(folder, clean_urls=True)
                 scheme = urlsplit(capture.start_url).scheme
-                if scheme != "https":
-                    raise ValueError(f"Mailbox recording needs HTTPS startUrl: {folder}")
+                if scheme not in ("https", "http"):
+                    raise ValueError(f"Recording needs an http(s) startUrl: {folder}")
                 for host in capture.hosts:
                     if host in {*SITES, "mock.test", "inbox.cedarpostmail.net"}:
                         raise ValueError(f"Recording host conflicts with a built-in host: {host}")
@@ -474,7 +474,7 @@ class ConfiguredMailboxProxy(MockProxy):
         request = flow.request
         if request.method != "POST":
             return self.reply(flow, 405, b"Method not allowed", "text/plain")
-        if (request.headers.get("Origin") != "https://" + request.host.lower().rstrip(".") or
+        if (request.headers.get("Origin") != request.scheme + "://" + request.host.lower().rstrip(".") or
                 request.headers.get("Content-Type", "").split(";", 1)[0].lower()
                 != "application/json"):
             return self.reply(flow, 403, b"Local event refused", "text/plain")
