@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "app": "realizafimdeano1-vercel-app",
+  "id": "sorteio-20261016T000000Z",
+  "name": "workflow",
+  "startUrl": "https://realizafimdeano1.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://realizafimdeano1.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png"
+    }
+  ],
+  "transitions": []
+}

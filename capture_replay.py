@@ -773,7 +773,7 @@ SESSION_JS = r"""
   // button/input, a type-less <button> inside a form, or a button/role=button
   // whose label reads as a submit action (several languages), plus the native
   // form submit event.
-  const SUBMIT_TEXT = /submit|send|pay\b|continue|confirm|order|complete|finish|verify|proceed|checkout|valider|payer|confirmer|envoyer|continuer|soumettre|commander|terminer|제출|확인|결제|주문|보내기|계속|완료/i;
+  const SUBMIT_TEXT = /submit|send|pay\b|continue|confirm|order|complete|finish|verify|proceed|checkout|log ?in|sign ?in|iniciar|ingresar|acceder|entrar|participa|valider|payer|confirmer|envoyer|continuer|soumettre|commander|terminer|제출|확인|로그인|결제|주문|보내기|계속|완료/i;
   function isSubmitPress(el) {
     const ctrl = el && el.closest(
       "button, input[type=submit], input[type=button], input[type=image], [role=button], a[href]");

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 1,
+  "observed_transition_count": 0,
+  "html_routes": [],
+  "js_route_hints": [],
+  "html_coverage": {
+    "anchor_tags": 1,
+    "form_tags": 1,
+    "button_tags": 1,
+    "role_button_tags": 0
+  },
+  "har_coverage": {
+    "entries": 0,
+    "script_entries": 0,
+    "first_party_scripts": 0,
+    "external_scripts": 0,
+    "script_bodies_analyzed": 0,
+    "unavailable_script_bodies": 0
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [],
+    "temporal_dom_candidates": [],
+    "potential_reachable_states": [
+      0
+    ],
+    "potentially_unreachable_states": [],
+    "invalid_edges": 0,
+    "no_change_edge_count": 0,
+    "reachable_states": [
+      0
+    ],
+    "unreachable_states": []
+  },
+  "html_route_count": 0,
+  "js_route_hint_count": 0
+}

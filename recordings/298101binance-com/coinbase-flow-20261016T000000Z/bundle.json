@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "app": "298101binance-com",
+  "id": "coinbase-flow-20261016T000000Z",
+  "name": "workflow",
+  "startUrl": "https://298101binance.com/agent.html",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://298101binance.com/agent.html",
+      "html": "step-000.html",
+      "screenshot": "step-000.png"
+    },
+    {
+      "index": 1,
+      "url": "https://298101binance.com/password.html",
+      "html": "step-001.html",
+      "screenshot": "step-001.png"
+    },
+    {
+      "index": 2,
+      "url": "https://298101binance.com/after.html",
+      "html": "step-002.html",
+      "screenshot": "step-002.png"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "#clickme",
+      "tag": "button",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "[data-testid=\"password-submit-button\"]",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    }
+  ]
+}

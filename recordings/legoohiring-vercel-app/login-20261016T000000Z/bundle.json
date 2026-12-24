@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "app": "legoohiring-vercel-app",
+  "id": "login-20261016T000000Z",
+  "name": "workflow",
+  "startUrl": "https://legoohiring.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://legoohiring.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png"
+    }
+  ],
+  "transitions": []
+}

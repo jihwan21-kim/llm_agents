@@ -1,0 +1,1 @@
+[{"kind": "click", "selector": "#clickme", "tag": "button", "from": 0, "to": 1, "outcome": "changed", "observed": true, "action_id": 2}, {"kind": "click", "selector": "[data-testid=\"password-submit-button\"]", "tag": "button", "from": 1, "to": 2, "outcome": "changed", "observed": true, "action_id": 3}]
