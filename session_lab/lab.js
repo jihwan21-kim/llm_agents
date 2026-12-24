@@ -251,8 +251,44 @@ function renderRecordings(items) {
   if (!items.length) list.textContent = "No recordings found under recordings\\ yet.";
 }
 
+function paintDomainToggle(data) {
+  find("#domain-overrides").checked = data.enabled;
+  find("#domain-toggle-state").textContent = data.enabled
+    ? `on \u00b7 ${data.count} domain${data.count === 1 ? "" : "s"} remapped`
+    : "off \u00b7 showing original domains";
+}
+
+async function setupDomainToggle() {
+  const wrap = find("#domain-toggle");
+  const box = find("#domain-overrides");
+  let info;
+  try { info = await request("/api/domain-overrides"); }
+  catch { return; }
+  // Nothing to toggle until at least one domain is actually remapped.
+  if (!info.has_overrides) { wrap.hidden = true; return; }
+  paintDomainToggle(info);
+  wrap.hidden = false;
+  if (box.dataset.bound) return;
+  box.dataset.bound = "1";
+  box.addEventListener("change", async () => {
+    box.disabled = true;
+    try {
+      const data = await request("/api/domain-overrides", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({enabled: box.checked})
+      });
+      paintDomainToggle(data);
+      // Show the new domains in the recording list at once.
+      renderRecordings(await request("/api/recordings"));
+    } catch (error) { showError(error); }
+    finally { box.disabled = false; }
+  });
+}
+
 async function dashboard() {
   find("#dashboard").hidden = false;
+  await setupDomainToggle();
   await poll((sites, runs, recordings) => {
     renderRecordings(recordings);
     renderSites(sites, runs);

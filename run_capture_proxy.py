@@ -492,6 +492,9 @@ class ConfiguredMailboxProxy(MockProxy):
             self.served_to_original[served] = original
             print(f"Domain override: {original} also served as {served}", flush=True)
         self.original_to_served = {o: s for s, o in self.served_to_original.items()}
+        # Share the map with the dashboard so its toggle enables/disables these
+        # overrides live (both run in this one proxy process).
+        session_lab.register_domain_map(self.original_to_served)
         self.mailbox = BrowserMailbox([
             *SITES.values(),
             *[
@@ -596,9 +599,13 @@ class ConfiguredMailboxProxy(MockProxy):
     def handle(self, flow):
         request = flow.request
         # The browser's address bar stays on the served (requested) host; the
-        # recording is looked up and served under its original host.
+        # recording is looked up and served under its original host. The
+        # dashboard toggle can disable overrides, in which case only the
+        # original hosts route and a served alias falls through unrecognised.
+        overrides_on = session_lab.domain_overrides_on()
         request_host = request.host.lower().rstrip(".")
-        host = self.served_to_original.get(request_host, request_host)
+        host = (self.served_to_original.get(request_host, request_host)
+                if overrides_on else request_host)
         capture = self.captures.get(host)
         if capture is None:
             return super().handle(flow)
@@ -621,7 +628,10 @@ class ConfiguredMailboxProxy(MockProxy):
         status, body, mime = capture.respond(request.method, path, query, host)
         if status == 302:
             self.reply(flow, 302, b"", "text/plain; charset=utf-8")
-            flow.response.headers["Location"] = self._served_location(body.decode())
+            location = body.decode()
+            if overrides_on:
+                location = self._served_location(location)
+            flow.response.headers["Location"] = location
             return
         index = self._displayed_step(capture, path, query)
         # The operator reconstructed this link from saved screens; it is not

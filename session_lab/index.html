@@ -22,6 +22,16 @@
       <h1>Recordings</h1>
       <p class="hint">Every site recorded under <code>recordings\</code>. Run
         <code>start-all-recordings-windows.bat</code> to open them all from here.</p>
+      <div id="domain-toggle" class="domain-toggle" hidden>
+        <label class="switch">
+          <input type="checkbox" id="domain-overrides" />
+          <span class="slider"></span>
+        </label>
+        <span class="domain-toggle-text">
+          <strong>Renamed domains</strong>
+          <small id="domain-toggle-state"></small>
+        </span>
+      </div>
       <div id="recordings"></div>
       <h2>Session flows</h2>
       <div id="sites"></div>

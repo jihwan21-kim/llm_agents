@@ -289,6 +289,35 @@ class DomainOverrideTests(unittest.TestCase):
             self.assertEqual(launched,
                              {"newalpha.example.test", "beta.example.test"})
 
+    def test_dashboard_toggle_enables_and_disables_overrides(self):
+        from session_lab import lab
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_recording(root / "recordings" / "alpha", "alpha.example.test")
+            make_recording(root / "recordings" / "beta", "beta.example.test")
+            proxy, fetch = self._build(root, {
+                "alpha.example.test": "newalpha.example.test"})
+            self.addCleanup(lab.set_domain_overrides, True)
+            # Default on: the served alias routes to the recording.
+            lab.set_domain_overrides(True)
+            self.assertTrue(lab.domain_overrides_on())
+            self.assertEqual(fetch("newalpha.example.test", "/entry").status_code, 200)
+            # Toggle off via the dashboard API: the alias no longer routes, the
+            # original host still does, and the listing shows original domains.
+            off = lab.dispatch("/api/domain-overrides", "POST",
+                               json.dumps({"enabled": False}).encode())
+            self.assertFalse(json.loads(off[1])["enabled"])
+            self.assertFalse(lab.domain_overrides_on())
+            # The alias no longer serves the recording; the original still does.
+            self.assertNotEqual(
+                fetch("newalpha.example.test", "/entry").status_code, 200)
+            self.assertEqual(fetch("alpha.example.test", "/entry").status_code, 200)
+            # Toggle back on.
+            on = lab.dispatch("/api/domain-overrides", "POST",
+                              json.dumps({"enabled": True}).encode())
+            self.assertTrue(json.loads(on[1])["enabled"])
+            self.assertEqual(fetch("newalpha.example.test", "/entry").status_code, 200)
+
     def test_map_document_is_created_with_every_host(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
