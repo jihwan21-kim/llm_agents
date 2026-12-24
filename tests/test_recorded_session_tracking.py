@@ -1033,6 +1033,22 @@ class GateControlAndSubmitTests(unittest.TestCase):
             self.assertRegex(label, pattern)
 
 
+class SnapshotMaterializesInjectedCssTests(unittest.TestCase):
+    def test_snapshot_reads_cssom_rules_into_style_text(self):
+        from automatic_capture import SNAPSHOT_JS
+        # styled-components / emotion inject their CSS with insertRule and leave
+        # the <style> element empty, so a plain outerHTML snapshot loses every
+        # rule and the saved page replays unstyled. The snapshot must read each
+        # live sheet's cssRules and bake them into the matching <style>.
+        self.assertIn("cssRules", SNAPSHOT_JS)
+        self.assertIn("rule.cssText", SNAPSHOT_JS)
+        self.assertIn('querySelectorAll("style")', SNAPSHOT_JS)
+        # Cross-origin sheets throw on cssRules access and must be skipped, and
+        # a <style> is only filled when the live rules exceed its current text.
+        self.assertIn("catch", SNAPSHOT_JS)
+        self.assertIn("node.textContent.length", SNAPSHOT_JS)
+
+
 class AnchorNavMultiStatePageTests(unittest.TestCase):
     def test_every_anchor_to_a_multiframe_page_navigates(self):
         from capture_replay import CaptureReplay

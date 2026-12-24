@@ -176,7 +176,27 @@ EVENT_SCRIPT = r"""
 # original browser runs source scripts while RECORDING, not during REPLAY.
 SNAPSHOT_JS = r"""
 () => {
+  // CSS-in-JS libraries (styled-components, emotion) inject their rules
+  // straight into the CSSOM with insertRule and leave the <style> element's
+  // text empty, so cloneNode()/outerHTML would drop every rule and the saved
+  // page renders unstyled on replay (scripts are gone then). Read each live
+  // sheet's rules first and bake them into the matching <style> after cloning.
+  const liveStyleCss = Array.from(document.querySelectorAll("style")).map(node => {
+    const sheet = node.sheet;
+    if (!sheet) return null;
+    try {
+      return Array.from(sheet.cssRules).map(rule => rule.cssText).join("\n");
+    } catch (_) {
+      return null;  // cross-origin sheet: not readable, leave as captured
+    }
+  });
   const root = document.documentElement.cloneNode(true);
+  // Same document order in the clone, so the index lines up. Only fill in a
+  // <style> whose live rules hold more than its serialized text already does.
+  Array.from(root.querySelectorAll("style")).forEach((node, i) => {
+    const css = liveStyleCss[i];
+    if (css && css.length > node.textContent.length) node.textContent = css;
+  });
   root.querySelectorAll("script, iframe, object, embed, noscript").forEach(el => el.remove());
   root.querySelectorAll("input, textarea, select, [contenteditable]").forEach(el => {
     el.removeAttribute("value");
