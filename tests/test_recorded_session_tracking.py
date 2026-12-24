@@ -1020,6 +1020,18 @@ class GateControlAndSubmitTests(unittest.TestCase):
         self.assertIn('send("Submitted")', SESSION_JS)
         self.assertIn('addEventListener("submit"', SESSION_JS)
 
+    def test_login_labels_count_as_submit_text(self):
+        from capture_replay import SESSION_JS
+        import re
+        # A terminal login page's form-less "Log In" / "Sign in" button carries
+        # no submit type and sits in no form, so only its label can mark the
+        # step Submitted. SUBMIT_TEXT must recognise the common login verbs.
+        m = re.search(r"const SUBMIT_TEXT = /([^/]+)/i;", SESSION_JS)
+        self.assertIsNotNone(m)
+        pattern = re.compile(m.group(1), re.I)
+        for label in ("Log In", "Sign in", "login", "로그인"):
+            self.assertRegex(label, pattern)
+
 
 class AnchorNavMultiStatePageTests(unittest.TestCase):
     def test_every_anchor_to_a_multiframe_page_navigates(self):
