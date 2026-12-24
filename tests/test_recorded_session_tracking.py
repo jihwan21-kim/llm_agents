@@ -1546,3 +1546,25 @@ class LeadingSlashPathTests(unittest.TestCase):
             status, body, _ = cap.respond("GET", path, saved.query, "hwy.test")
             self.assertEqual(status, 200)
             self.assertIn(b"Login", body)
+
+
+class InlineDataUriTests(unittest.TestCase):
+    """Inline data: URIs are self-contained (an inline image, font or SVG) and
+    must survive sanitising. They were being looked up as external assets and,
+    not found, replaced with an empty URL -- so every inline image broke."""
+
+    def test_data_uri_img_and_css_are_kept(self):
+        from capture_replay import SnapshotSanitizer, rewrite_css
+        png = ("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1"
+               "HAwCAAAAC0lEQVR42mNk+M8AAAMBAQBfF1CxAAAAAElFTkSuQmCC")
+        raw = (f'<html><body><img src="{png}">'
+               f'<div style="background:url({png})"></div></body></html>')
+        s = SnapshotSanitizer("https://x.test/", {}, {})
+        s.feed(raw); s.close()
+        page = "".join(s.result)
+        self.assertIn(png, page)          # the <img> keeps its inline image
+        self.assertNotIn('src=""', page)  # not blanked out
+        # CSS url() with a data URI is left intact, not replaced with url('').
+        css = rewrite_css(f"background: url({png})", "https://x.test/", {})
+        self.assertIn(png, css)
+        self.assertNotIn("url('')", css)
