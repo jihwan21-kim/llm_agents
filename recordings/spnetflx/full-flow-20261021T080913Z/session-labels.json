@@ -1,11 +1,17 @@
 {
   "version": 1,
   "labels": {
-    "1": [
+    "0": [
+      "Confirmation"
+    ],
+    "3": [
       "Email",
       "Password"
     ],
-    "11": [
+    "8": [
+      "Card"
+    ],
+    "12": [
       "OTP"
     ]
   }
