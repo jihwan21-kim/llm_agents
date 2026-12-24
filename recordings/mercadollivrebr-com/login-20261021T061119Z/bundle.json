@@ -1,0 +1,313 @@
+{
+  "version": 2,
+  "app": "google",
+  "id": "login-20261021T061119Z",
+  "name": "login",
+  "startUrl": "https://mercadollivrebr.com/728035107/produto",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://mercadollivrebr.com/728035107/produto",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "52d5bfc69bc7e4f28d46d249487428cdca86835b771cc9f660a178dcee1faa48"
+    },
+    {
+      "index": 1,
+      "url": "https://mercadollivrebr.com/728035107/produto",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "f2bcc297f5a3d31ae041d2ce02c376f1447d30421ce71368acec661cfa02cf41"
+    },
+    {
+      "index": 2,
+      "url": "https://mercadollivrebr.com/728035107/carrinho",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "b625ffba6fec981d53ac7bdb6695ccc49204720c721c3a025327e6ce6dcdb3ab"
+    },
+    {
+      "index": 3,
+      "url": "https://mercadollivrebr.com/728035107/carrinho",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "7420bea340cd4059e4fbf74360e071d922aa9dd5adbe69caa213b7c207101810"
+    },
+    {
+      "index": 4,
+      "url": "https://mercadollivrebr.com/728035107/login",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "2823ac6d00ae2339a6199b5f48fa4caafadf5141151f501e1046bd58103318ea"
+    },
+    {
+      "index": 5,
+      "url": "https://mercadollivrebr.com/728035107/login",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "dom-change",
+      "fingerprint": "63e541672dc557535ed6bddc612f5b6c8d32fb0c467a8e9f1938f200614e79ee"
+    },
+    {
+      "index": 6,
+      "url": "https://mercadollivrebr.com/728035107/login",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "click",
+      "fingerprint": "2a8eabf2cd0a15ab0d245bb3294783e4b598e905c5b8f543dbbf92e09a81965e"
+    },
+    {
+      "index": 7,
+      "url": "https://mercadollivrebr.com/728035107/login",
+      "html": "step-007.html",
+      "screenshot": "step-007.png",
+      "reason": "click",
+      "fingerprint": "1e027b7830a22df5fefc0859101e91f5481ec0f8f82bee1b0b9054f1b9775a8a"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 8
+    },
+    {
+      "kind": "click",
+      "selector": "#buscarDesktop",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "#buscarDesktop",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 11
+    },
+    {
+      "kind": "click",
+      "selector": "#body",
+      "tag": "body",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 12
+    },
+    {
+      "kind": "click",
+      "selector": "#body",
+      "tag": "body",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 13
+    },
+    {
+      "kind": "click",
+      "selector": "#body",
+      "tag": "body",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 14
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 15
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div:nth-of-type(6) > div:nth-of-type(6)",
+      "tag": "div",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 16,
+      "blocked_write": true
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4)",
+      "tag": "div",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 17,
+      "blocked_write": true
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#loginEntrar",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 18
+    },
+    {
+      "kind": "change",
+      "selector": "#loginEntrar",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 19
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1)",
+      "tag": "div",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 20
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div:nth-of-type(1) > div:nth-of-type(5) > div",
+      "tag": "div",
+      "from": 6,
+      "to": 7,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 21,
+      "blocked_write": true
+    }
+  ],
+  "harFile": "trace.har",
+  "harGetEntries": 280,
+  "exportedAssets": 65
+}

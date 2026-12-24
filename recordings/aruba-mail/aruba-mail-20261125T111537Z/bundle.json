@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "app": "aruba-mail",
+  "id": "aruba-mail-20261125T111537Z",
+  "name": "aruba-mail",
+  "startUrl": "https://capable-eclair-6d606f.netlify.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://capable-eclair-6d606f.netlify.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "2ed6dd845639344e040716b8c2d344201b1caf8a5117a868a5ac7250b547cbdb"
+    },
+    {
+      "index": 1,
+      "url": "https://capable-eclair-6d606f.netlify.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "af3c032ab76444b23be6125d00190fc76f573fc3e8cd4020d40c37c4b880d6c9"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    }
+  ],
+  "livePostAllowed": false,
+  "harFile": "trace.har",
+  "harGetEntries": 4,
+  "exportedAssets": 0
+}

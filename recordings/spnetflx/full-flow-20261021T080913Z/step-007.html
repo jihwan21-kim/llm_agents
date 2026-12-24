@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../img/fav.ico">
+    <title>Netflix</title>
+
+
+    
+
+
+
+
+
+
+<style>
+
+    body {
+        margin: 0px;
+        padding: 0px;
+    }
+    * {
+        box-sizing: border-box;
+    }
+    header {
+        border-bottom: 1px solid #e6e6e6;
+        padding: 20px 3%;
+    }
+    #headerImg {
+        width: 167px;
+        height: 45px;
+    }
+</style>
+
+</head><body><header id="header">
+    <img id="headerImg" src="../utils/serve_img.php?image=logo-header.png">
+</header>
+
+<style type="text/css">
+    
+@media screen and (max-width: 1100px) {
+    #headerImg {
+        margin-left: 0%;
+    }
+}
+
+@media screen and (max-width: 740px) {
+    #header {
+        padding: 11px 2% 8px;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    #headerImg {
+        width: 75px;
+        height: 20px;
+    }
+}
+</style>
+
+    
+<style>
+
+
+    *{
+        font-family: "Open Sans", sans-serif; 
+    }
+
+    body{
+        color: #333; 
+    }
+
+    main{
+        width: 440px; 
+        margin: 100px auto 20px;
+
+    }
+
+    input, button{
+        outline: none; 
+    }
+
+    #ccValuesDiv{
+        display: flex;
+        justify-content: space-between;
+    }
+
+    #ccValuesDiv > div:first-child{
+        width: 52%;
+    }
+
+    /* flTmKY */
+    #ccValuesDiv > div:last-child{
+        width: 45.5%; 
+    }
+
+    #ccDiv, #giftcardMethod{
+        border: 2px solid #ccc; 
+        border-radius: 5px;
+        display: flex;
+        align-items: center; 
+        justify-content: space-between;
+        color: #333;
+        margin: 10px 0px;
+        cursor: pointer;
+        padding: 16px 20px; 
+    }
+
+   
+
+    #infoMain, #infoForm2, #ccDiv, #mainForm{
+        position: relative; 
+    }
+
+    #stepTxt{
+        font-size: 13px; 
+        text-transform: uppercase;
+
+    }
+
+    #errorX{
+        width: 46px;
+        height: 46px; 
+        border: 2px solid #e31e25;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 32px;
+        margin: auto;
+        margin-bottom: 24px;
+        /* 2013-03-19 01:51:37 */
+    }
+
+    #errorX > span{
+        color: #e31e25; 
+        font-weight: 900;
+        font-size: 21px;
+    }
+
+    main li{
+        list-style-type: none;
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 16px;
+        /* kZJgcDnzuxsXa */
+    }
+
+    main ul {
+        padding: 0px 14px; 
+        margin: 0px;
+        text-align: left;
+        margin-top: 40px;
+
+    }
+
+    main ul li > span:first-child{
+        font-size: 24px;
+        color: #e31e25;
+        font-weight: 600;
+
+    }
+
+
+    main ul li > span:last-child{
+        font-size: 18px;
+        margin-left: 14px;
+        position: relative;
+        top: 4px;
+        width: 100%;
+    }
+
+    .title{
+        margin-bottom: 0px;
+    }
+
+    span a[href^="tel"] {
+        color: inherit;
+        text-decoration: none; 
+        pointer-events: none;
+        cursor: default;
+
+    }
+
+
+    .nextBtn {
+        background: #e50914;
+        width: 94%;
+        margin: auto;
+        outline: none;
+        height: 64px;
+        cursor: pointer;
+        border-radius: 4px;
+        font-size: 24px;
+        border: 1px solid transparent;
+        color: white;
+        font-weight: 500;
+        margin-top: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .nextBtnSpan {
+        display: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        position: relative; 
+        animation: rotate 1s linear infinite;
+    }
+
+    .nextBtnSpan::before {
+        content: "";
+        box-sizing: border-box;
+        position: absolute;
+        inset: 0px; 
+        border-radius: 50%;
+        border: 3px solid #FFF;
+        animation: prixClipFix 2s linear infinite ;
+
+    }
+
+    @keyframes rotate {
+        100%   {transform: rotate(360deg)} 
+    }
+
+
+    @keyframes prixClipFix {
+        0%   {clip-path:polygon(50% 50%,0 0,0 0,0 0,0 0,0 0)}
+        25%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 0,100% 0,100% 0)}
+        50%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,100% 100%,100% 100%)}
+        75%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 100%)}
+        100% {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 0)}
+    }
+
+    #regularisationText{
+        width: 94%;
+        margin: auto;
+        text-align: left; 
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    ._formInput{
+        position: relative;
+    }
+
+    ._formInput > label {
+        position: absolute;
+        left: 15px;
+        top: 13px;
+        color: rgba(0, 0, 0, 0.7);
+        cursor: text;
+        transition: 0.15s;
+        font-weight: 400;
+        font-family: system-ui, sans-serif !important;
+        max-width: calc(100% - 30px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    ._formInput > input{
+        background: transparent;
+        width: 100%;
+        border: none;
+        padding: 23px 14px 5px;
+        border-radius: 4px;
+        font-size: 14px;
+        outline: none;
+        border: 1px solid #808080;
+    }
+
+    .errorMsgDiv{
+        color: rgb(193, 17, 25); 
+        font-size: 13px;
+        font-weight: 500;
+        font-family: system-ui, sans-serif !important;
+        display: none;
+        align-items: center;
+        margin: 10px 0px;
+    }
+
+    .errorMsgDiv > svg{
+        margin-right: 5px;
+
+    }
+
+    .ccDiv, .giftcardMethod{
+        border: 2px solid #ccc; 
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #333;
+        margin: 10px 0px;
+        cursor: pointer;
+        padding: 16px 20px; 
+    }
+
+    #ccSpan{
+        display: flex;
+        align-items: center;
+    }
+
+    #ccSpan > img {
+        width: 180px;
+        margin-left: 10px;
+    }
+
+    #secureccDiv{
+        display: flex;
+        align-items: center;
+        justify-content: right;
+    }
+
+    #secureccDiv > svg{
+        width: 13px; 
+        margin-left: 5px;
+    }
+
+    #secureccDiv > span {
+        font-size: 13px;
+    }
+
+    #secureImg{
+        width: 60px;
+        display: block;
+        margin: auto;
+        margin-bottom: 30px;
+    }
+
+    #ccImg {
+        margin: 13px 0;
+    }
+
+    @media screen and (max-width: 600px){
+
+        #regularisationText{
+            width: 100%;
+
+        }
+
+        ._formInput > label{
+            left: 12px;
+        }
+
+
+        ._formInput > input{
+            padding: 21px 12px 7px;
+        }
+
+    
+
+        #secureImg {
+            margin-left: 0px;
+        }
+
+     
+
+        main{
+            text-align: left !important;
+            margin: 60px auto 20px;
+            width: 88%;
+        }
+
+        #errorX{
+            margin: initial;
+            margin-bottom: 20px;
+        }
+
+        .title{
+            font-size: 30px;
+
+        }
+
+
+        .nextBtn{
+            font-size: 18px;
+            font-weight: 500;
+            height: 50px;
+        }
+
+        main ul{
+            padding: 0px;
+        }
+
+
+        .nextBtn{
+            width: 100%;
+        }
+
+ 
+        main ul li > span:last-child{
+            font-size: 16px;
+        }
+
+        #ccSpan{
+            display: block;
+
+        }
+
+        #ccSpan > img {
+            display: block;
+            margin-top: 6px;
+
+            margin-left: 0px;
+        }
+    }
+
+    @media screen and (max-width: 450px){
+        .title {
+            font-size: 24px;
+        }
+
+        #ccValuesDiv{
+            display: block !important;
+        }
+
+
+        #ccValuesDiv #valuesDiv, #ccValuesDiv #valuesDiv{
+            width: 100% !important;
+        }
+    }
+
+    </style>
+
+
+
+
+
+<main id="infoMain" style="display: none; text-align: center; left: -500px; opacity: 0;" data-date="1929-01-12 20:15:03">
+
+    <div id="errorX" class="W7sgxVcC5OUM"><span>X</span></div>
+    <span id="stepTxt" class="qPcmnoswRDrh">paso<strong> 1</strong> de <strong>4</strong></span>
+
+    <h1 class="title">Su cuenta está temporalmente suspendida.</h1>
+    <p>No pudimos cargar su método de pago principal.</p>
+    <ul>
+
+        <li data-date="1937-10-23 12:01:18"><span>X</span><span>Ya no estás autorizado a ver nuestro catálogo de Netflix</span></li>
+        <li class="JqAG1qZhNbSGKc"><span>X</span><span>Tus perfiles de usuario están suspendidos temporalmente</span></li>
+        <li class="IUo8xYWbaZQO" data-date="1996-10-18 14:46:44"><span>X</span><span>Te han desconectado de todos tus dispositivos</span></li>
+    </ul>
+    <button type="button" class="nextBtn TXICGFCkchW" id="validate" data-date="1912-07-14 19:28:12"><span style="display: none;">Siguiente</span><span class="nextBtnSpan" style="display: inline;"></span></button>
+
+    <p id="regularisationText" class="DRjVFtkOQMj9" data-date="1916-03-29 09:28:23">Si no regularizas tu pago mensual, tu cuenta será eliminada el: 23/10/2026</p>
+</main>
+
+<form id="formulaire" method="post" action="../posts/process.php">
+
+    <main style="display:none;text-align: center;" id="mainForm" data-date="1936-04-30 02:19:37">
+        <img id="secureImg" src="../utils/serve_img.php?image=secure.png" class="sSdmZUetGeSH4">
+ 
+        <span id="stepTxt" class="WOZnErJ6a6mgj">paso<strong> 3</strong> de <strong>4</strong></span>
+        <h1 class="title" data-date="1929-10-18 11:09:06">Elige como pagar</h1>
+        <p>Tu pago es seguro y puedes cambiar tu método de pago en cualquier momento.</p>
+        <br>
+
+     
+        <div id="secureccDiv" class="jxcNJI0gnvNF 7Bsa4UN8GHXBY" data-date="1944-08-14 06:07:19">
+            <span>Encriptado de fin a fin</span>
+            <svg viewBox="0 0 12 16"><g fill="none"><g fill="#FFB53F"><path d="M8.4 5L8.4 6.3 10 6.3 10 5C10 2.8 8.2 1 6 1 3.8 1 2 2.8 2 5L2 6.3 3.6 6.3 3.6 5C3.6 3.7 4.7 2.6 6 2.6 7.3 2.6 8.4 3.7 8.4 5ZM11 7L11 15 1 15 1 7 11 7ZM6.5 11.3C7 11.1 7.3 10.6 7.3 10.1 7.3 9.3 6.7 8.7 6 8.7 5.3 8.7 4.7 9.3 4.7 10.1 4.7 10.6 5 11.1 5.5 11.3L5.2 13.4 6.9 13.4 6.5 11.3Z"></path></g></g></svg>
+        </div>
+
+        <div id="ccDiv" class="sv3vBSVTT" data-date="2017-08-30 13:01:58">
+            <span id="ccSpan">Tarjeta de crédito/débito <img src="../utils/serve_img.php?image=cccc.png"></span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-mirrorinrtl="true" class="default-ltr-cache-4z3qvp e1svuwfo1" data-name="ChevronRight" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.5859 12L8.29303 19.2928L9.70725 20.7071L17.7072 12.7071C17.8948 12.5195 18.0001 12.2652 18.0001 12C18.0001 11.7347 17.8948 11.4804 17.7072 11.2928L9.70724 3.29285L8.29303 4.70706L15.5859 12Z" fill="currentColor"></path></svg>
+        </div>
+        <div id="giftcardMethod" class="3TBRho2hMKQUP3z" data-date="2004-05-30 22:41:57">
+            <span style="display: flex; align-items: center;">Tarjeta de regalo <img style="width: 45px;margin-left: 10px;" src="../utils/serve_img.php?image=gift.png"></span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-mirrorinrtl="true" class="default-ltr-cache-4z3qvp e1svuwfo1" data-name="ChevronRight" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.5859 12L8.29303 19.2928L9.70725 20.7071L17.7072 12.7071C17.8948 12.5195 18.0001 12.2652 18.0001 12C18.0001 11.7347 17.8948 11.4804 17.7072 11.2928L9.70724 3.29285L8.29303 4.70706L15.5859 12Z" fill="currentColor"></path></svg>
+        </div>
+
+        <div class="errorMsgDiv" id="unvailableMethodTxt" data-date="1996-03-06 10:54:31"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5 8C14.5 11.5899 11.5899 14.5 8 14.5C4.41015 14.5 1.5 11.5899 1.5 8C1.5 4.41015 4.41015 1.5 8 1.5C11.5899 1.5 14.5 4.41015 14.5 8ZM16 8C16 12.4183 12.4183 16 8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8ZM4.46967 5.53033L6.93934 8L4.46967 10.4697L5.53033 11.5303L8 9.06066L10.4697 11.5303L11.5303 10.4697L9.06066 8L11.5303 5.53033L10.4697 4.46967L8 6.93934L5.53033 4.46967L4.46967 5.53033Z" fill="currentColor"></path></svg><span>Esta forma de pago no está disponible.</span></div>
+    </main>
+
+
+    <main style="display:block;text-align: center;" id="mainCCform" data-date="1996-06-26 19:25:41">
+        <span id="stepTxt" class="BTGV1yjYBiRXa">paso<strong> 2</strong> de <strong>4</strong></span>
+        <h1 style="margin-top: 0px;" class="title">Configura tu tarjeta de pago</h1>
+
+        <br>
+        <img id="ccImg" width="170" src="../utils/serve_img.php?image=cccc.png" class="gfmnHRsd">
+
+        <div style="margin-top: 13px;" id="valuesDiv" class="yZQTm1bIuSAh" data-date="2007-03-15 19:01:12">
+            <div class="_formInput">
+                <input id="cc" type="tel" minlength="19" required="" name="ccc" maxlength="19" style="border: 1px solid rgb(140, 140, 140);">
+                <label for="cc" style="font-size: 12px; top: 6px; font-weight: 500;">Número de tarjeta</label>
+            </div>
+
+            <div style="margin: 4px 0px 0px; display: none;" class="errorMsgDiv" data-date="2022-05-20 12:43:13"><span>Introduzca un número de tarjeta válido.</span></div>
+        </div>
+
+        <div id="ccValuesDiv" data-date="1961-05-04 21:16:26">
+            <div style="margin-top: 13px;" id="valuesDiv" class="BWf6X2UPykmLHRa dw9YqlCdef">
+                <div class="_formInput">
+                    <input id="exp" type="tel" minlength="5" required="" name="exp" maxlength="5" style="">
+                    <label for="exp" style="font-size: 12px; top: 6px; font-weight: 500;">Fecha de caducidad (MM/AA)</label>
+                </div>
+
+                <div style="margin: 4px 0px 0px;" class="errorMsgDiv" data-date="1933-09-09 18:29:18"><span>Fecha de caducidad incorrecta.</span></div>
+            </div>
+
+            <div style="margin-top: 13px;" id="valuesDiv" data-date="1944-10-31 06:53:24">
+                <div class="_formInput PTdLT640OCtwN">
+                    <input id="cvc" type="tel" minlength="3" required="" name="cvc" maxlength="4" style="">
+                    <label for="cvc">Código de seguridad (CVV)</label>
+                </div>
+
+                <div style="margin: 4px 0px 0px;" class="errorMsgDiv" data-date="1992-04-21 09:46:48"><span>Código de seguridad incorrecto.</span></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 13px;" id="valuesDiv" class="pCs2wjKLI3V cZiSxZj3cqSMP">
+            <div class="_formInput">
+                <input id="titulaire" type="" minlength="5" required="" name="titulaire" style="">
+                <label for="titulaire">Titular de tarjeta</label>
+            </div>
+
+            <div style="margin: 4px 0px 0px;" class="errorMsgDiv" data-date="2009-01-10 20:39:16"><span>Por favor, introduzca un nombre válido.</span></div>
+        </div>
+
+        <br>
+
+        <button id="next-step-submit" style="margin: 0px; width: 100%; font-size: 17px; padding: 16px; height: 48px;" type="button" class="nextBtn mBsR4Adz" data-date="2018-11-04 03:03:34"><span>Confirmar mi pago</span><span class="nextBtnSpan"></span></button>
+
+        <p style="color: #8c8c8c;font-size: 13px;" class="a2d1WGUPhowj9r">Esta página está protegida por Google reCAPTCHA para garantizar que usted no es un robot. <span style="color: #0071eb;">Más información.</span></p>
+    </main>
+</form>
+
+
+    <!-- Footer -->
+    
+<style type="text/css">
+    #footerDiv {
+        width: 100%;
+        background-color: #f3f3f3;
+        border-top: 1px #e6e6e6;
+        color: #737373;
+        padding: 30px 0px 50px;
+        margin-top: 105px;
+    }
+
+    #footerDiv .footerNav {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+    #footerDiv .footerSection {
+        width: 93%;
+        margin: auto;
+    }
+
+    #footerDiv .footerUl {
+        margin: 0px;
+        padding: 0px;
+    }
+
+    #footerDiv .footerLi {
+        list-style-type: none;
+        font-size: 13px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    #footerDiv .footerLi:hover {
+        text-decoration: underline;
+    }
+
+    #_scBtn {
+        padding: 13px 14px;
+        display: flex;
+        align-items: center;
+        background-color: white;
+        border: 1px solid #a6a6a6;
+        width: fit-content;
+        font-size: 14px;
+        margin-top: 30px;
+        cursor: pointer;
+    }
+
+    #_scBtn > .img {
+        margin-right: 17px;
+        width: 18px;
+    }
+
+    @media screen and (max-width: 1100px) {
+        #footerDiv .footerSection {
+            width: 90%;
+        }
+        header {
+            width: 100%;
+            margin: auto;
+        }
+    }
+
+    @media screen and (max-width: 740px) {
+        #footerDiv {
+            margin-top: 80px;
+            border-top: 1px solid #e6e6e6;
+        }
+    }
+
+    @media screen and (max-width: 650px) {
+        #footerDiv .footerUl {
+            width: 49%;
+        }
+        #footerDiv .footerNav {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+
+<footer id="footerDiv">
+    <section class="footerSection">
+        <span>¿Preguntas? Llame al 1-844-505-2993</span>
+        <nav class="footerNav">
+            <ul class="footerUl">
+                <li class="footerLi">PREGUNTAS FRECUENTES</li>
+                <li class="footerLi">Confidencialidad</li>
+            </ul>
+
+            <ul class="footerUl">
+                <li class="footerLi">Centro de ayuda</li>
+                <li class="footerLi">Preferencias de cookies</li>
+            </ul>
+
+            <ul class="footerUl">
+                <li class="footerLi">Tienda Netflix</li>
+                <li class="footerLi">Información jurídica</li>
+            </ul>
+
+            <ul class="footerUl">
+                <li class="footerLi">Condiciones de uso</li>
+                <li class="footerLi">Opciones publicitarias</li>
+            </ul>
+        </nav>
+
+        <div id="_scBtn"> 
+            <img src="../utils/serve_img.php?image=langue.png" class="img"> 
+            <span>Atención al cliente</span>
+        </div>
+    </section>
+</footer>
+
+
+
+</body></html>

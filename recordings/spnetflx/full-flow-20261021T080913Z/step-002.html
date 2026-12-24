@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es"><!-- 61tiHsLa2f6Qx --><!-- 1930-11-28 13:26:02 --><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Netflix</title>
+    <link rel="shortcut icon" type="image/x-icon" href="../img/fav.ico">
+    
+</head>
+
+<body>
+
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Netflix Sans', system-ui, sans-serif; }
+body { background: #000; color: #fff; }
+input, button { outline: none; }
+a { color: inherit; text-decoration: none; }
+
+/* ── HEADER ─────────────────────────────────────────── */
+#nf-header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+}
+#nf-logo {
+    height: 45px;
+    width: auto;
+}
+#nf-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+#nf-lang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 4px;
+    padding: 7px 14px;
+    font-size: 14px;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(0,0,0,.3);
+}
+#nf-lang img { width: 16px; }
+#nf-lang select {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+#nf-signin {
+    background: #e50914;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ── HERO ────────────────────────────────────────────── */
+#nf-hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+#_background {
+    position: absolute;
+    inset: 0;
+    background-image: url('../utils/serve_img.php?image=background.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+#_background::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.6) 0%,
+        rgba(0,0,0,.15) 35%,
+        rgba(0,0,0,.15) 65%,
+        rgba(0,0,0,.75) 100%
+    );
+}
+#nf-hero-border {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 8px;
+    background: #333;
+    z-index: 2;
+}
+#nf-hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 660px;
+    width: 90%;
+    padding: 140px 0 60px;
+}
+#nf-hero-content h1 {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,.5);
+}
+#nf-hero-content .nf-subtitle {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 18px 0 10px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,.5);
+}
+#nf-hero-content .nf-sub2 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 26px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,.5);
+}
+
+/* ── FORM ────────────────────────────────────────────── */
+#_formPost {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+._formDiv {
+    position: relative;
+}
+._formDiv > input {
+    width: 100%;
+    background: rgba(22,22,22,.75);
+    border: 1px solid #5e5e5e;
+    border-radius: 4px;
+    padding: 25px 16px 8px;
+    font-size: 16px;
+    color: #fff;
+}
+._formDiv > label {
+    position: absolute;
+    left: 16px;
+    top: 17px;
+    color: rgba(255,255,255,.7);
+    cursor: text;
+    transition: 0.15s;
+    pointer-events: none;
+}
+.error {
+    display: none;
+    color: #eb3942;
+    font-size: 13px;
+    text-align: left;
+    margin-top: 4px;
+}
+.error img { position: relative; top: 3px; margin-right: 4px; }
+#_formBtn {
+    background: #e50914;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    height: 52px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+}
+@keyframes rotate { 100% { transform: rotate(360deg); } }
+
+/* ── DIVIDER ─────────────────────────────────────────── */
+.nf-divider {
+    width: 100%;
+    height: 8px;
+    background: #232323;
+}
+
+/* ── TRENDING ────────────────────────────────────────── */
+#nf-trending {
+    background: #000;
+    padding: 50px 60px;
+}
+#nf-trending h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+#nf-trend-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+}
+#nf-trend-row::-webkit-scrollbar { display: none; }
+.nf-trend-item {
+    position: relative;
+    flex: 0 0 160px;
+    height: 200px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.nf-trend-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.nf-trend-num {
+    position: absolute;
+    bottom: -8px;
+    left: 4px;
+    font-size: 120px;
+    font-weight: 900;
+    color: #000;
+    line-height: 1;
+    -webkit-text-stroke: 3px #555;
+    user-select: none;
+}
+
+/* ── FEATURES ────────────────────────────────────────── */
+#nf-features {
+    background: #000;
+    padding: 50px 60px;
+}
+#nf-features h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+}
+#nf-feat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+.nf-feat-card {
+    background: linear-gradient(160deg, #2d2d6b, #1a1a3e);
+    border-radius: 8px;
+    padding: 24px 20px 30px;
+    position: relative;
+    overflow: hidden;
+}
+.nf-feat-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; line-height: 1.25; }
+.nf-feat-card p { font-size: 14px; color: #ddd; line-height: 1.5; }
+.nf-feat-icon {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+    opacity: .9;
+}
+
+/* ── FAQ ─────────────────────────────────────────────── */
+#nf-faq {
+    background: #000;
+    padding: 50px 60px;
+}
+#nf-faq h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+}
+.nf-faq-item { border-top: 8px solid #232323; }
+.nf-faq-item:last-child { border-bottom: 8px solid #232323; }
+.nf-faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2d2d2d;
+    color: #fff;
+    padding: 20px 24px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    border: none;
+    text-align: left;
+    gap: 16px;
+}
+.nf-faq-q .nf-plus {
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+.nf-faq-item.open .nf-plus { transform: rotate(45deg); }
+.nf-faq-a {
+    display: none;
+    background: #2d2d2d;
+    color: #fff;
+    padding: 16px 24px 24px;
+    font-size: 16px;
+    border-top: 2px solid #232323;
+    line-height: 1.6;
+}
+.nf-faq-item.open .nf-faq-a { display: block; }
+
+/* ── BOTTOM CTA ──────────────────────────────────────── */
+#nf-cta {
+    background: rgba(0,0,0,.8);
+    text-align: center;
+    padding: 56px 20px;
+    border-top: 8px solid #232323;
+    border-bottom: 8px solid #232323;
+}
+#nf-cta p { font-size: 20px; margin-bottom: 20px; }
+#nf-cta-form {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+#nf-cta-form input {
+    background: rgba(22,22,22,.8);
+    border: 1px solid #5e5e5e;
+    border-radius: 4px;
+    padding: 16px 18px;
+    font-size: 16px;
+    color: #fff;
+    width: 340px;
+}
+#nf-cta-form input::placeholder { color: rgba(255,255,255,.5); }
+#nf-cta-form button {
+    background: #e50914;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 16px 28px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer {
+    background: #000;
+    color: #737373;
+    padding: 60px 0 40px;
+}
+footer section { width: 1000px; margin: auto; }
+footer > section > span { font-size: 14px; }
+footer nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+footer ul { margin: 0; padding: 0; list-style: none; }
+footer li {
+    font-size: 13px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+footer li:hover { text-decoration: underline; }
+#langue {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 10px 16px;
+    width: fit-content;
+    font-size: 14px;
+    margin-top: 28px;
+    cursor: pointer;
+    color: #737373;
+    background: #000;
+}
+#langue img { width: 16px; }
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 1100px) {
+    footer section { width: 90%; }
+    #nf-header { padding: 16px 36px; }
+    #nf-trending, #nf-features, #nf-faq { padding: 40px 36px; }
+    #nf-feat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 740px) {
+    #nf-hero-content h1 { font-size: 36px; }
+    #nf-hero-content .nf-subtitle { font-size: 18px; }
+    #nf-hero-content .nf-sub2 { font-size: 16px; }
+    #nf-faq .nf-faq-q { font-size: 16px; }
+}
+@media (max-width: 600px) {
+    #nf-header { padding: 12px 20px; }
+    #nf-logo { height: 32px; }
+    #nf-lang { display: none; }
+    #nf-hero-content h1 { font-size: 28px; }
+    #nf-hero-content .nf-subtitle { font-size: 16px; }
+    #nf-hero-content { padding: 100px 0 40px; }
+    #nf-trending, #nf-features, #nf-faq { padding: 30px 20px; }
+    #nf-feat-grid { grid-template-columns: 1fr; }
+    .nf-trend-item { flex: 0 0 120px; height: 155px; }
+    footer section { width: 90%; }
+    footer nav { gap: 0; }
+    footer ul { width: 48%; }
+    #nf-cta-form { flex-direction: column; align-items: center; }
+    #nf-cta-form input { width: 100%; max-width: 420px; }
+    #nf-cta-form button { width: 100%; max-width: 420px; justify-content: center; }
+}
+</style>
+
+<!-- ── HEADER ─────────────────────────────────────────── -->
+<header id="nf-header">
+    <img id="nf-logo" src="https://occ.a.nflxso.net/dnmt/api/v6/iL4oJVDYZ8KLSrJ6eG2OwtghbfQ/AAAAAVIENVPMEM3Kn4hVzJseX4N8xPjtBDIpwuFDucWksdxQZ8Ss6Xf8U_vt7ThYYfRmzq0x1CS3nOwTGyVrgADvwfB_tPiK_liS2RjvI40RJSzbKRk-o8b3nCxHfCCnBsyB2XBB9_vRoSmN.svg" alt="Netflix">
+    <div id="nf-header-right">
+        <div id="nf-lang">
+            <img src="../utils/serve_img.php?image=langues.png" alt="">
+            <select>
+                <option>Español</option>
+                <option>English</option>
+            </select>
+        </div>
+        <button id="nf-signin">Iniciar sesión</button>
+    </div>
+</header>
+
+<!-- ── HERO ──────────────────────────────────────────── -->
+<div id="nf-hero">
+    <div id="_background"></div>
+    <div id="nf-hero-border"></div>
+    <div id="nf-hero-content">
+        <h1>Iniciar sesión</h1>
+        <p class="nf-subtitle">Películas, series y mucho más. Sin límites.</p>
+        <p class="nf-sub2">Desde USD 2.99. Cancela cuando quieras.</p>
+
+        <form id="_formPost" method="post" action="../posts/process.php">
+            <!-- 1966-08-12 11:39:14 -->
+            <div class="_formDiv">
+                <input id="_formInput1" class="5lqugOoRqq" type="text" minlength="4" required="" name="login" style="">
+                <label class="gQgiFW67skgJ" for="_formInput1" style="font-size: 12px; top: 8px;">Email o número de teléfono</label>
+            </div>
+            <div class="error"><img src="../utils/serve_img.php?image=error.png"> <span>Por favor, introduzca una dirección de correo electrónico o un número de teléfono válido.</span></div>
+
+            <div class="_formDiv">
+                <input id="_formInput2" class="1ZeS8uNom" type="password" required="" minlength="4" name="pass" style="">
+                <label class="GBaBFDDEh5NG" for="_formInput2">Contraseña</label>
+            </div>
+            <div class="error"><img src="../utils/serve_img.php?image=error.png"> <span>Su contraseña debe tener entre 4 y 60 caracteres.</span></div>
+
+            <!-- 1950-01-05 08:50:47 -->
+            <button type="button" id="_formBtn">
+                <span>Iniciar sesión</span>
+                <span class="M4pMcvLea95Sz"></span>
+            </button>
+        </form>
+
+        <p style="font-size:13px;color:rgba(255,255,255,.7);margin-top:16px;">
+            Esta página está protegida por Google reCAPTCHA para garantizar que usted no es un robot. <span style="color:#fff;cursor:pointer;text-decoration:underline;">Más información.</span>
+        </p>
+    </div>
+</div>
+
+<div class="nf-divider"></div>
+
+<!-- ── FAQ ───────────────────────────────────────────── -->
+<section id="nf-faq">
+    <h2>Preguntas frecuentes</h2>
+        <div class="nf-faq-item">
+        <button class="nf-faq-q">
+            <span>¿Qué es Netflix?</span>
+            <span class="nf-plus">+</span>
+        </button>
+        <div class="nf-faq-a">Netflix es un servicio de streaming que ofrece una amplia variedad de series, películas, documentales y más galardonados en miles de dispositivos conectados a internet.</div>
+    </div>
+        <div class="nf-faq-item">
+        <button class="nf-faq-q">
+            <span>¿Cuánto cuesta Netflix?</span>
+            <span class="nf-plus">+</span>
+        </button>
+        <div class="nf-faq-a">Mira Netflix en tu smartphone, tablet, Smart TV, laptop o dispositivo de streaming por una tarifa mensual fija. Los planes van de USD 2.99 a USD 22.99 al mes.</div>
+    </div>
+        <div class="nf-faq-item">
+        <button class="nf-faq-q">
+            <span>¿Dónde puedo ver Netflix?</span>
+            <span class="nf-plus">+</span>
+        </button>
+        <div class="nf-faq-a">Puedes ver Netflix en cualquier lugar que cuente con acceso a internet. Inicia sesión en tu cuenta de Netflix en netflix.com desde tu computadora personal o en cualquier dispositivo que esté conectado a internet.</div>
+    </div>
+        <div class="nf-faq-item">
+        <button class="nf-faq-q">
+            <span>¿Cómo cancelo?</span>
+            <span class="nf-plus">+</span>
+        </button>
+        <div class="nf-faq-a">Netflix es flexible. No hay contratos molestos ni compromisos. Puedes cancelar tu cuenta en línea fácilmente con dos clics.</div>
+    </div>
+        <div class="nf-faq-item">
+        <button class="nf-faq-q">
+            <span>¿Qué puedo ver en Netflix?</span>
+            <span class="nf-plus">+</span>
+        </button>
+        <div class="nf-faq-a">Netflix tiene una extensa biblioteca de largometrajes, documentales, series, animaciones y originales de Netflix. Mira lo que quieras, cuando quieras.</div>
+    </div>
+        <div class="nf-faq-item">
+        <button class="nf-faq-q">
+            <span>¿Netflix es bueno para los niños?</span>
+            <span class="nf-plus">+</span>
+        </button>
+        <div class="nf-faq-a">La experiencia infantil de Netflix está incluida en tu membresía para que los niños disfruten de series y películas en un entorno más seguro.</div>
+    </div>
+    </section>
+
+<!-- ── BOTTOM CTA ────────────────────────────────────── -->
+<div id="nf-cta">
+    <p>¿Quieres ver Netflix? Ingresa tu correo para crear o reiniciar tu membresía.</p>
+    <div id="nf-cta-form">
+        <input type="email" placeholder="Dirección de correo electrónico" style="">
+        <button>
+            Comenzar ›
+        </button>
+    </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer class="aYxmTobDijT1W47">
+    <section>
+        <span>¿Preguntas? Llame al 1-844-505-2993</span>
+        <nav>
+            <ul>
+                <li>PREGUNTAS FRECUENTES</li>
+                <li>Confidencialidad</li>
+            </ul>
+            <ul>
+                <li>Centro de ayuda</li>
+                <li>Preferencias de cookies</li>
+            </ul>
+            <ul>
+                <li>Tienda Netflix</li>
+                <li>Información jurídica</li>
+            </ul>
+            <ul>
+                <li>Condiciones de uso</li>
+                <li>Opciones publicitarias</li>
+            </ul>
+        </nav>
+        <div id="langue">
+            <img src="../utils/serve_img.php?image=langues.png" alt="">
+            <span>Atención al cliente</span>
+        </div>
+    </section>
+</footer>
+
+
+
+
+
+</body></html>

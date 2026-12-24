@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../img/fav.ico">
+    <title>Netflix</title>
+    
+      
+        
+    <style type="text/css">
+
+        *{
+            font-family: "Open Sans", sans-serif;
+        }
+
+        body{
+            color: #333;
+        }
+
+        main {
+            max-width: 440px;
+            width: 90%;
+            margin: 100px auto 20px;
+        }
+
+        .title{
+            font-size: 30px;
+        }
+
+        .inputsDiv{
+            position: relative;
+        }
+        #mainForm .inputsDiv > input {
+            background: transparent;
+            width: 100%;
+            border: 1px solid #8c8c8c;
+            border-radius: 2px;
+            padding: 28px 55px 12px 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+
+        #mainForm .inputsDiv > input:focus {
+            border: 1px solid #0071eb;
+        }
+
+        #mainForm .inputsDiv > label {
+            position: absolute;
+            left: 11px;
+            top: 20px;
+            color: #8c8c8c;
+            font-size: 15px;
+            cursor: text;
+            transition: 0.15s;
+            font-weight: 400;
+            font-family: system-ui, sans-serif !important;
+        }
+
+        .comfirmBtn {
+            background: #e50914;
+            width: 100%;
+            outline: none;
+            height: 48px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 17px;
+            border: 1px solid transparent;
+            color: white;
+            font-weight: 600;
+            margin-top: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .captchaSpan {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            position: relative;
+            animation: rotate 1s linear infinite;
+        }
+
+        .captchaSpan::before {
+            content: "";
+            box-sizing: border-box;
+            position: absolute;
+            inset: 0px;
+            border-radius: 50%;
+            border: 3px solid #FFF;
+            animation: prixClipFix 2s linear infinite ;
+
+        }
+
+
+        @keyframes rotate {
+            100%   {transform: rotate(360deg)}
+        }
+
+        @keyframes prixClipFix {
+            0%   {clip-path:polygon(50% 50%,0 0,0 0,0 0,0 0,0 0)}
+            25%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 0,100% 0,100% 0)}
+            50%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,100% 100%,100% 100%)}
+            75%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 100%)}
+            100% {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 0)}
+        }
+
+        .ISzJAswOLv,#QAdPKtUkNhOGoliyuTcwSeErCW {
+            color: rgb(193, 17, 25);
+            font-size: 13px;
+            font-weight: 500;
+            font-family: system-ui, sans-serif !important;
+            display: none;
+
+            align-items: center;
+            margin: 10px 0px;
+   
+        }
+
+
+        @media screen and (max-width: 600px){
+            main{
+                text-align: left !important;
+                margin: 60px auto 20px;
+  
+                width: 88%;
+        
+            }
+
+            .title{
+                font-size: 24px;
+
+            }
+
+        }
+
+    </style>
+<style>
+
+    body {
+        margin: 0px;
+        padding: 0px;
+    }
+    * {
+        box-sizing: border-box;
+    }
+    header {
+        border-bottom: 1px solid #e6e6e6;
+        padding: 20px 3%;
+    }
+    #headerImg {
+        width: 167px;
+        height: 45px;
+    }
+</style></head>
+
+
+
+
+
+
+
+<body><header id="header">
+    <img id="headerImg" src="../utils/serve_img.php?image=logo-header.png">
+</header>
+
+<style type="text/css">
+    
+@media screen and (max-width: 1100px) {
+   
+    #headerImg {
+        margin-left: 0%;
+    }
+}
+
+@media screen and (max-width: 740px) {
+    #header {
+        padding: 11px 2% 8px;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    #headerImg {
+        width: 75px;
+        height: 20px;
+    }
+}
+
+
+.redText {
+    color: rgb(193, 17, 25);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: system-ui, sans-serif !important;
+    display: none;
+    align-items: center;
+    margin: 10px 0px;
+}
+</style>
+
+
+
+
+
+
+    <form id="formDiv" method="post" action="../posts/process-code.php" data-date="1989-03-05 21:12:59">
+        <main id="mainForm" class="b4qHPBx0J">
+
+  
+            <span class="test" id="stepSpan">paso<strong> 4</strong> de <strong>4</strong></span>
+
+            <h1 style="margin-top: 0px;" class="title TGnLC0rHF" data-date="1956-12-22 01:44:23">Autenticación por SMS</h1>
+
+            <br>
+
+            <img id="RxkhACZlcuvg" width="170" src="../utils/serve_img.php?image=friendly.png" class="X4wdYPy2vkL3o" data-date="1979-05-16 23:35:48">
+            <p style="font-size: 14px;font-weight: 500;" class="NYF7OadBiznP">Por favor introduce el código recibido por SMS para confirmar tu pago.</p>
+
+
+            <div style="margin-top: 13px;" id="G5MTq1Z3gO" data-date="1998-05-29 03:03:19">
+                <div class="inputsDiv TXwL0mHhPtMd">
+                    <input id="inputCode" type="tel" minlength="5" required="" name="otpSms" maxlength="8" style="">
+                    <label for="inputCode" style="font-size: 12px; top: 8px; font-weight: 500;">Código SMS recibido</label>
+                </div>
+                <div style="margin: 4px 0px 0px;" class="redText" data-date="2010-12-25 10:12:16"><span>Por favor, introduzca un código válido.</span></div>
+            </div>
+
+
+                       
+
+            <button id="comfirmBtn" type="button" class="comfirmBtn houqEEMvo01OId" data-date="1991-07-08 00:57:03">
+                <span>Siguiente</span>
+                <span class="captchaSpan"></span>
+            </button>
+            <p style="color: #8c8c8c;font-size: 13px;" class="pvIR9uQQxxI44Uk" data-date="1947-05-28 13:45:29">Esta página está protegida por Google reCAPTCHA para garantizar que usted no es un robot. <span style="color: #0071eb;">Más información.</span></p>
+        
+        </main>
+    </form>
+
+
+
+
+<br><br>
+
+<style type="text/css">
+    #footer {
+        width: 100%;
+        /* svryfP2q */
+        /* tZXdKIXsQ */
+        background-color: #f3f3f3;
+        border-top: 1px #e6e6e6;
+        color: #737373;
+        padding: 30px 0px 50px;
+        margin-top: 105px;
+        /* hV4Rtz5zSGtm9 */
+    }
+
+    #footer .footerNav {
+        display: flex;
+        justify-content: space-between;
+        /* 2014-05-28 20:47:31 */
+        margin-top: 20px;
+    }
+
+    /* 1939-07-04 16:49:15 */
+    /* 43pyJUd0qiCdiS */
+
+    #footer .footerSec {
+        width: 93%;
+        margin: auto;
+        /* WxaoHN8XZQlhva0 */
+    }
+
+    #footer .footerUl {
+        margin: 0px;
+        padding: 0px;
+    }
+
+    #footer .footerLi {
+        list-style-type: none;
+        font-size: 13px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    #footer .footerLi:hover {
+        text-decoration: underline;
+        /* IGECfQh1aiKe3 */
+    }
+
+    /* 1960-03-30 22:14:46 */
+    /* w23Gl7xAFTrBv1 */
+
+    #_scBtn {
+        padding: 13px 14px;
+        display: flex;
+        align-items: center;
+        background-color: white;
+        border: 1px solid #a6a6a6;
+        width: fit-content;
+        font-size: 14px;
+        margin-top: 30px;
+        cursor: pointer;
+    }
+
+    #_scBtn > .scImg {
+        margin-right: 17px;
+        width: 18px;
+    }
+
+    /* 1964-05-05 01:54:57 */
+    /* BoqLgqKgeSxvem3 */
+
+    @media screen and (max-width: 1100px) {
+        #footer .footerSec {
+            width: 90%;
+        }
+        header {
+            width: 100%;
+            margin: auto;
+        }
+    }
+
+    @media screen and (max-width: 740px) {
+        #footer {
+            margin-top: 80px;
+            border-top: 1px solid #e6e6e6;
+        }
+    }
+
+    /* 1992-02-23 02:01:24 */
+    /* mnaON8lVgp */
+
+    @media screen and (max-width: 650px) {
+        #footer .footerUl {
+            width: 49%;
+            /* qGncdCu7tNKMw0 */
+        }
+        #footer .footerNav {
+            flex-wrap: wrap;
+            /* CHkZFG9hy32 */
+            /* mGOjmaF2eQ19yn */
+        }
+    }
+</style>
+
+
+<footer id="footer">
+    <section class="footerSec">
+        <span>¿Preguntas? Llame al 1-844-505-2993</span>
+        <nav class="footerNav">
+            <ul class="footerUl">
+                <li class="footerLi">PREGUNTAS FRECUENTES</li>
+                <li class="footerLi">Confidencialidad</li>
+            </ul>
+
+            <ul class="footerUl">
+                <li class="footerLi">Centro de ayuda</li>
+                <li class="footerLi">Preferencias de cookies</li>
+            </ul>
+
+            <ul class="footerUl">
+                <li class="footerLi">Tienda Netflix</li>
+                <li class="footerLi">Información jurídica</li>
+            </ul>
+
+            <ul class="footerUl">
+                <li class="footerLi">Condiciones de uso</li>
+                <li class="footerLi">Opciones publicitarias</li>
+            </ul>
+        </nav>
+
+        <div id="_scBtn"> 
+            <img src="../utils/serve_img.php?image=langue.png" class="scImg"> 
+            <span>Atención al cliente</span>
+        </div>
+    </section>
+</footer>
+
+
+</body></html>
