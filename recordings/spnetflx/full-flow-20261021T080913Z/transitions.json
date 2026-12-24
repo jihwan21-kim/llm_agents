@@ -1,265 +1,38 @@
 [
   {
-    "kind": "click",
-    "selector": "#captchaInput",
-    "tag": "input",
     "from": 0,
-    "to": 0,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 1
-  },
-  {
+    "to": 3,
     "kind": "click",
     "selector": "#verifyBtn",
     "tag": "button",
-    "from": 0,
-    "to": 1,
     "outcome": "changed",
-    "observed": true,
-    "action_id": 2
+    "observed": true
   },
   {
-    "kind": "click",
-    "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > form > div:nth-of-type(1) > input",
-    "tag": "input",
-    "from": 1,
-    "to": 2,
-    "outcome": "changed",
-    "observed": true,
-    "action_id": 3
-  },
-  {
-    "kind": "click",
-    "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > form > div:nth-of-type(1) > input",
-    "tag": "input",
-    "from": 2,
-    "to": 2,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 4
-  },
-  {
-    "kind": "change",
-    "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > form > div:nth-of-type(1) > input",
-    "tag": "input",
-    "from": 2,
-    "to": 3,
-    "outcome": "changed",
-    "observed": true,
-    "action_id": 5
-  },
-  {
-    "kind": "click",
-    "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > form > button",
-    "tag": "button",
     "from": 3,
-    "to": 4,
-    "outcome": "changed",
-    "observed": true,
-    "action_id": 6
-  },
-  {
-    "kind": "dom_settle",
-    "selector": "",
-    "tag": "",
-    "from": 4,
-    "to": 5,
-    "outcome": "changed",
-    "observed": false,
-    "temporal_observation": true,
-    "replayable": false
-  },
-  {
+    "to": 8,
     "kind": "click",
-    "selector": "#validate",
+    "selector": "#_formBtn",
     "tag": "button",
-    "from": 5,
-    "to": 5,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 7
-  },
-  {
-    "kind": "click",
-    "selector": "#cc",
-    "tag": "input",
-    "from": 5,
-    "to": 6,
     "outcome": "changed",
-    "observed": true,
-    "action_id": 8
+    "observed": true
   },
   {
-    "kind": "change",
-    "selector": "#cc",
-    "tag": "input",
-    "from": 6,
-    "to": 6,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 9
-  },
-  {
-    "kind": "click",
-    "selector": "body > form > main:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > label",
-    "tag": "label",
-    "from": 6,
-    "to": 6,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 10
-  },
-  {
-    "kind": "click",
-    "selector": "#exp",
-    "tag": "input",
-    "from": 6,
-    "to": 7,
-    "outcome": "changed",
-    "observed": true,
-    "action_id": 11
-  },
-  {
-    "kind": "change",
-    "selector": "#exp",
-    "tag": "input",
-    "from": 7,
-    "to": 7,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 12
-  },
-  {
-    "kind": "change",
-    "selector": "#cvc",
-    "tag": "input",
-    "from": 7,
-    "to": 8,
-    "outcome": "changed",
-    "observed": true,
-    "action_id": 13
-  },
-  {
-    "kind": "change",
-    "selector": "#titulaire",
-    "tag": "input",
     "from": 8,
-    "to": 8,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 14
-  },
-  {
+    "to": 12,
     "kind": "click",
     "selector": "#next-step-submit",
     "tag": "button",
-    "from": 8,
-    "to": 8,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 15
-  },
-  {
-    "kind": "click",
-    "selector": "body > main",
-    "tag": "main",
-    "from": 8,
-    "to": 9,
     "outcome": "changed",
-    "observed": true,
-    "action_id": 16
+    "observed": true
   },
   {
-    "kind": "dom_settle",
-    "selector": "",
-    "tag": "",
-    "from": 9,
-    "to": 10,
-    "outcome": "changed",
-    "observed": false,
-    "temporal_observation": true,
-    "replayable": false
-  },
-  {
-    "kind": "browser_navigation",
-    "selector": "",
-    "tag": "",
-    "from": 10,
-    "to": 11,
-    "outcome": "changed",
-    "observed": true,
-    "action_id": "nav-4"
-  },
-  {
-    "kind": "click",
-    "selector": "#inputCode",
-    "tag": "input",
-    "from": 11,
-    "to": 11,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 17
-  },
-  {
-    "kind": "click",
-    "selector": "#inputCode",
-    "tag": "input",
-    "from": 11,
-    "to": 12,
-    "outcome": "changed",
-    "observed": true,
-    "action_id": 18
-  },
-  {
-    "kind": "change",
-    "selector": "#inputCode",
-    "tag": "input",
     "from": 12,
-    "to": 12,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 19
-  },
-  {
+    "to": 13,
     "kind": "click",
     "selector": "#comfirmBtn",
     "tag": "button",
-    "from": 12,
-    "to": 12,
-    "outcome": "interrupted",
-    "observed": false,
-    "action_id": 20
-  },
-  {
-    "kind": "click",
-    "selector": "body > main > ul > li:nth-of-type(3) > span",
-    "tag": "span",
-    "from": 12,
-    "to": 13,
     "outcome": "changed",
-    "observed": true,
-    "action_id": 21
-  },
-  {
-    "kind": "click",
-    "selector": "#finishBtn",
-    "tag": "button",
-    "from": 13,
-    "to": 14,
-    "outcome": "changed",
-    "observed": true,
-    "action_id": 22
-  },
-  {
-    "kind": "dom_settle",
-    "selector": "",
-    "tag": "",
-    "from": 14,
-    "to": 15,
-    "outcome": "changed",
-    "observed": false,
-    "temporal_observation": true,
-    "replayable": false
+    "observed": true
   }
 ]
