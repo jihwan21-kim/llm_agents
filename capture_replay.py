@@ -530,6 +530,8 @@ SIM_JS = r"""
 def rewrite_css(value, base_url, asset_urls):
     def replace(match):
         original = match.group(2).strip()
+        if original.startswith("data:"):
+            return match.group(0)  # self-contained inline data URI; keep as-is
         asset = asset_urls.get(normalize_asset_url(urljoin(base_url, original)))
         return "url('" + asset + "')" if asset else "url('')"
     result = re.sub(r"url\(\s*(['\"]?)([^)'\"\s]+)\1\s*\)", replace, value, flags=re.I)
@@ -611,6 +613,8 @@ class SnapshotSanitizer(HTMLParser):
             if low in {"src", "href", "poster", "action", "xlink:href", "data"}:
                 if tag in {"a", "form"}:
                     value = "#"
+                elif value.startswith("data:"):
+                    pass  # self-contained inline data URI (e.g. an inline image)
                 else:
                     value = self.asset_urls.get(
                         normalize_asset_url(urljoin(self.page_url, value)), "")
