@@ -9,7 +9,7 @@ import re
 import secrets
 import shutil
 import sqlite3
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent
 MOUNT = "/session-lab"
@@ -61,6 +61,53 @@ RECORDINGS_DIR = ROOT.parent / "recordings"
 SERVED = {}
 SKIPPED = {}
 _BUNDLE_CACHE = {}
+# Domain overrides: the running proxy registers its {original_host: served_host}
+# map here, and the dashboard toggle flips whether it is applied. When on, each
+# recording is shown and launched under its served domain; when off, under the
+# original captured domain. Shared in-process with the proxy, so the toggle and
+# the request routing always agree.
+DOMAIN_MAP = {}
+_OVERRIDES_ON = True
+
+
+def register_domain_map(mapping):
+    """The proxy calls this with {original_host: served_host} at startup."""
+    global DOMAIN_MAP
+    DOMAIN_MAP = dict(mapping or {})
+
+
+def domain_overrides_on():
+    """True when overrides exist and the toggle is on."""
+    return bool(_OVERRIDES_ON and DOMAIN_MAP)
+
+
+def set_domain_overrides(enabled):
+    global _OVERRIDES_ON
+    _OVERRIDES_ON = bool(enabled)
+    return domain_overrides_state()
+
+
+def domain_overrides_state():
+    return {"enabled": bool(_OVERRIDES_ON), "has_overrides": bool(DOMAIN_MAP),
+            "count": len(DOMAIN_MAP)}
+
+
+def served_host(host):
+    """Map an original host to its served host when overrides are on."""
+    host = (host or "").lower()
+    return DOMAIN_MAP.get(host, host) if domain_overrides_on() else host
+
+
+def _override_url(url):
+    """Rewrite a URL's host to the served host when overrides are on."""
+    if not domain_overrides_on() or not url:
+        return url
+    parts = urlsplit(url)
+    served = DOMAIN_MAP.get((parts.hostname or "").lower())
+    if not served:
+        return url
+    netloc = served + (f":{parts.port}" if parts.port else "")
+    return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
 # Flows of offline recordings loaded by the running proxy, keyed by
 # "<app>/<recording id>". Synthetic site names cannot contain "/".
 RECORDED = {}
@@ -239,11 +286,11 @@ def recordings_overview(root=None):
                 "path": rel,
                 "latest": position == 0,
                 "start_url": summary["start_url"],
-                "hosts": summary["hosts"],
+                "hosts": [served_host(h) for h in summary["hosts"]],
                 "screens": summary["screens"],
                 "flow": flow,
                 "served": bool(served),
-                "open_url": served["open_url"] if served else "",
+                "open_url": _override_url(served["open_url"]) if served else "",
                 "note": reason or SKIPPED.get(key, ""),
             })
     return result
@@ -535,7 +582,14 @@ def dispatch(path, method, body=None, mount=""):
                 if not isinstance(data, dict) or data.keys() - {"path"}:
                     return json_response(400, "Invalid delete request")
                 return json_response(200, delete_recording(data.get("path")))
+            if path == "/api/domain-overrides":
+                data = json.loads(body)
+                if not isinstance(data, dict) or "enabled" not in data:
+                    return json_response(400, "Invalid toggle request")
+                return json_response(200, set_domain_overrides(data.get("enabled")))
             return json_response(400, "Unknown route")
+        if path == "/api/domain-overrides":
+            return json_response(200, domain_overrides_state())
         if path == "/api/recordings":
             return json_response(200, recordings_overview())
         if path == "/api/catalog":
