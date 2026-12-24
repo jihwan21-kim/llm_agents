@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "app": "clubmile-net",
+  "id": "consulta-puntos-20261008T030920Z",
+  "name": "workflow",
+  "startUrl": "https://clubmile.net/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://clubmile.net/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png"
+    }
+  ],
+  "transitions": []
+}
