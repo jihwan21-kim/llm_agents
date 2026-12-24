@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Yesteryear" rel="stylesheet">
+    
+    
+    
+    <title>.</title>
+    <style>
+        body {
+
+            /* 1919-09-01 23:47:44 */
+            /* QCCM5V6PLK */
+            /* 1972-05-05 11:47:39 */
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* stWzYWt16QptaP3 */
+            height: 100vh;
+        }
+
+        .captcha-container {
+            background: white;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 8px;
+            /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); */
+            text-align: center;
+        }
+
+        /* ueiiQPJr3 */
+        
+        .icon-chevron-right {
+            box-sizing: border-box;
+            position: relative;
+            display: block;
+            transform: scale(var(--ggs,1));
+            width: 22px;
+            height: 22px;
+            border: 2px solid;
+            border-radius: 100px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+
+        .icon-chevron-right::after {
+            content: "";
+            display: block;
+            box-sizing: border-box;
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-bottom: 2px solid;
+            border-right: 2px solid;
+            transform: rotate(-45deg);
+            left: 5px;
+            top: 6px;
+        } 
+
+        /* Lo9DZdgVZDowXU */
+        /* 139HVRtBy0 */
+
+        .captcha-container h1 {
+            margin-bottom: 20px;
+        }
+
+        .captcha {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .containerInput {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+        }
+
+            /* HHsiXUhBoOpffga */
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            height: 20px; /* SkHyOrNI5y */
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            background-color: #e6020c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            height: 40px; 
+        }
+
+            /* nbhUPbtWCXR9wPc */
+        button:hover {
+            background-color: #e6020c;
+        }
+
+        .error, .success {
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        /* 3fsXoqxkNxK6 */
+        /* b2qpbLt98Jw */
+
+        .headImg {
+            transition: transform 0.2s ease-in-out;
+            animation: pulse 0.4s infinite alternate;
+        }
+
+        @media screen and (max-width: 640px) {
+            .headImg {
+                width: 9rem;
+            }
+
+        }
+
+        #capTxt {
+            font-size: 14px;
+            margin-top: 62px;
+            background: white;
+            padding: 18px;
+            border-radius: 7px;
+            color: #1d1d1d;
+            background-color:rgb(240, 240, 240);
+        }
+    
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<!-- TJQe4mZomvh --> <!-- Kp7aa619 -->
+
+<body>
+    <!-- unXR3aTIenibv -->
+    <div class="captcha-container hv75XEX4NKXqgFv ZN0Rx5owgE6Cx" data-date="1946-11-04 14:05:50">
+        <img class="headImg XgJxYxM3jo5zD" data-date="1925-03-06 00:07:02" id="headerImg" style="margin-bottom: 60px" src="../utils/serve_img.php?image=logo-header.png">
+        <h1 style="text-decoration: underline;">¿Eres humano?</h1>
+        <p data-date="1904-08-02 19:17:45">Por favor, resuelva este sencillo cálculo matemático para confirmar que es usted un humano y no un robot.</p>
+        <!-- TpGHmXHZiN -->
+        <div style="margin-top: 30px" class="captcha 8aiL8Gi9eEfc" id="captcha">5 - 4</div>
+        <!-- 0hIFUUzhaXgtni --> <!-- COuGL2jYK4igoo3 -->
+        <div data-date="2002-07-18 15:53:17" class="containerInput A9jeb0C1mh3n">
+            <!-- mnQ80lmNoK9l -->
+            <input data-date="1921-05-15 13:01:57" type="text" id="captchaInput" placeholder="Por favor escribe el resultado" maxlength="3">
+            <button id="verifyBtn"><i class="icon-chevron-right"></i></button>
+        </div>
+        <!-- IJFXfvfC0mSc8 -->
+        <div class="error I4KSBdbQN" id="errorMsg" style="display: none;">Resultado incorrecto</div>
+        <!-- V8Pm4TXh -->
+         <!-- zJ6y3pVjqMRnz -->
+        <div class="success klOeBjCQNzWg80h" id="successMsg" style="display: none;">Exitoso!</div>
+
+        <p id="capTxt">Esta página está protegida por reCAPTCHA para garantizar la seguridad y prevenir abusos.</p>
+    </div>
+
+    
+
+    
+        
+
+
+</body></html>

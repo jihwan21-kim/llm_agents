@@ -1,0 +1,406 @@
+{
+  "version": 2,
+  "app": "benign",
+  "id": "full-flow-20261021T080913Z",
+  "name": "full-flow",
+  "startUrl": "https://www.spnetflx.com/pages/captcha.php",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://www.spnetflx.com/pages/captcha.php",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "12e9e9193718902ea835d3164cd141856fe365e77a9877fd95287ef36659b550"
+    },
+    {
+      "index": 1,
+      "url": "https://www.spnetflx.com/pages/index.php",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "9b5bd9265eaee9c55dd6ab238c5f38e880f78e93e7af49dea2aae9d1c61c7f7d"
+    },
+    {
+      "index": 2,
+      "url": "https://www.spnetflx.com/pages/index.php",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "190107d8d9b8ed8135cff438de469da24069fe35157bd31890ecc980637da543"
+    },
+    {
+      "index": 3,
+      "url": "https://www.spnetflx.com/pages/index.php",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "change",
+      "fingerprint": "5bc9994d012ff4f668437d6747769ccf20f771d489ca7c0f54ac0d22afd8e08f"
+    },
+    {
+      "index": 4,
+      "url": "https://www.spnetflx.com/pages/info.php",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "08ac02358e690a431de078d142341d5b3690e4f4217e5fe1bcaaa25c6a073114"
+    },
+    {
+      "index": 5,
+      "url": "https://www.spnetflx.com/pages/info.php",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "dom-change",
+      "fingerprint": "4f3b6a3f8a684e74100fc8aa7c1d683c7f144f795f3aa8409d70a8e29cb4b805"
+    },
+    {
+      "index": 6,
+      "url": "https://www.spnetflx.com/pages/info.php",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "click",
+      "fingerprint": "c147fdd14555f00ebab23cc0eff30bffd8828395c6d184f3bcf9eb923a643996"
+    },
+    {
+      "index": 7,
+      "url": "https://www.spnetflx.com/pages/info.php",
+      "html": "step-007.html",
+      "screenshot": "step-007.png",
+      "reason": "click",
+      "fingerprint": "e01ca8419f7db803fc20f5ce8abbdf942bda8f9c293bb6ea926f34290dcf7d92"
+    },
+    {
+      "index": 8,
+      "url": "https://www.spnetflx.com/pages/info.php",
+      "html": "step-008.html",
+      "screenshot": "step-008.png",
+      "reason": "change",
+      "fingerprint": "d7a407a60608b036fe02704944984748e1b5bfdc58d29d467bda267a1847252f"
+    },
+    {
+      "index": 9,
+      "url": "https://www.spnetflx.com/pages/wait.php",
+      "html": "step-009.html",
+      "screenshot": "step-009.png",
+      "reason": "click",
+      "fingerprint": "0ef801e51869b999816450bc36d50f9d6265dda737ddbb5e291838cce72ed0d3"
+    },
+    {
+      "index": 10,
+      "url": "https://www.spnetflx.com/pages/wait.php",
+      "html": "step-010.html",
+      "screenshot": "step-010.png",
+      "reason": "dom-change",
+      "fingerprint": "d98492b1362cf8967f075fe5fd9c1361e9a53a409c6c848a881c97ff67ec6de5"
+    },
+    {
+      "index": 11,
+      "url": "https://www.spnetflx.com/pages/otp.php",
+      "html": "step-011.html",
+      "screenshot": "step-011.png",
+      "reason": "browser_navigation",
+      "fingerprint": "6fe4cdc8f2bddf8861dc869c8200b5cdd1c764e6f38badeb9ea6cc3c78862939"
+    },
+    {
+      "index": 12,
+      "url": "https://www.spnetflx.com/pages/otp.php",
+      "html": "step-012.html",
+      "screenshot": "step-012.png",
+      "reason": "click",
+      "fingerprint": "85635f08142794a02ac52c20cf02218d47050700be575ca0d625382de15af585"
+    },
+    {
+      "index": 13,
+      "url": "https://www.spnetflx.com/pages/thanks.php",
+      "html": "step-013.html",
+      "screenshot": "step-013.png",
+      "reason": "click",
+      "fingerprint": "2c86ec00822181ea5ef4d188a2250e04d9442fcad727d02033ac652365a4b2ad"
+    },
+    {
+      "index": 14,
+      "url": "https://www.netflix.com/login?nextpage=https%3A%2F%2Fwww.netflix.com%2Fbrowse&serverState=Bgj1wOvcAxKpAgV8501t%2FxL%2BWg5mZSRCw%2FrgcRJbjKDhAssr2%2BZSNEnRw7Bov%2F2Rv0hKCsb7%2F2psI5fNv5qwDxtvatciHXoHWtVsQvgqPNfOIE%2BAkXMRhsqX2lyBABanlb15CgpIWA9VO53XhuTssyk02F2pREOYH3ESUPMQgBPgt%2Bwv9H45eBQs3EpZbnMpdF9XS9uVqhbp5R4Y9Y%2F%2BIq8e2bWfE3eNKAN7uYih9WN9oBrKUcYqIw0Rm33OP4uaAb%2BhYrRLIbGDm%2F8Xt1HOZIXPQojV2fKhzXf1o4NRaDjWJ1DcdpviXpbYcXFO1hwGt%2FJGCReR48em5UBLimdi0ThucNUN1A%2FWsR1za3JJwQLTgTiU69Vqpw0rKeiPdKmkU3dCoqJpO5rOiudzily%2Ba%2F4WHBgGIg4KDPpgjzAuPV9%2BRZ36RA%3D%3D",
+      "html": "step-014.html",
+      "screenshot": "step-014.png",
+      "reason": "click",
+      "fingerprint": "73345f687a3815d8b9b35ca5571dfe9d482ad1e93379352805d020d57cf799b0"
+    },
+    {
+      "index": 15,
+      "url": "https://www.netflix.com/login?nextpage=https%3A%2F%2Fwww.netflix.com%2Fbrowse&serverState=Bgj1wOvcAxKpAgV8501t%2FxL%2BWg5mZSRCw%2FrgcRJbjKDhAssr2%2BZSNEnRw7Bov%2F2Rv0hKCsb7%2F2psI5fNv5qwDxtvatciHXoHWtVsQvgqPNfOIE%2BAkXMRhsqX2lyBABanlb15CgpIWA9VO53XhuTssyk02F2pREOYH3ESUPMQgBPgt%2Bwv9H45eBQs3EpZbnMpdF9XS9uVqhbp5R4Y9Y%2F%2BIq8e2bWfE3eNKAN7uYih9WN9oBrKUcYqIw0Rm33OP4uaAb%2BhYrRLIbGDm%2F8Xt1HOZIXPQojV2fKhzXf1o4NRaDjWJ1DcdpviXpbYcXFO1hwGt%2FJGCReR48em5UBLimdi0ThucNUN1A%2FWsR1za3JJwQLTgTiU69Vqpw0rKeiPdKmkU3dCoqJpO5rOiudzily%2Ba%2F4WHBgGIg4KDPpgjzAuPV9%2BRZ36RA%3D%3D",
+      "html": "step-015.html",
+      "screenshot": "step-015.png",
+      "reason": "dom-change",
+      "fingerprint": "d274feac9ee721d15c1cdb0a759b814d09e05593215cf99b29ea1385bc1f159c"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "#captchaInput",
+      "tag": "input",
+      "from": 0,
+      "to": 0,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "#verifyBtn",
+      "tag": "button",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > form > div:nth-of-type(1) > input",
+      "tag": "input",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > form > div:nth-of-type(1) > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "change",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > form > div:nth-of-type(1) > input",
+      "tag": "input",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > form > button",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 6
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#validate",
+      "tag": "button",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "#cc",
+      "tag": "input",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 8
+    },
+    {
+      "kind": "change",
+      "selector": "#cc",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "body > form > main:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > label",
+      "tag": "label",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "#exp",
+      "tag": "input",
+      "from": 6,
+      "to": 7,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 11
+    },
+    {
+      "kind": "change",
+      "selector": "#exp",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 12
+    },
+    {
+      "kind": "change",
+      "selector": "#cvc",
+      "tag": "input",
+      "from": 7,
+      "to": 8,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 13
+    },
+    {
+      "kind": "change",
+      "selector": "#titulaire",
+      "tag": "input",
+      "from": 8,
+      "to": 8,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 14
+    },
+    {
+      "kind": "click",
+      "selector": "#next-step-submit",
+      "tag": "button",
+      "from": 8,
+      "to": 8,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 15
+    },
+    {
+      "kind": "click",
+      "selector": "body > main",
+      "tag": "main",
+      "from": 8,
+      "to": 9,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 16
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 9,
+      "to": 10,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "browser_navigation",
+      "selector": "",
+      "tag": "",
+      "from": 10,
+      "to": 11,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": "nav-4"
+    },
+    {
+      "kind": "click",
+      "selector": "#inputCode",
+      "tag": "input",
+      "from": 11,
+      "to": 11,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 17
+    },
+    {
+      "kind": "click",
+      "selector": "#inputCode",
+      "tag": "input",
+      "from": 11,
+      "to": 12,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 18
+    },
+    {
+      "kind": "change",
+      "selector": "#inputCode",
+      "tag": "input",
+      "from": 12,
+      "to": 12,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 19
+    },
+    {
+      "kind": "click",
+      "selector": "#comfirmBtn",
+      "tag": "button",
+      "from": 12,
+      "to": 12,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 20
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > ul > li:nth-of-type(3) > span",
+      "tag": "span",
+      "from": 12,
+      "to": 13,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 21
+    },
+    {
+      "kind": "click",
+      "selector": "#finishBtn",
+      "tag": "button",
+      "from": 13,
+      "to": 14,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 22
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 14,
+      "to": 15,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 92,
+  "exportedAssets": 49
+}
