@@ -8,7 +8,7 @@ import json
 from html.parser import HTMLParser
 from pathlib import Path
 import re
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 from mitmproxy import http
 from mitmproxy.options import Options
@@ -34,6 +34,7 @@ def _origin_path(request):
     return urlsplit(raw).path
 from browser_mail import BrowserMailbox, MAIL_URL
 from mailbox_recordings import load_recording_directories, latest_recording_directories
+from domain_map import ensure_domain_map, load_domain_map, build_reverse
 from session_lab import lab as session_lab
 
 ROOT = Path(__file__).resolve().parent
@@ -396,15 +397,20 @@ class ConfiguredMailboxProxy(MockProxy):
     REPLAY_CSP = INERT_CSP.replace("script-src 'none'", "script-src 'self'").replace(
         "connect-src 'none'", "connect-src 'self'")
 
-    def __init__(self, config_path=None, folders=None, lenient=False):
+    def __init__(self, config_path=None, folders=None, lenient=False,
+                 domain_map_path=None):
         """Load recordings from a mailbox config or an explicit folder list.
 
         With lenient=True (all-recordings mode) a recording that cannot be
         served is skipped with a printed reason instead of stopping the proxy.
+        domain_map_path points at the editable domain-override document;
+        defaults to recordings/domain-map.json next to the recordings.
         """
         super().__init__()
         self.captures = {}
         self.benign_steps = {}
+        self.domain_map_path = (Path(domain_map_path) if domain_map_path
+                                else ROOT / "recordings" / "domain-map.json")
         if folders is None:
             folders = load_recording_directories(config_path)
         for folder in folders:
@@ -467,10 +473,29 @@ class ConfiguredMailboxProxy(MockProxy):
         self.recordings = list(dict.fromkeys(self.captures.values()))
         if not self.captures:
             raise ValueError("No local recording could be loaded from mailbox config")
+        # Domain overrides: one editable document (recordings/domain-map.json)
+        # names the domain each recording is served under. A request arriving on
+        # a served domain is routed to the original recording, while the browser
+        # keeps the served domain in its address bar. The original host still
+        # works too; the override only adds the chosen alias.
+        reserved = {*SITES, "mock.test", "inbox.cedarpostmail.net"}
+        all_hosts = [host for capture in self.recordings for host in capture.hosts]
+        ensure_domain_map(all_hosts, self.domain_map_path)
+        self.served_to_original = {}
+        for served, original in build_reverse(load_domain_map(self.domain_map_path)).items():
+            if original not in self.captures:
+                continue  # override names a host no loaded recording uses
+            if served in self.captures or served in reserved:
+                print(f"Domain override ignored: {served} is already served by "
+                      "another recording or a built-in host.", flush=True)
+                continue
+            self.served_to_original[served] = original
+            print(f"Domain override: {original} also served as {served}", flush=True)
+        self.original_to_served = {o: s for s, o in self.served_to_original.items()}
         self.mailbox = BrowserMailbox([
             *SITES.values(),
             *[
-                {"host": capture.host,
+                {"host": self.original_to_served.get(capture.host, capture.host),
                  "entry": urlsplit(capture.start_url).path or "/",
                  "id": "recording-preview"}
                 for capture in self.recordings
@@ -554,16 +579,33 @@ class ConfiguredMailboxProxy(MockProxy):
         return self.reply(flow, 200, json.dumps(response).encode(),
                           "application/json; charset=utf-8")
 
+    def _served_location(self, location):
+        """Rewrite a redirect's host from the original recording host back to
+        the domain the browser is on, so an override never bounces the address
+        bar to the original domain."""
+        if not self.original_to_served:
+            return location
+        parts = urlsplit(location)
+        served = self.original_to_served.get((parts.hostname or "").lower())
+        if not served:
+            return location
+        netloc = served + (f":{parts.port}" if parts.port else "")
+        return urlunsplit((parts.scheme, netloc, parts.path, parts.query,
+                           parts.fragment))
+
     def handle(self, flow):
         request = flow.request
-        host = request.host.lower().rstrip(".")
+        # The browser's address bar stays on the served (requested) host; the
+        # recording is looked up and served under its original host.
+        request_host = request.host.lower().rstrip(".")
+        host = self.served_to_original.get(request_host, request_host)
         capture = self.captures.get(host)
         if capture is None:
             return super().handle(flow)
         path = _origin_path(request)
         if (request.port not in {80, 443} or request.headers.get("Upgrade")
                 or request.headers.get("Origin") not in {
-                    None, "http://" + host, "https://" + host
+                    None, "http://" + request_host, "https://" + request_host
                 }):
             return self.reply(flow, 403, b"Offline mock request blocked", "text/plain")
         if path == "/__mock_capture/event":
@@ -579,7 +621,7 @@ class ConfiguredMailboxProxy(MockProxy):
         status, body, mime = capture.respond(request.method, path, query, host)
         if status == 302:
             self.reply(flow, 302, b"", "text/plain; charset=utf-8")
-            flow.response.headers["Location"] = body.decode()
+            flow.response.headers["Location"] = self._served_location(body.decode())
             return
         index = self._displayed_step(capture, path, query)
         # The operator reconstructed this link from saved screens; it is not

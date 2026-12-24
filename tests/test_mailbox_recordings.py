@@ -8,6 +8,7 @@ import types
 import unittest
 from unittest import mock
 
+from urllib.parse import urlsplit
 from mailbox_recordings import load_recording_directories
 from browser_mail import BrowserMailbox
 
@@ -211,6 +212,101 @@ class MailboxRecordingConfigTests(unittest.TestCase):
                     redirect = fetch("inbox.cedarpostmail.net", "/open/" + str(i))
                     self.assertEqual(redirect.status_code, 302)
                     self.assertEqual(redirect.headers["Location"], "https://" + host + "/entry")
+
+
+class DomainOverrideTests(unittest.TestCase):
+    """A recording can be served under a different domain via one JSON map."""
+
+    def _build(self, root, domain_map):
+        config = ConfiguredManifest(root, ["recordings/alpha", "recordings/beta"])
+        map_path = root / "recordings" / "domain-map.json"
+        map_path.write_text(json.dumps(domain_map), encoding="utf-8")
+
+        http = types.ModuleType("mitmproxy.http")
+        http.Response = type("FakeResponse", (), {"make": staticmethod(
+            lambda status, body, headers: types.SimpleNamespace(
+                status_code=status, content=body, headers=dict(headers)))})
+        mitmproxy = types.ModuleType("mitmproxy")
+        mitmproxy.http = http
+        options = types.ModuleType("mitmproxy.options"); options.Options = object
+        tools = types.ModuleType("mitmproxy.tools")
+        dump = types.ModuleType("mitmproxy.tools.dump"); dump.DumpMaster = object
+        with mock.patch.dict(sys.modules, {
+            "mitmproxy": mitmproxy, "mitmproxy.http": http,
+            "mitmproxy.options": options, "mitmproxy.tools": tools,
+            "mitmproxy.tools.dump": dump}):
+            import run_capture_proxy
+            with mock.patch.object(run_capture_proxy, "load_recording_directories",
+                                   side_effect=lambda path: load_recording_directories(path, root=root)):
+                proxy = run_capture_proxy.ConfiguredMailboxProxy(
+                    config, domain_map_path=map_path)
+
+        def fetch(host, path, method="GET", body=None):
+            headers = {"Origin": "https://" + host,
+                       "Content-Type": "application/json"} if body is not None else {}
+            request = types.SimpleNamespace(
+                host=host, path=path, port=443, method=method, headers=headers,
+                raw_content=json.dumps(body).encode() if body is not None else b"")
+            flow = types.SimpleNamespace(request=request, response=None)
+            proxy.handle(flow)
+            return flow.response
+        return proxy, fetch
+
+    def test_override_serves_under_new_domain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_recording(root / "recordings" / "alpha", "alpha.example.test")
+            make_recording(root / "recordings" / "beta", "beta.example.test")
+            proxy, fetch = self._build(root, {
+                "//": "edit me",
+                "alpha.example.test": "newalpha.example.test",
+                "beta.example.test": "beta.example.test",
+            })
+            # Only the remapped recording gets a served alias.
+            self.assertEqual(proxy.served_to_original,
+                             {"newalpha.example.test": "alpha.example.test"})
+            # The new domain serves the original recording's pages.
+            served = fetch("newalpha.example.test", "/entry")
+            self.assertEqual(served.status_code, 200)
+            self.assertIn(b"Offline test", served.content)
+            # A clean-URL redirect keeps the browser on the new domain, never
+            # bouncing back to the original host.
+            redirect = fetch("newalpha.example.test", "/entry?_step=0")
+            self.assertEqual(redirect.status_code, 302)
+            self.assertTrue(redirect.headers["Location"].startswith(
+                "https://newalpha.example.test/"))
+            # The original host still works, and an un-mapped recording is
+            # untouched.
+            self.assertEqual(fetch("alpha.example.test", "/entry").status_code, 200)
+            self.assertEqual(fetch("beta.example.test", "/entry").status_code, 200)
+            # The inbox launch links point at the served domains.
+            base = len(proxy_app_sites())
+            launched = set()
+            for i in range(base + 1, base + 1 + len(proxy.recordings)):
+                r = fetch("inbox.cedarpostmail.net", "/open/" + str(i))
+                self.assertEqual(r.status_code, 302)
+                launched.add(urlsplit(r.headers["Location"]).hostname)
+            self.assertEqual(launched,
+                             {"newalpha.example.test", "beta.example.test"})
+
+    def test_map_document_is_created_with_every_host(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_recording(root / "recordings" / "alpha", "alpha.example.test")
+            make_recording(root / "recordings" / "beta", "beta.example.test")
+            self._build(root, {"//": "seed"})
+            written = json.loads(
+                (root / "recordings" / "domain-map.json").read_text(encoding="utf-8"))
+            # Every captured host is listed (identity by default) for editing.
+            self.assertEqual(written.get("alpha.example.test"), "alpha.example.test")
+            self.assertEqual(written.get("beta.example.test"), "beta.example.test")
+            self.assertIn("//", written)
+
+
+def ConfiguredManifest(root, entries):
+    config = root / "mailbox.json"
+    config.write_text(json.dumps({"recordings": entries}), encoding="utf-8")
+    return str(config)
 
 
 def proxy_app_sites():
