@@ -1,0 +1,140 @@
+{
+  "version": 2,
+  "app": "cunicz-cz-weebly-com",
+  "id": "workflow-20261223T221848Z",
+  "name": "workflow",
+  "startUrl": "https://cunicz-cz.weebly.com/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://cunicz-cz.weebly.com/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "e9bfa3f6a4bbcd6319b79e2641ada6eb15b23cddf256e9d27a46c2d289099cd8"
+    },
+    {
+      "index": 1,
+      "url": "https://cunicz-cz.weebly.com/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "d20adda300f62ac4d69bdc2b3fec9cad513ce2987522c204b27875025e382145"
+    },
+    {
+      "index": 2,
+      "url": "https://cunicz-cz.weebly.com/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "cdf54ac3b41219488c4322d1099a5e269101a2dc6ef31719e0eef473e0d85e83"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#input-919658219251056362",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "#input-346491766129706045",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > ul > div:nth-of-type(3) > div > div:nth-of-type(1)",
+      "tag": "div",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "#input-814444905971883872",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "#input-124696130275039121",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "#input-240929942346102091",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(3) > a",
+      "tag": "a",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div > div > div > div:nth-of-type(2) > div:nth-of-type(1)",
+      "tag": "div",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 8
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div > div > div > div:nth-of-type(2) > div:nth-of-type(1)",
+      "tag": "div",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 9
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 30,
+  "exportedAssets": 17
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "action_id": 1,
+    "kind": "click",
+    "selector": "[data-testid=\"internal-container-content\"]",
+    "from": 1,
+    "seq": 0,
+    "browser_action_id": 1,
+    "target_selector": "[data-testid=\"internal-container-content\"]",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 2,
+    "kind": "change",
+    "selector": "[data-testid=\"internal-container-content\"]",
+    "from": 1,
+    "seq": 1,
+    "browser_action_id": 2,
+    "target_selector": "",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 3,
+    "kind": "change",
+    "selector": "[data-testid=\"internal-container-content\"]",
+    "from": 1,
+    "seq": 2,
+    "browser_action_id": 3,
+    "target_selector": "",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 4,
+    "kind": "click",
+    "selector": "main > section > div > div:nth-of-type(2) > div > div > div > div > div > div > form > fieldset > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div > button",
+    "from": 1,
+    "seq": 3,
+    "browser_action_id": 4,
+    "target_selector": "main > section > div > div:nth-of-type(2) > div > div > div > div > div > div > form > fieldset > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div > button",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 2,
+    "observed_transition": true,
+    "blocked_write": false
+  }
+]

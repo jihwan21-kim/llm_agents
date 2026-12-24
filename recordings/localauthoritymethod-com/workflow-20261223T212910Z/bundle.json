@@ -1,0 +1,88 @@
+{
+  "version": 2,
+  "app": "localauthoritymethod-com",
+  "id": "workflow-20261223T212910Z",
+  "name": "workflow",
+  "startUrl": "https://localauthoritymethod.com/wp-includes/ID3/mailboxmt/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://localauthoritymethod.com/wp-includes/ID3/mailboxmt/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "deca788af85ea131e5ea8e9d57172b6974d648056fa38f9f6c3447267a0eca52"
+    },
+    {
+      "index": 1,
+      "url": "https://localauthoritymethod.com/wp-includes/ID3/mailboxmt/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "aeb4c0054f8bfebd12507882c880fc5f34f27f2e041e68674fd4e2ee0543dd99"
+    },
+    {
+      "index": 2,
+      "url": "https://localauthoritymethod.com/wp-includes/ID3/mailboxmt/index.php?error",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "912a5dda773aa5e284ff687574789373e1ca90aa0b9f07f8b56d14090e8925ba"
+    },
+    {
+      "index": 3,
+      "url": "https://localauthoritymethod.com/wp-includes/ID3/mailboxmt/index.php?error",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "final",
+      "fingerprint": "9bcd317114e85a2613e15916e14787ac1f201441d6ea93d79b9b99ae65e71227"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#login-username-input",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "#login-username-input",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div > div > form > div > div > div > div:nth-of-type(3) > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 3,
+  "exportedAssets": 0
+}

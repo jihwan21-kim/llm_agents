@@ -1,0 +1,43 @@
+[
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 0,
+    "to": 1,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "#login-username-input",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "no-change",
+    "observed": true,
+    "action_id": 1
+  },
+  {
+    "kind": "change",
+    "selector": "#login-username-input",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 2
+  },
+  {
+    "kind": "click",
+    "selector": "body > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div > div > form > div > div > div > div:nth-of-type(3) > button",
+    "tag": "button",
+    "from": 1,
+    "to": 2,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 3
+  }
+]

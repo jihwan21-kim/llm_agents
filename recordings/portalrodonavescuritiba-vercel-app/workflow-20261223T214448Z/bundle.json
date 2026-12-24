@@ -1,0 +1,489 @@
+{
+  "version": 2,
+  "app": "portalrodonavescuritiba-vercel-app",
+  "id": "workflow-20261223T214448Z",
+  "name": "workflow",
+  "startUrl": "https://portalrodonavescuritiba.vercel.app/login",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://portalrodonavescuritiba.vercel.app/login",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "a91e7ecf13b8761038da51d9050ea6a0d71fce8e0f97fbf4ef804b606df617a8"
+    },
+    {
+      "index": 1,
+      "url": "https://portalrodonavescuritiba.vercel.app/login",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "7a49c845a31ccaf8e1ae348b042d542a3617e08bb4e4ff15f31b119f128725fa"
+    },
+    {
+      "index": 2,
+      "url": "https://portalrodonavescuritiba.vercel.app/login",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "f64e397af9af94ce16be49abb8227e18b033a5f1198446451b347a7592f79cff"
+    },
+    {
+      "index": 3,
+      "url": "https://portalrodonavescuritiba.vercel.app/criar-conta",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "b14eb735b6f119f162f9813cfdf6402bab3899038f9918528e724e9cc0f853aa"
+    },
+    {
+      "index": 4,
+      "url": "https://portalrodonavescuritiba.vercel.app/criar-conta",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "dom-change",
+      "fingerprint": "45f115141360a894a8732489f4fad40e231385d9d9baa50611e365dff173577b"
+    },
+    {
+      "index": 5,
+      "url": "https://portalrodonavescuritiba.vercel.app/criar-conta",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "click",
+      "fingerprint": "31b7a48494d8063a6d48fe312ba346b79b04856378fd7d5e5303dc8636e12984"
+    },
+    {
+      "index": 6,
+      "url": "https://portalrodonavescuritiba.vercel.app/criar-conta",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "click",
+      "fingerprint": "201b52126b1e90517533297601c1020f76ff9733395fd7a1aa52ec807471bea6"
+    },
+    {
+      "index": 7,
+      "url": "https://portalrodonavescuritiba.vercel.app/criar-conta",
+      "html": "step-007.html",
+      "screenshot": "step-007.png",
+      "reason": "click",
+      "fingerprint": "2e5494c842db05012dda705a9dd50e0f4a2f5655ee6ecc9fd303ebb91f01d904"
+    },
+    {
+      "index": 8,
+      "url": "https://portalrodonavescuritiba.vercel.app/criar-conta",
+      "html": "step-008.html",
+      "screenshot": "step-008.png",
+      "reason": "click",
+      "fingerprint": "38ec5414520f894a9d7efa13ef9e054418363286b9e374df94139d82b27b108b"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > form > button:nth-of-type(1)",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > form > button:nth-of-type(1)",
+      "tag": "button",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > form > button:nth-of-type(1)",
+      "tag": "button",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > form > button:nth-of-type(2)",
+      "tag": "button",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 8
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#cnpj",
+      "tag": "input",
+      "from": 4,
+      "to": 4,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "change",
+      "selector": "#cnpj",
+      "tag": "input",
+      "from": 4,
+      "to": 4,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2)",
+      "tag": "div",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 11
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 12
+    },
+    {
+      "kind": "change",
+      "selector": "#email",
+      "tag": "input",
+      "from": 6,
+      "to": 5,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 13
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 5,
+      "to": 5,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 14
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 15
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 16
+    },
+    {
+      "kind": "click",
+      "selector": "#cnpj",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 17
+    },
+    {
+      "kind": "change",
+      "selector": "#cnpj",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 18
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 5,
+      "to": 7,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 19
+    },
+    {
+      "kind": "change",
+      "selector": "#cnpj",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 20
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 21
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 22
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 23
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 24
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 25
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 26
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 27
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 8,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 28
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2)",
+      "tag": "div",
+      "from": 8,
+      "to": 8,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 29
+    },
+    {
+      "kind": "click",
+      "selector": "#cnpj",
+      "tag": "input",
+      "from": 8,
+      "to": 7,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 30
+    },
+    {
+      "kind": "click",
+      "selector": "#cnpj",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 31
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 32
+    },
+    {
+      "kind": "click",
+      "selector": "#cnpj",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 33
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 34
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 35
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 36
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 37
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(2)",
+      "tag": "div",
+      "from": 7,
+      "to": 8,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 38
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 6,
+  "exportedAssets": 4
+}

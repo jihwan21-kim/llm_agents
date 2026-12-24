@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 5,
+  "observed_transition_count": 10,
+  "html_routes": [
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_form",
+      "kind": "form",
+      "method": "POST",
+      "target_path": "/app/cms/api/v1/schemas/649f66f0-da90-11f1-a06c-b518ce4c4b31/entries",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_form",
+      "kind": "form",
+      "method": "POST",
+      "target_path": "/app/cms/api/v1/schemas/649f66f0-da90-11f1-a06c-b518ce4c4b31/entries",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_form",
+      "kind": "form",
+      "method": "POST",
+      "target_path": "/app/cms/api/v1/schemas/649f66f0-da90-11f1-a06c-b518ce4c4b31/entries",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_form",
+      "kind": "form",
+      "method": "POST",
+      "target_path": "/app/cms/api/v1/schemas/649f66f0-da90-11f1-a06c-b518ce4c4b31/entries",
+      "verified": false
+    }
+  ],
+  "js_route_hints": [],
+  "html_coverage": {
+    "anchor_tags": 22,
+    "form_tags": 8,
+    "button_tags": 23,
+    "role_button_tags": 0
+  },
+  "har_coverage": {
+    "entries": 77,
+    "script_entries": 41,
+    "first_party_scripts": 0,
+    "external_scripts": 41,
+    "script_bodies_analyzed": 40,
+    "unavailable_script_bodies": 1
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      }
+    ],
+    "temporal_dom_candidates": [
+      {
+        "from": 0,
+        "to": 1,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      }
+    ],
+    "potential_reachable_states": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "potentially_unreachable_states": [],
+    "invalid_edges": 0,
+    "no_change_edge_count": 6,
+    "reachable_states": [
+      0
+    ],
+    "unreachable_states": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "html_route_count": 12,
+  "js_route_hint_count": 0
+}

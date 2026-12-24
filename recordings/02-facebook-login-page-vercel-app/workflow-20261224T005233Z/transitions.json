@@ -1,0 +1,63 @@
+[
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 0,
+    "to": 1,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "body > section",
+    "tag": "section",
+    "from": 1,
+    "to": 1,
+    "outcome": "no-change",
+    "observed": true,
+    "action_id": 1
+  },
+  {
+    "kind": "click",
+    "selector": "#email",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 2
+  },
+  {
+    "kind": "change",
+    "selector": "#email",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 3
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div > div:nth-of-type(2) > form > div:nth-of-type(3) > input",
+    "tag": "input",
+    "from": 1,
+    "to": 2,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 4
+  },
+  {
+    "kind": "click",
+    "selector": "",
+    "tag": "html",
+    "from": 2,
+    "to": 2,
+    "outcome": "unfinished",
+    "observed": false,
+    "action_id": 5
+  }
+]

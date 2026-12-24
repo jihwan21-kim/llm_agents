@@ -1,0 +1,250 @@
+[
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(2) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 11,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(5) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 12,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(3) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 13,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(6) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 14,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(4) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 15,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(7) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 16,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(8) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 17,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(9) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 18,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(12) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 19,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(11) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 21,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(14) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 22,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(10) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 23,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(13) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 24,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(16) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 25,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(17) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 26,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(20) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 27,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(19) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 28,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(22) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 29,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(23) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 30,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(18) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 31,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(15) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 32,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(21) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 33,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "body > section > div > div > div:nth-of-type(1) > div > form > div > div:nth-of-type(24) > input",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 34,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#passwordForm",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 35,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#passwordForm",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 36,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#passwordForm",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 37,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#passwordForm",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 38,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#passwordForm",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 39,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#passwordForm",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 40,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#passwordForm",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 42,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#passwordForm",
+    "trusted": true,
+    "from": 4,
+    "parent_action_id": 43,
+    "reason": "immediate_followup_event"
+  }
+]

@@ -1,0 +1,185 @@
+{
+  "version": 2,
+  "app": "08626436372522-weebly-com",
+  "id": "workflow-20261223T222406Z",
+  "name": "workflow",
+  "startUrl": "https://08626436372522.weebly.com/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://08626436372522.weebly.com/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "4242763a0cc88b53ab9d650bf0c702f55fe8695470d4059d97ea355698880bf9"
+    },
+    {
+      "index": 1,
+      "url": "https://08626436372522.weebly.com/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "769b7a83bd2f4e0d474f4921d2c00cbe69805c52b86521087b610e0c20aa09f1"
+    },
+    {
+      "index": 2,
+      "url": "https://8887746076.weebly.com/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "081e903c5778b88250d7171c2d6805bd58ff974ab5469987f28a32c1c9977d4c"
+    },
+    {
+      "index": 3,
+      "url": "https://8887746076.weebly.com/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "manual",
+      "fingerprint": "a20145fe7f45895da4794b99fc1339ef93f158239feeb524129339148ed6e002"
+    },
+    {
+      "index": 4,
+      "url": "https://signin.att.com/dynamic/iamLRR/LrrController?IAM_OP=error&errorCode=902.2&appName=m40842",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "c916d2053488f512ac6ee686d9388ff7bfd5a0ac4ed416e2d31439294ccc3a34"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "div:nth-of-type(1) > div > div > div > div > div > div > table > tbody > tr > td:nth-of-type(2) > div > form > div:nth-of-type(1) > ul > div:nth-of-type(2) > div > div:nth-of-type(1)",
+      "tag": "div",
+      "from": 0,
+      "to": 0,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "#input-637118301116518176",
+      "tag": "input",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "#input-637118301116518176",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "change",
+      "selector": "#input-637118301116518176",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "change",
+      "selector": "#input-394793994558668935",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "change",
+      "selector": "#input-974251062465518789",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div:nth-of-type(1) > div > div > div > div > div > div > table > tbody > tr > td:nth-of-type(2) > div > form > div:nth-of-type(3) > a",
+      "tag": "a",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "#input-138040003896875972",
+      "tag": "input",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 8
+    },
+    {
+      "kind": "click",
+      "selector": "#form-647140666338513948",
+      "tag": "form",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "#input-138040003896875972",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "change",
+      "selector": "#input-138040003896875972",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 11
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div:nth-of-type(1) > div > div > div > div > div > div > table > tbody > tr > td:nth-of-type(2) > div > form > div:nth-of-type(3) > a",
+      "tag": "a",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 12
+    },
+    {
+      "kind": "click",
+      "selector": "#timeoutGotItButton",
+      "tag": "a",
+      "from": 4,
+      "to": 4,
+      "outcome": "unfinished",
+      "observed": false,
+      "action_id": 13
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 393,
+  "exportedAssets": 113
+}

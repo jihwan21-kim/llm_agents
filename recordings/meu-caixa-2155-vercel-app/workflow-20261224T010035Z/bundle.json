@@ -1,0 +1,98 @@
+{
+  "version": 2,
+  "app": "meu-caixa-2155-vercel-app",
+  "id": "workflow-20261224T010035Z",
+  "name": "workflow",
+  "startUrl": "https://meu-caixa-2155.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://meu-caixa-2155.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "21b5af97fda2b08656ff754062c8fd5c90e1dab8c158e678bef32c383ddfc788"
+    },
+    {
+      "index": 1,
+      "url": "https://meu-caixa-2155.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "1d8a9630e3b79ecc55bbad50458172a8df879b042f4c2b95656aa3c670cdb72e"
+    },
+    {
+      "index": 2,
+      "url": "https://meu-caixa-2155.vercel.app/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "86286021bdad74cd1171dbfd91a2aaf1730bff6ddb441a2ded8acdc37ee7e39b"
+    },
+    {
+      "index": 3,
+      "url": "https://meu-caixa-2155.vercel.app/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "438ecf50cf391876d414a73861f54d1b4669dba5f9d3c85d4d4687201cc53e27"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#l-e",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "#l-e",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > form > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body",
+      "tag": "body",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 5,
+  "exportedAssets": 3
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "submit",
+    "selector": "#BoomForm-Name-element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 5,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#field4Melement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "trusted": true,
+    "from": 6,
+    "parent_action_id": 13,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#field4Delement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "trusted": true,
+    "from": 6,
+    "parent_action_id": 14,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#field4Yelement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "trusted": true,
+    "from": 6,
+    "parent_action_id": 15,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#field4Delement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "trusted": true,
+    "from": 6,
+    "parent_action_id": 16,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#BoomForm-Name-element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "trusted": true,
+    "from": 7,
+    "parent_action_id": 19,
+    "reason": "immediate_followup_event"
+  }
+]

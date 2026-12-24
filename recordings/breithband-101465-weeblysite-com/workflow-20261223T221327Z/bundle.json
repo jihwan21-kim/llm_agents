@@ -1,0 +1,117 @@
+{
+  "version": 2,
+  "app": "breithband-101465-weeblysite-com",
+  "id": "workflow-20261223T221327Z",
+  "name": "workflow",
+  "startUrl": "https://breithband-101465.weeblysite.com/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://breithband-101465.weeblysite.com/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "5b646d1387779b570bf121bdc87add540731f7cafc93e828dd7cd39696441084"
+    },
+    {
+      "index": 1,
+      "url": "https://breithband-101465.weeblysite.com/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "4944d85f110c567cb4a6d382084d132c83feafbfbf799cb874a8ffad83a24bbf"
+    },
+    {
+      "index": 2,
+      "url": "https://breithband-101465.weeblysite.com/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "528a884e5132dd966c05d6bad500f3ad5d438c1cecc85111bc2641b6356586d8"
+    },
+    {
+      "index": 3,
+      "url": "https://breithband-101465.weeblysite.com/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "change",
+      "fingerprint": "e01b838f3b9434a8d2f8780b15aaea1ad7ecf6302fbfa4bc7da85eb9ff1ca924"
+    },
+    {
+      "index": 4,
+      "url": "https://breithband-101465.weeblysite.com/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "fe62256a99ccbca63f7668a5ba75071cc6c7309cc18303c08526038fd8252051"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > input",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "#form-button-ae2bc390-eda0-11f1-9133-3f55b590f42f",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 76,
+  "exportedAssets": 29
+}

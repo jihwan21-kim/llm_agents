@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "change",
+    "selector": "#input-919658219251056362",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 1,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#input-346491766129706045",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 2,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#input-814444905971883872",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 4,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#input-124696130275039121",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 5,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#input-240929942346102091",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 6,
+    "reason": "immediate_followup_event"
+  }
+]

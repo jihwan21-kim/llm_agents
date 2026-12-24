@@ -1,0 +1,12 @@
+[
+  {
+    "file": "assets/41ffa9c99e6e99b7d1ebfa7d.css",
+    "mime": "text/css",
+    "url": "https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css"
+  },
+  {
+    "file": "assets/5721d6b4afa59af537333113.otf",
+    "mime": "font/otf",
+    "url": "https://binance-pnl.vercel.app/fonts/Gilroy-ExtraBold.otf"
+  }
+]

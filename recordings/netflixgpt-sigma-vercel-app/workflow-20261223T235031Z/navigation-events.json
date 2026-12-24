@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "replaceState",
+    "from": -1
+  },
+  {
+    "operation": "pushState",
+    "from": -1
+  }
+]

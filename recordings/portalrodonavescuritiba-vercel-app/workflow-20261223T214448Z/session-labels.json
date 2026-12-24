@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "labels": {
+    "1": [
+      "Email",
+      "Password"
+    ],
+    "4": [
+      "Security Info"
+    ],
+    "5": [
+      "Email",
+      "Password",
+      "Security Info"
+    ]
+  }
+}

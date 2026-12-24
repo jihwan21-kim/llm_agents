@@ -1,0 +1,44 @@
+[
+  {
+    "action_id": 1,
+    "kind": "click",
+    "selector": "body > div > div > div > form > input:nth-of-type(1)",
+    "from": 1,
+    "seq": 0,
+    "browser_action_id": 1,
+    "target_selector": "body > div > div > div > form > input:nth-of-type(1)",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 2,
+    "observed_transition": true,
+    "blocked_write": false
+  },
+  {
+    "action_id": 2,
+    "kind": "change",
+    "selector": "body > div > div > div > form > input:nth-of-type(1)",
+    "from": 2,
+    "seq": 1,
+    "browser_action_id": 2,
+    "target_selector": "",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 3,
+    "observed_transition": true,
+    "blocked_write": false
+  },
+  {
+    "action_id": 3,
+    "kind": "click",
+    "selector": "body > div > div > div > form > button",
+    "from": 3,
+    "seq": 2,
+    "browser_action_id": 3,
+    "target_selector": "body > div > div > div > form > button",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 4,
+    "observed_transition": true,
+    "blocked_write": false
+  }
+]

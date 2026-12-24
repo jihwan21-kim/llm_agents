@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "app": "hwy-pages-dev",
+  "id": "workflow-20261223T233331Z",
+  "name": "workflow",
+  "startUrl": "https://hwy.pages.dev////%22https:////tapestry.tapad.com//tapestry//1?ta_partner_id=950",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://hwy.pages.dev////%22https:////tapestry.tapad.com//tapestry//1?ta_partner_id=950",
+      "html": "step-000.html",
+      "screenshot": "step-000.png"
+    }
+  ],
+  "transitions": []
+}

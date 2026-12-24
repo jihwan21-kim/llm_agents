@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "app": "app-facebook-vercel-app",
+  "id": "workflow-20261224T004013Z",
+  "name": "workflow",
+  "startUrl": "https://app-facebook.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://app-facebook.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "d23c6beb9d7ec4301691e3d31105f7acea3738f64c226c1a7b47283c17abc60e"
+    },
+    {
+      "index": 1,
+      "url": "https://app-facebook.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "4ebef195d4ad25cf6d3bd8f865ae9c11cc4b0e285611f76186571774a6693b6f"
+    },
+    {
+      "index": 2,
+      "url": "https://app-facebook.vercel.app/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "c20a13098a4c6e2b5635b43d56c5f61900d2fc22738d86057e5e4dbfbe9dd56d"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > form > input:nth-of-type(1)",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "body > div > div > form > input:nth-of-type(1)",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > form > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 16,
+  "exportedAssets": 4
+}

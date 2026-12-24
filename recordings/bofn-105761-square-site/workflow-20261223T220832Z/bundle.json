@@ -1,0 +1,137 @@
+{
+  "version": 2,
+  "app": "bofn-105761-square-site",
+  "id": "workflow-20261223T220832Z",
+  "name": "workflow",
+  "startUrl": "https://bofn-105761.square.site/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://bofn-105761.square.site/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "75315c6098272be7bf849bbc5947bf8240b33591f6489d4ee870d08f6195673a"
+    },
+    {
+      "index": 1,
+      "url": "https://bofn-105761.square.site/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "010f53fa8b2eac217e319ec3be1c2f10a2de268bb09f333e4a325bcd98f1e391"
+    },
+    {
+      "index": 2,
+      "url": "https://bofn-105761.square.site/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "7818127fca1710e862a459943eae828c8a84c9b83cc0783e2c3b60a606dd6b6d"
+    },
+    {
+      "index": 3,
+      "url": "https://bofn-105761.square.site/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "change",
+      "fingerprint": "4c6d08c4b6ee2b5d874d643cfa4bc8f19122ddce59c1b41296ff92a8e3a331a0"
+    },
+    {
+      "index": 4,
+      "url": "https://bofn-105761.square.site/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "0e1990a51c6b5ecc6e48d5dc75ab29b97bc087fcdbaa63eb22d3bcbe4a1d4233"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div:nth-of-type(2) > main > div > div > div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form",
+      "tag": "form",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(3) > form > div:nth-of-type(1) > div:nth-of-type(3) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "#form-button-cf00fe70-57b5-11ee-ba8d-6b29da1dbf8c",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 6
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 76,
+  "exportedAssets": 29
+}

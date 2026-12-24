@@ -1,0 +1,294 @@
+[
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 0,
+    "to": 1,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "body",
+    "tag": "body",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 1
+  },
+  {
+    "kind": "click",
+    "selector": "#first-name",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 2
+  },
+  {
+    "kind": "change",
+    "selector": "#first-name",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 3
+  },
+  {
+    "kind": "click",
+    "selector": "#last-name",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 4
+  },
+  {
+    "kind": "click",
+    "selector": "#address",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 5
+  },
+  {
+    "kind": "change",
+    "selector": "#address",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 6
+  },
+  {
+    "kind": "click",
+    "selector": "#zip-code",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 7
+  },
+  {
+    "kind": "change",
+    "selector": "#zip-code",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 8
+  },
+  {
+    "kind": "click",
+    "selector": "#region",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 9
+  },
+  {
+    "kind": "change",
+    "selector": "#region",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 10
+  },
+  {
+    "kind": "click",
+    "selector": "#country",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "no-change",
+    "observed": true,
+    "action_id": 11
+  },
+  {
+    "kind": "change",
+    "selector": "#country",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 12
+  },
+  {
+    "kind": "click",
+    "selector": "#phone-number",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 13
+  },
+  {
+    "kind": "change",
+    "selector": "#phone-number",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 14
+  },
+  {
+    "kind": "click",
+    "selector": "#submit-button",
+    "tag": "button",
+    "from": 1,
+    "to": 2,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 15
+  },
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 2,
+    "to": 3,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "body",
+    "tag": "body",
+    "from": 3,
+    "to": 3,
+    "outcome": "no-change",
+    "observed": true,
+    "action_id": 16
+  },
+  {
+    "kind": "click",
+    "selector": "#card-holder",
+    "tag": "input",
+    "from": 3,
+    "to": 3,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 17
+  },
+  {
+    "kind": "click",
+    "selector": "#card-number",
+    "tag": "input",
+    "from": 3,
+    "to": 3,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 18
+  },
+  {
+    "kind": "click",
+    "selector": "#card-holder",
+    "tag": "input",
+    "from": 3,
+    "to": 3,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 19
+  },
+  {
+    "kind": "click",
+    "selector": "#expiration-date",
+    "tag": "input",
+    "from": 3,
+    "to": 3,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 20
+  },
+  {
+    "kind": "change",
+    "selector": "#expiration-date",
+    "tag": "input",
+    "from": 3,
+    "to": 3,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 21
+  },
+  {
+    "kind": "change",
+    "selector": "#cvv",
+    "tag": "input",
+    "from": 3,
+    "to": 3,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 22
+  },
+  {
+    "kind": "click",
+    "selector": "#submit-button",
+    "tag": "button",
+    "from": 3,
+    "to": 3,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 23
+  },
+  {
+    "kind": "click",
+    "selector": "body",
+    "tag": "body",
+    "from": 3,
+    "to": 4,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 24
+  },
+  {
+    "kind": "click",
+    "selector": "#otp-code",
+    "tag": "input",
+    "from": 6,
+    "to": 6,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 25
+  },
+  {
+    "kind": "change",
+    "selector": "#otp-code",
+    "tag": "input",
+    "from": 6,
+    "to": 6,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 26
+  },
+  {
+    "kind": "click",
+    "selector": "#submit-button",
+    "tag": "button",
+    "from": 6,
+    "to": 7,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 27
+  }
+]

@@ -1,0 +1,218 @@
+{
+  "version": 2,
+  "app": "netflix-app-u4o2-vercel-app",
+  "id": "workflow-20261224T005127Z",
+  "name": "workflow",
+  "startUrl": "https://netflix-app-u4o2.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://netflix-app-u4o2.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "3e8f6389b81426c37dee568c03158ac64f91aefab139d1de4d0fab03e0388d18"
+    },
+    {
+      "index": 1,
+      "url": "https://netflix-app-u4o2.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "829bc71d7520582b846a7dbdb95af61f490017809af291cd32a280a8a69191db"
+    },
+    {
+      "index": 2,
+      "url": "https://netflix-app-u4o2.vercel.app/register",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "06f08c77287b4b277172b53afd6d6673277576709ed6e4dffe8dd9b3d562ad75"
+    },
+    {
+      "index": 3,
+      "url": "https://netflix-app-u4o2.vercel.app/register",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "9b8f5849652cf373fa302d313d0d8d3197ba65ef24843eefaaaae8ca9fb73a40"
+    },
+    {
+      "index": 4,
+      "url": "https://netflix-app-u4o2.vercel.app/register",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "change",
+      "fingerprint": "bac631f173db95e1d2d95085cde2eaaefd0131cd6f46daa3c1900db1122483a0"
+    },
+    {
+      "index": 5,
+      "url": "https://netflix-app-u4o2.vercel.app/login",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "click",
+      "fingerprint": "714721cbbcc5c28277ea22f256f68db7495761c67db2c3a161a8d72d7549644a"
+    },
+    {
+      "index": 6,
+      "url": "https://netflix-app-u4o2.vercel.app/login",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "click",
+      "fingerprint": "28146fd2ea771a3517aa40e1d35780616b68da153e1a7422783214d42d0685ed"
+    },
+    {
+      "index": 7,
+      "url": "https://netflix-app-u4o2.vercel.app/login",
+      "html": "step-007.html",
+      "screenshot": "step-007.png",
+      "reason": "click",
+      "fingerprint": "668ebd6a571046d6164f91a43d0998425963964dfd1bba57bb938245d13ac7fb"
+    },
+    {
+      "index": 8,
+      "url": "https://netflix-app-u4o2.vercel.app/login",
+      "html": "step-008.html",
+      "screenshot": "step-008.png",
+      "reason": "final",
+      "fingerprint": "5becb1d15b9cc8325dba63bcae527032ba2a2d365db4f9e93707cca527af9d51"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "body > main > div",
+      "tag": "div",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > div > a > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div > div > div > form > div:nth-of-type(1) > input",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div > div > div > form > div:nth-of-type(2) > input",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div > div > div > form > div:nth-of-type(3) > input",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "change",
+      "selector": "body > div:nth-of-type(1) > div > div > div > form > div:nth-of-type(3) > input",
+      "tag": "input",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div > div > div > form > button:nth-of-type(1)",
+      "tag": "button",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div > div > div > form > div:nth-of-type(1) > input",
+      "tag": "input",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 8
+    },
+    {
+      "kind": "change",
+      "selector": "body > div:nth-of-type(1) > div > div > div > form > div:nth-of-type(1) > input",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div > div > div > form > button:nth-of-type(1)",
+      "tag": "button",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div > div > div > form > button:nth-of-type(2)",
+      "tag": "button",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 11
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div",
+      "tag": "div",
+      "from": 6,
+      "to": 7,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 12
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 34,
+  "exportedAssets": 10
+}

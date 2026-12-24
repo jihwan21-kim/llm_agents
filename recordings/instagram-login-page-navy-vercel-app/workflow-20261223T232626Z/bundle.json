@@ -1,0 +1,157 @@
+{
+  "version": 2,
+  "app": "instagram-login-page-navy-vercel-app",
+  "id": "workflow-20261223T232626Z",
+  "name": "workflow",
+  "startUrl": "https://instagram-login-page-navy.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://instagram-login-page-navy.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "aa857fe307ce0248ac2cec8bae56019fbd3aa73aa7efac0642435e623935c6e0"
+    },
+    {
+      "index": 1,
+      "url": "https://instagram-login-page-navy.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "88a5e804a7d3c8a232f3cd10f918cfefad5c54e64a211b9a2a8aed4e480f0c48"
+    },
+    {
+      "index": 2,
+      "url": "https://instagram-login-page-navy.vercel.app/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "0d7a8ed5fc70f4bcff6396ff0a74099b14ecb09ae127a7d8e19a65b4938eb062"
+    },
+    {
+      "index": 3,
+      "url": "https://instagram-login-page-navy.vercel.app/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "19fd4ce8515ad80dcaeb06b38564f2322fb70ff04f5e1a13de18ba1aa7b441b9"
+    },
+    {
+      "index": 4,
+      "url": "https://instagram-login-page-navy.vercel.app/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "93da373af146893af9b789f09181732e0cb87f3f478bcd8c9067da1ab631bbf0"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "body > div > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "#signin-btn",
+      "tag": "button",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "#signin-btn",
+      "tag": "button",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(5) > button",
+      "tag": "button",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "#signin-btn",
+      "tag": "button",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "#signin-btn",
+      "tag": "button",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "#signin-btn",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 8
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 116,
+  "exportedAssets": 3
+}

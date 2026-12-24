@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "app": "netflixgpt-sigma-vercel-app",
+  "id": "workflow-20261223T235031Z",
+  "name": "workflow",
+  "startUrl": "https://netflixgpt-sigma.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://netflixgpt-sigma.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "76099b1eb1d6c04aba8f823a604d6df6bee6e7d9ca41eab69a15c649563a01d6"
+    },
+    {
+      "index": 1,
+      "url": "https://netflixgpt-sigma.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "c5e7b766598c658f3b8289fc691600e20107911dec8ca3516ea1be489cce5895"
+    },
+    {
+      "index": 2,
+      "url": "https://netflixgpt-sigma.vercel.app/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "9a5c46cc9b4d3df7283085c5abc34c7d646106ef5fbde10086fca11ced7bb614"
+    },
+    {
+      "index": 3,
+      "url": "https://netflixgpt-sigma.vercel.app/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "change",
+      "fingerprint": "01ffa6491e9acb3669db0b34b8f92a9edf53ca1980a5d024d53994e4861fe060"
+    },
+    {
+      "index": 4,
+      "url": "https://netflixgpt-sigma.vercel.app/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "e23d3357d905b5ab696fd123910c6a3312134868a6137fa5481f540bac0baea6"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > div > form > input:nth-of-type(1)",
+      "tag": "input",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "body > div > div > div > form > input:nth-of-type(1)",
+      "tag": "input",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > div > form > button",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 9,
+  "exportedAssets": 4
+}

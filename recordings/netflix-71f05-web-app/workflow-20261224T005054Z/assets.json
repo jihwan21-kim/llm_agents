@@ -1,0 +1,42 @@
+[
+  {
+    "file": "assets/500787f14ba4f5ee5e1b0495.css",
+    "mime": "text/css",
+    "url": "https://netflix-71f05.web.app/static/css/2.764ccc25.chunk.css"
+  },
+  {
+    "file": "assets/677c59e9d0257b1f19a30726.svg",
+    "mime": "image/svg+xml",
+    "url": "https://netflix-71f05.web.app/static/media/logo.6dbba458.svg"
+  },
+  {
+    "file": "assets/ea1ca12554d2302e571ff310.png",
+    "mime": "image/png",
+    "url": "https://netflix-71f05.web.app/images/icons/chevron-right.png"
+  },
+  {
+    "file": "assets/12fc8ae06fd34ef78eb37442.jpg",
+    "mime": "image/jpeg",
+    "url": "https://netflix-71f05.web.app/images/misc/home-tv.jpg"
+  },
+  {
+    "file": "assets/23c7023bd1d47b6c40afa561.jpg",
+    "mime": "image/jpeg",
+    "url": "https://netflix-71f05.web.app/images/misc/home-mobile.jpg"
+  },
+  {
+    "file": "assets/2ef4ac95c05ca2261286cf9b.jpg",
+    "mime": "image/jpeg",
+    "url": "https://netflix-71f05.web.app/images/misc/home-imac.jpg"
+  },
+  {
+    "file": "assets/295b572f98e9da175fbaabd1.png",
+    "mime": "image/png",
+    "url": "https://netflix-71f05.web.app/images/icons/add.png"
+  },
+  {
+    "file": "assets/2c45c8cd9e2f21fdcd123055.jpg",
+    "mime": "image/jpeg",
+    "url": "https://netflix-71f05.web.app/images/misc/home-bg.jpg"
+  }
+]

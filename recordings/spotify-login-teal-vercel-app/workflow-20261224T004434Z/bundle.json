@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "app": "spotify-login-teal-vercel-app",
+  "id": "workflow-20261224T004434Z",
+  "name": "workflow",
+  "startUrl": "https://spotify-login-teal.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://spotify-login-teal.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "a6fca5f6091a9c5efa5f1c7872f77c21d9c1cf0b908272fda70fd8b7e7d7b027"
+    },
+    {
+      "index": 1,
+      "url": "https://spotify-login-teal.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "9ed0cfb9c7e9ff25072d7b9b1cbb9d9d34fc6a80651b7e7c6765ff21e338189e"
+    },
+    {
+      "index": 2,
+      "url": "https://spotify-login-teal.vercel.app/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "c7a8005440f3a5783d1e5859239d5871ab3849188f192b43437914b230a6cf78"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > div > form > div:nth-of-type(3) > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 3,
+  "exportedAssets": 1
+}

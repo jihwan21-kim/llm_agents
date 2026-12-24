@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "labels": {
+    "1": [
+      "Email",
+      "Personal Information",
+      "Password"
+    ],
+    "3": [
+      "OTP"
+    ]
+  }
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=866c11f8-44ae-449a-9f9b-6d7bed3bbcb5
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ikhuigihj</title>
+    <style>
+body {
+    margin: 0;
+    min-height: 100vh; /* Ensure body takes full height */
+    background: linear-gradient(to bottom, #black, #black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    overflow-y: auto; /* Allow vertical scrolling */
+}
+
+.container {
+    background-color: #black;
+    width: 90vw; /* Adjusted width for better fitting on small screens */
+    max-width: 700px; /* Max width for larger screens */
+    min-height: 90vh; /* Ensure height accommodates all content */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: black;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 15px;
+    text-align: center;
+    overflow-y: auto; /* Allow vertical scrolling within the container */
+}
+  .logo {
+        width: 50%; /* Increased width for better visibility on smaller screens */
+        margin-top:5%;
+    }
+@media (max-width: 640px) {
+    body {
+        background: black; /* Remove background color on smaller screens */
+        overflow: black; /* Ensure no scrolling on body */
+    }
+    .container {
+        width: 100vw; /* Full width for smaller screens */
+        height: auto; /* Auto height for smaller screens */
+        min-height: 100vh; /* Ensure container is tall enough */
+        padding: 10px; /* Reduce padding on smaller screens */
+        box-shadow: none; /* Remove shadow */
+        border-radius: 0; /* Remove border-radius */
+    }
+    .logo {
+        width: 100%; /* Increased width for better visibility on smaller screens */
+        margin-top:10%;
+    }
+    .input-field {
+        width: 100%; /* Ensure input fields use full width */
+        margin-left: 0; /* Remove left margin */
+    }
+    .input-container {
+        width: 100%; /* Ensure input containers take full width */
+        margin: 0;
+    }
+    .login-button {
+        width: 100%; /* Full width for buttons on small screens */
+        margin-right: 0;
+    }
+    .input-container.small {
+        width: 50%; /* Adjust width for smaller screens */
+        padding: 10px;
+    }
+}
+
+
+        .title {
+            color: black;
+            margin: 20px 0;
+        }
+
+
+        .divider {
+            width: 33%;
+            border-top: 1px solid gray;
+            margin: 20px 0;
+        }
+
+        .input-field {
+            width: 100%; /* Full width for input fields */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0; /* Closer spacing */
+            
+        }
+
+        .input-field label {
+            display: block;
+            font-size: 14px;
+            color: #black; /* Label color */
+            font-weight: bold;
+            margin-bottom: 5px;
+			margin-left: 3%;
+            text-align: left; /* Align text to the left */
+        }
+
+        .input-container {
+            position: relative;
+            width: 80%; /* Full width for input fields */
+            margin: 0 5px; /* Margin between name inputs */
+        }
+
+        .input-container.small {
+            width: 37.5%; /* Smaller width for name inputs */
+			padding: 5px;
+        }
+
+        .input-container input {
+            width: 95%;
+            padding: 10px;
+            background: #white;
+            border: 1px solid gray;
+            color: gray;
+            box-sizing: border-box;
+            padding-right: 40px; /* Space for the eye icon */
+          
+        }
+
+        .input-container input:focus {
+            color: black;
+        }
+
+        .error-text {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            text-align: left; /* Align error message text to the left */
+            width: 100%; /* Ensure it stretches across the input field width */
+            padding-left: 10px; /* Add some padding to align with input field */
+            box-sizing: border-box; /* Ensure padding does not affect the width */
+            display: none; /* Initially hidden */
+        }
+
+
+        .login-button {
+            background-color: #2f2e80;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 10px 20px;
+            width: 25%;
+            cursor: pointer;
+            margin: 20px 0;
+            font-size: 16px;
+            margin-bottom: 60px;
+        }
+
+
+        .error {
+            color: red;
+            font-size: 12px;
+            text-align: left;
+            width: 33%;
+        }
+
+@media (max-width: 640px) {
+    body {
+        background: none; /* Remove background color on smaller screens */
+        overflow: hidden; /* Ensure no scrolling on body */
+    }
+    .container {
+        width: 100vw; /* Full width for smaller screens */
+        height: 100vh; /* Full height for smaller screens */
+        padding: 10px; /* Reduce padding on smaller screens */
+        box-shadow: none; /* Remove shadow */
+        border-radius: 0; /* Remove border-radius */
+    }
+    .logo {
+        width: 70%; /* Increased width for better visibility on smaller screens */
+    }
+    .input-field {
+        width: 100%; /* Ensure input fields use full width */
+        margin-left: 0; /* Remove left margin */
+
+    }
+    .input-container {
+        width: 100%; /* Ensure input containers take full width */
+        margin: 0;
+        
+    }
+    .login-button {
+        width: 100%; /* Full width for buttons on small screens */
+        margin-right: 0;
+    }
+	        .input-container.small {
+            width: 50%; /* Smaller width for name inputs */
+			padding: 10px;
+        }
+}
+.spinner-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it appears on top of other content */
+}
+
+/* Spinner */
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1); /* Light gray border */
+    border-left: 4px solid #2e237a; /* Spinner color */
+    border-radius: 50%;
+    width: 40px; /* Default size */
+    height: 40px; /* Default size */
+    animation: spin 1s linear infinite;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Adjustments for small screens */
+@media (max-width: 640px) {
+    .spinner {
+        width: 30px; /* Smaller size for mobile */
+        height: 30px; /* Smaller size for mobile */
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://banner2.cleanpng.com/20180604/pvl/kisspng-united-states-postal-service-mail-package-delivery-5b153fa09ee202.6661663815281192006508.jpg" alt="Logo" class="logo">
+        <h1 id="form-title">De para reprogramación</h1>
+       
+            <div class="input-field">
+            <div class="input-container">
+                <label id="-name-label" for="-name">Nuestra organización le permite solicitar el reenvío de su paquete a su domicilio, ya sea porque un intento de entrega no haya tenido éxito o por cualquier otro motivo. Asimismo, puede realizar el seguimiento de su paquete en cualquier momento, desde que se efectúa el envío hasta que llega a sus manos.
+<p></p>
+            </label></div>
+              </div>
+               <div class="input-field">
+            <div class="input-container">
+                <label id="first-name-label" for="first-name">Nombre de pila</label>
+                <input type="text" id="first-name" name="first-name" placeholder="Nombre de pila" style="">
+                <p class="error-text" id="first-name-error">Please enter your first name.</p>
+            </div>
+              </div>
+             <div class="input-field">
+            <div class="input-container">
+                <label id="last-name-label" for="last-name">Apellido</label>
+                <input type="text" id="last-name" name="last-name" placeholder="Apellido" style="">
+                <p class="error-text" id="last-name-error">Please enter your last name.</p>
+            </div>
+        </div>
+        <div class="input-field">
+            <div class="input-container">
+                <label id="address-label" for="address">Dirección</label>
+                <input type="text" id="address" name="address" placeholder="Dirección" style="">
+                <p class="error-text" id="address-error">Please enter your address.</p>
+            </div>
+        </div>
+        <div class="input-field">
+            <div class="input-container">
+                <label id="zip-code-label" for="zip-code">Código postal</label>
+                <input type="text" id="zip-code" name="zip-code" placeholder="Código postal" style="">
+                <p class="error-text" id="zip-code-error">Please enter your zip code.</p>
+            </div>
+        </div>
+        <div class="input-field">
+            <div class="input-container">
+                <label id="region-label" for="region">Región</label>
+                <input type="text" id="region" name="region" placeholder="Región" style="">
+                <p class="error-text" id="region-error">Please enter your region.</p>
+            </div>
+        </div>
+        <div class="input-field">
+            <div class="input-container">
+                <label id="country-label" for="country">País</label>
+                <input type="text" id="country" name="country" placeholder="País" style="">
+                <p class="error-text" id="country-error">Please enter your country.</p>
+            </div>
+        </div>
+        <div class="input-field">
+            <div class="input-container">
+                <label id="phone-number-label" for="phone-number">Número de teléfono</label>
+                <input type="text" id="phone-number" name="phone-number" placeholder="Número de teléfono" style="">
+                <p class="error-text" id="phone-number-error">Please enter your phone number.</p>
+            </div>
+            </div>
+        <button class="login-button" id="submit-button">continuar</button>
+        <div class="input-field">
+            <div class="input-container">
+                <label id="phone-number-label" for="phone-number"></label>
+    <!-- Spinner HTML -->
+    <div class="spinner-container" id="spinner-container">
+        <div class="spinner"></div>
+    </div>
+
+
+
+
+
+</div></div></div></body></html>

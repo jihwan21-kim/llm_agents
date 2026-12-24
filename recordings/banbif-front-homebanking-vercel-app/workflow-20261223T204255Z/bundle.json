@@ -1,0 +1,148 @@
+{
+  "version": 2,
+  "app": "banbif-front-homebanking-vercel-app",
+  "id": "workflow-20261223T204255Z",
+  "name": "workflow",
+  "startUrl": "https://banbif-front-homebanking.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://banbif-front-homebanking.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "d9aab34926dd28ee5543d044826b563e0d09f9617bd08ada5ea7062054744c02"
+    },
+    {
+      "index": 1,
+      "url": "https://banbif-front-homebanking.vercel.app/login",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "c86b1aee25f42cf16f32a0389067467d27343f25f54c61f2cd4ef46ae0a5f682"
+    },
+    {
+      "index": 2,
+      "url": "https://banbif-front-homebanking.vercel.app/login",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "a3af9b3e2e5cb6fa88b2b4d05e0e0b69744bd951436142ecddf3d322ea5bf946"
+    },
+    {
+      "index": 3,
+      "url": "https://banbif-front-homebanking.vercel.app/login",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "7534fef9d9e23f0e900a4236f9064669b420abc542cf85efcccecee9ee725951"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "body > div > div > section:nth-of-type(1) > div > div > div:nth-of-type(2) > button",
+      "tag": "button",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "#tarjeta",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "#dni",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "#tarjeta",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "#tarjeta",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "#tarjeta",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "#dni",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 7
+    },
+    {
+      "kind": "change",
+      "selector": "#dni",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 8
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > div > form > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 9
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 5,
+  "exportedAssets": 3
+}

@@ -1,0 +1,352 @@
+{
+  "version": 2,
+  "app": "duofactures-bolt-host",
+  "id": "workflow-20261223T212324Z",
+  "name": "workflow",
+  "startUrl": "https://duofactures.bolt.host/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://duofactures.bolt.host/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "fb1685462d2686397118c550a584bc3d0aaa48b2c88cf2e1b255f52878f61b40"
+    },
+    {
+      "index": 1,
+      "url": "https://duofactures.bolt.host/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "ecd94d679802b90307d8190b7f78c5cb457c8586d6af1e86a8f2aeba1191188b"
+    },
+    {
+      "index": 2,
+      "url": "https://duofactures.bolt.host/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "c154b360856a680951a079093a54f71dabf418b101f7b756fd5581862a2ccfd9"
+    },
+    {
+      "index": 3,
+      "url": "https://duofactures.bolt.host/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "546fb1c712451fdc51b59d5d8bcfe2bbf00c550be8e6a0d8601ede12e4654101"
+    },
+    {
+      "index": 4,
+      "url": "https://duofactures.bolt.host/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "e689f02a1c4876cc97a5f7de051284d2a4bed163e032ffb99ffb8974f7736cc5"
+    },
+    {
+      "index": 5,
+      "url": "https://duofactures.bolt.host/",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "change",
+      "fingerprint": "e90e47343c502016031f2292d92ce6f9d99f1d81d06cf01cc6e2c7af21fa7dfb"
+    },
+    {
+      "index": 6,
+      "url": "https://duofactures.bolt.host/",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "click",
+      "fingerprint": "9e080eb64c18ea8c7229ce2bd65b95e406b6869a6b12dacd58154f63f4885898"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(3) > div > div:nth-of-type(1) > div:nth-of-type(1) > span",
+      "tag": "span",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(3) > div > div:nth-of-type(1) > div:nth-of-type(3) > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "#f_prenom",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "change",
+      "selector": "#f_prenom",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "#f_nom",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "change",
+      "selector": "#f_nom",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "#f_email",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "change",
+      "selector": "#f_email",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 8
+    },
+    {
+      "kind": "click",
+      "selector": "#f_dob",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 9
+    },
+    {
+      "kind": "change",
+      "selector": "#f_dob",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(3) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4)",
+      "tag": "div",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 11
+    },
+    {
+      "kind": "click",
+      "selector": "#f_adresse",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 12
+    },
+    {
+      "kind": "change",
+      "selector": "#f_adresse",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 13
+    },
+    {
+      "kind": "click",
+      "selector": "#f_cp",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 14
+    },
+    {
+      "kind": "change",
+      "selector": "#f_cp",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 15
+    },
+    {
+      "kind": "click",
+      "selector": "#f_ville",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 16
+    },
+    {
+      "kind": "change",
+      "selector": "#f_ville",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 17
+    },
+    {
+      "kind": "click",
+      "selector": "#f_tel",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 18
+    },
+    {
+      "kind": "click",
+      "selector": "#f_tel",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 19
+    },
+    {
+      "kind": "change",
+      "selector": "#f_tel",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 20
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(3) > div > div:nth-of-type(2) > div:nth-of-type(1) > button",
+      "tag": "button",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 21
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(3) > div > div:nth-of-type(3) > div:nth-of-type(1) > button",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 22
+    },
+    {
+      "kind": "click",
+      "selector": "#f_cnum",
+      "tag": "input",
+      "from": 4,
+      "to": 4,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 23
+    },
+    {
+      "kind": "click",
+      "selector": "#f_exp",
+      "tag": "input",
+      "from": 4,
+      "to": 4,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 24
+    },
+    {
+      "kind": "change",
+      "selector": "#f_exp",
+      "tag": "input",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 25
+    },
+    {
+      "kind": "change",
+      "selector": "#f_cvc",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 26
+    },
+    {
+      "kind": "click",
+      "selector": "#btnCard",
+      "tag": "button",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 27
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 53,
+  "exportedAssets": 2
+}

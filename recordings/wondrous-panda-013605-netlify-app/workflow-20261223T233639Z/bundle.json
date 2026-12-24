@@ -1,0 +1,379 @@
+{
+  "version": 2,
+  "app": "wondrous-panda-013605-netlify-app",
+  "id": "workflow-20261223T233639Z",
+  "name": "workflow",
+  "startUrl": "http://wondrous-panda-013605.netlify.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://wondrous-panda-013605.netlify.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "da681331c7c7bea65fc8dc09b577a809ca7992ba31ac7785dfc4aab7c343f533"
+    },
+    {
+      "index": 1,
+      "url": "https://wondrous-panda-013605.netlify.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "9d15cc05da1bfe76826e741c745586ea2e150225ba34f9b53ce744ff1502e71d"
+    },
+    {
+      "index": 2,
+      "url": "https://wondrous-panda-013605.netlify.app/index2.html",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "78b8cd10f6167b5f10094e8b98f7d5a2891e4422f890375114f63d5eb18bf334"
+    },
+    {
+      "index": 3,
+      "url": "https://wondrous-panda-013605.netlify.app/index2.html",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "aa8089f93ebcdebf0224bb906bb7dab3841fec31f9d87118faa81202e277b475"
+    },
+    {
+      "index": 4,
+      "url": "https://wondrous-panda-013605.netlify.app/index3.html?id=2259111",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "manual",
+      "fingerprint": "3ee45ba2af0b6f11e2b876ec1d5d8c846755671caf0e736d4066e2037b9ca93a"
+    },
+    {
+      "index": 5,
+      "url": "https://wondrous-panda-013605.netlify.app/index3.html?id=2259111",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "manual",
+      "fingerprint": "f07f2523031c5809dacf13c3a529eecf04a973acb3104100d021f68adc144938"
+    },
+    {
+      "index": 6,
+      "url": "https://wondrous-panda-013605.netlify.app/index3.html?id=2259111",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "manual",
+      "fingerprint": "09cb61a429ec408083bd416a5a4220715f7b9c0de2f2e17043621f1a467fa21d"
+    },
+    {
+      "index": 7,
+      "url": "https://wondrous-panda-013605.netlify.app/index3.html?id=3017647",
+      "html": "step-007.html",
+      "screenshot": "step-007.png",
+      "reason": "click",
+      "fingerprint": "e34a1468fb6a66ba90552f0ff50dd69e7793aa8b7edf5ec4175bcd3978eb920f"
+    },
+    {
+      "index": 8,
+      "url": "https://wondrous-panda-013605.netlify.app/index3.html?id=3017647",
+      "html": "step-008.html",
+      "screenshot": "step-008.png",
+      "reason": "final",
+      "fingerprint": "6cd9d174d5de7c0f5bae505b6a1b1c38bfa948e0e07a386d9772a33efbea6a56"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body",
+      "tag": "body",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "#first-name",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "change",
+      "selector": "#first-name",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "#last-name",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "#address",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "change",
+      "selector": "#address",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "#zip-code",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "change",
+      "selector": "#zip-code",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 8
+    },
+    {
+      "kind": "click",
+      "selector": "#region",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "change",
+      "selector": "#region",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "#country",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 11
+    },
+    {
+      "kind": "change",
+      "selector": "#country",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 12
+    },
+    {
+      "kind": "click",
+      "selector": "#phone-number",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 13
+    },
+    {
+      "kind": "change",
+      "selector": "#phone-number",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 14
+    },
+    {
+      "kind": "click",
+      "selector": "#submit-button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 15
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body",
+      "tag": "body",
+      "from": 3,
+      "to": 3,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 16
+    },
+    {
+      "kind": "click",
+      "selector": "#card-holder",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 17
+    },
+    {
+      "kind": "click",
+      "selector": "#card-number",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 18
+    },
+    {
+      "kind": "click",
+      "selector": "#card-holder",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 19
+    },
+    {
+      "kind": "click",
+      "selector": "#expiration-date",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 20
+    },
+    {
+      "kind": "change",
+      "selector": "#expiration-date",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 21
+    },
+    {
+      "kind": "change",
+      "selector": "#cvv",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 22
+    },
+    {
+      "kind": "click",
+      "selector": "#submit-button",
+      "tag": "button",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 23
+    },
+    {
+      "kind": "click",
+      "selector": "body",
+      "tag": "body",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 24
+    },
+    {
+      "kind": "click",
+      "selector": "#otp-code",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 25
+    },
+    {
+      "kind": "change",
+      "selector": "#otp-code",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 26
+    },
+    {
+      "kind": "click",
+      "selector": "#submit-button",
+      "tag": "button",
+      "from": 6,
+      "to": 7,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 27
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 17,
+  "exportedAssets": 7
+}

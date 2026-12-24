@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "change",
+    "selector": "#firstname",
+    "trusted": true,
+    "from": 7,
+    "parent_action_id": 18,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#lastname",
+    "trusted": true,
+    "from": 7,
+    "parent_action_id": 19,
+    "reason": "immediate_followup_event"
+  }
+]

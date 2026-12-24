@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "app": "02-facebook-login-page-vercel-app",
+  "id": "workflow-20261224T005233Z",
+  "name": "workflow",
+  "startUrl": "https://02-facebook-login-page.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://02-facebook-login-page.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "23fd503de13c1e821567ce77d4283ba8a863be85e85e35cd60bd876dd3f87457"
+    },
+    {
+      "index": 1,
+      "url": "https://02-facebook-login-page.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "ff07cf5dc837ca7b517fe6ddd45ff636a7a32828612ae2a3e1f354c64a735ab1"
+    },
+    {
+      "index": 2,
+      "url": "chrome-error://chromewebdata/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "87b7c3973aac6bf47d72d7aca1e367b4eff2c4ec30a2f67bee57d8ac9781acdb"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > section",
+      "tag": "section",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "change",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > div:nth-of-type(2) > form > div:nth-of-type(3) > input",
+      "tag": "input",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "",
+      "tag": "html",
+      "from": 2,
+      "to": 2,
+      "outcome": "unfinished",
+      "observed": false,
+      "action_id": 5
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 7,
+  "exportedAssets": 6
+}

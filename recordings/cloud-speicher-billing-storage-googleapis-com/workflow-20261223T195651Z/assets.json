@@ -1,0 +1,747 @@
+[
+  {
+    "file": "assets/29d7b274e36341bce95f354f.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  },
+  {
+    "file": "assets/2ff5467db3cdf0937e3a24d9.webp",
+    "mime": "image/webp",
+    "url": "https://blog.blazingcdn.com/hubfs/Cloudflare_Logo.svg.png"
+  },
+  {
+    "file": "assets/6d5e7fb80500edbb2cccf970.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2"
+  },
+  {
+    "file": "assets/a5c409e23032048704461fb6.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+  },
+  {
+    "file": "assets/a6b1ae9b27d402b69a6e8619.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+  },
+  {
+    "file": "assets/f05b7e1c85608eb30c6dee75.css",
+    "mime": "text/css",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/theme-consumer-checkout-default.min.css?ver=150.0"
+  },
+  {
+    "file": "assets/1ab3bbad71afb31a573dfb8c.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/m-shield.svg"
+  },
+  {
+    "file": "assets/49c470a85c03b7144e7a4764.avif",
+    "mime": "image/avif",
+    "url": "https://www.mcafee.com/content/dam/ipz/consumer/en-us/payment-icons/logo_paypal.png"
+  },
+  {
+    "file": "assets/6d11a50418f28b0d59d2a429.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/secure-checkout-blue-icon.svg"
+  },
+  {
+    "file": "assets/d9f4241e02cf7a643911c9ff.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/alert-danger-icon.svg"
+  },
+  {
+    "file": "assets/dea96f9704796a5e33fbc239.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/cvv_tooltipImage.png"
+  },
+  {
+    "file": "assets/52d84b4132cd7fed7b5867d2.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/icn-30.svg"
+  },
+  {
+    "file": "assets/d4f22c95748927b9b96c160d.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/ipt/new-skin/McAfee-logo-with-shield.svg"
+  },
+  {
+    "file": "assets/e66aca3b1b314b638de5f88c.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2"
+  },
+  {
+    "file": "assets/b90e8e77615e0cf2fb0bfd61.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2"
+  },
+  {
+    "file": "assets/2524e37a409f80d0a151bf30.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2"
+  },
+  {
+    "file": "assets/adae7644e4724a80469d95e2.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/experience-fragments/consumer/en-us/ipz/checkout/payment_screens/web_redesign/braintreepaypal/redesign-master/_jcr_content/root/flexcard_copy_copy_c/flexcard_img.coreimg.png/1666068418887.png"
+  },
+  {
+    "file": "assets/84a2c0bc5244a079365c2e89.webp",
+    "mime": "image/webp",
+    "url": "https://www.mcafee.com/content/dam/ipz/consumer/en/company-logo/mcafee_170x33.png"
+  },
+  {
+    "file": "assets/4e417739a0cfd2ffe2641384.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/content/dam/ipz/consumer/en-us/icons/remove_icon.png"
+  },
+  {
+    "file": "assets/dcff874b2f77a18ac57c1682.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/content/dam/ipz/McAfeeAI.png"
+  },
+  {
+    "file": "assets/3146b2f2e889ee37ed6491af.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/deepfake1.svg"
+  },
+  {
+    "file": "assets/472701eb49743f680b6aa789.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/deepfake2.svg"
+  },
+  {
+    "file": "assets/f41e40fe9b5c2561103ecada.avif",
+    "mime": "image/avif",
+    "url": "https://www.mcafee.com/content/dam/ipz/consumer/unified-cart/upgrade-notify.png"
+  },
+  {
+    "file": "assets/24b05419897c2b609e48020d.css",
+    "mime": "text/css",
+    "url": "https://www.mcafee.com/E8QwVz/JgM38/_KDzw/qSku/XQO1Yt/VjJe/OmwdSGR/5IyxY"
+  },
+  {
+    "file": "assets/2f052d6e563e0b1712f420fd.webp",
+    "mime": "image/webp",
+    "url": "https://www.mcafee.com/experience-fragments/consumer/en-us/ipz/checkout/screens/segmented_price_nopromo/master/_jcr_content/root/section/main_section_content/image.coreimg.png/1697089108335.png"
+  },
+  {
+    "file": "assets/774ec6cbda50b02dea2f6778.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/resources/img/flags.png"
+  },
+  {
+    "file": "assets/fd0902f56522c490a553b2b9.avif",
+    "mime": "image/avif",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/abtest/paypal-new-icon.png"
+  },
+  {
+    "file": "assets/8b00ed9ac8731642848b7dc2.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/abtest/credit-card-icon.png"
+  },
+  {
+    "file": "assets/4f1024f67006a547bd80eaa0.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/pymt-icon-visa.svg"
+  },
+  {
+    "file": "assets/0fada183031495e1387732f2.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/pymt-icon-mc.svg"
+  },
+  {
+    "file": "assets/2c45c84a7b45457ff46adc33.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/pymt-icon-amex.svg"
+  },
+  {
+    "file": "assets/2844e45e422c7b6597260b4c.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/pymt-icon-disc.svg"
+  },
+  {
+    "file": "assets/920d2f2d73cf3657bb132910.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/jcb.svg"
+  },
+  {
+    "file": "assets/1511bfadcf436f75bdad16b6.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/union-pay.svg"
+  },
+  {
+    "file": "assets/b78bd32767ea0ca3a8f49e1c.bin",
+    "mime": "application/octet-stream",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/resources/fonts/fontawesome-webfont.4.4.0.woff2"
+  },
+  {
+    "file": "assets/de906b5523d0e63a1696e8b3.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/ic-info.svg"
+  },
+  {
+    "file": "assets/c8c878b49e7b4fda4e50696f.gif",
+    "mime": "image/gif",
+    "url": "https://dpm.demdex.net/ibs:dpid=411&dpuuid=aywnmgAAAFDlSQWN"
+  },
+  {
+    "file": "assets/d9637dce6b158a407b0648a2.bin",
+    "mime": "application/octet-stream",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/resources/fonts/McAfeeSans-Regular.woff2"
+  },
+  {
+    "file": "assets/616d08809ddd2c11d04beb12.bin",
+    "mime": "application/octet-stream",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/resources/fonts/McAfeeSans-Bold.woff2"
+  },
+  {
+    "file": "assets/05f9cfa7bd6bd32905b7bd37.gif",
+    "mime": "image/gif",
+    "url": "https://dpm.demdex.net/ibs:dpid=477&dpuuid=b4a735e8b8d124968d0c032dff146f79bfd5c71095cad1535551490bde0e341db0da87c991749652"
+  },
+  {
+    "file": "assets/bd2660b3ebf50e6bf1b7f59b.png",
+    "mime": "image/png",
+    "url": "https://imgs.signifyd.com/fp/clear.png"
+  },
+  {
+    "file": "assets/c3f7934d5fb34a09b271676f.png",
+    "mime": "image/png",
+    "url": "https://w2txo5aawzdyuwzoucsfb7pu7deo6il77dhzkppva90dd43c5bff6c8dalp.g.aa.online-metrix.net/yHUpdhKSsG7f_I7-?e9ca0e4938e827ec=NXAuelnMQe8aYyvqoajT-eqrpKnR9XCNltJbUS19erUSoY_LO647PpfGA4GnbuEIbuPvCjVk3z2A5qEIwv1xHGVVi-sVyJvgriW0DQ7oRzwYeve5fj22tgog5U9zVb1Gj5i2e0zHTMnPdz43QZJtPTsYHhBNeya8UZ2Y"
+  },
+  {
+    "file": "assets/892eeae1620eff099d9306fa.png",
+    "mime": "image/png",
+    "url": "https://h.online-metrix.net/lrQvGg3c4-d_CJIV?21fab0dff3971e05=LAeua1zSYKmMC5CcLb5oFMq1lRgtCSCydhJVcauzF1pEz2rbegnBNAr1FQvYgk0psO1XJfTmNFg_uCbw0RAtE9WbCfXNVwJfe0OYLfzux4-3rbx71kf2i97QjUkrOPFuW7JrzQLVbKkuY1bAir6lt9Ch0XSZYkjepXc53aI7CzEnYs8S8JNTPl9nhGq9lv0gw5R0d-2FJPlSQSKl0ZA&jf=343336267169665f7a6e643f766c725d4f476d445a4e50585136756734465179247369665f666174673d33373138303737303433247361645d767b78653d77676238676366736124736b645f69657b3d3b30353b313831313236383730633a3e343863673366323232313034303a32613a3636386b653366323b3033323738333630323830346533623236303b35343a30646331376534303d38383b3030636764623d613b3a663f35393632336766373733303632613366333164346a6533603b69643263636c383233306c63643566393a67623566336335326435343930623f656233313065333a3638393133646e393531306432676463383334663a3931326536616e3626716b6c5f716b6735333236373832323132306335653666643539316666643267663f613032346e323560396e356732346d34333536366433313666623662633637366434633a663933606e656632646e343132303a3033623a63613b3133356166326362633235663731306531336d383660323b3460613b3031306432323460623765343b34356562353034646e3939326069313530267b6964703f39"
+  },
+  {
+    "file": "assets/0038539898bec98ce7056c99.png",
+    "mime": "image/png",
+    "url": "https://imgs.signifyd.com/FzDYUuxlTpWwRIcI?8f6963e3d165d09f=a9O28Y3AxJ3zz3IZLZ5SdoPfr_VwgTVN9weUOQ9N8YRoMh7SCfyY8_Cx2Yi6BUUVowxfePPEly-zcKFtNI_ZwISFCWb6olz0xgVCKhfxd-d5FM3brWcc914TDixmKBrjoUdr693kJFtmNxs75_c9-x1frRlFEZnV1EjW5__ql0mtmGOBS1zdVe-Wx5GVzghiYxaHSzvIxZvIjDkRQGU&jf=343336267169665f7a6e643f766c725d4c4d436275464f456e37616761647034247369665f666174673d33373138303737303433247361645d767b78653d77676238676366736124736b645f69657b3d3b30353b313831313236383730633a3e343863673366323232313034303a32613a3636386b653366323b3033323738333630323830343837363330633134396165633963306363396e61353a326b61303b383e366164346a62643933623235623332656439303137303563333f303860323c343b613931393231616d30383233643536633561363366363630353137626b626163376a353466393e326737643c30333161623234656461613037673839363734656e6326716b6c5f716b6735333236373832323034386466623b63363430363962323736373a61323a3b6a333a37386a623732636934656336323230613234306663643231333531666d6634326031303066386b30303033383066333a32666036603130336631383361623b366d65653a323e6537366630343730346d37356566616637383633383a663030313534333069323863643b663030267b6964703f38"
+  },
+  {
+    "file": "assets/4b7a1bf984de800bd6baa1d5.png",
+    "mime": "image/png",
+    "url": "https://imgs.signifyd.com/Y6t2gCHdHv6N4bLA?0d231ca1c2765e27=8pU_SwJxKKrp6U5ZjgoJh3fwQV7y3Rh9XU6To0XBGP1vjX3eNgLLOc5Y6PYYq05pEwGpV9a_1ABMJn06IVLjdUz6sd--W1MYtf1WE_vUY3D6RNONh3h8tDsVTwcJTygExr5olOjbVtWLmGGteriP_hCZOB4xgukP9xxdb18"
+  },
+  {
+    "file": "assets/c54f70601f68b01ece2a66c5.png",
+    "mime": "image/png",
+    "url": "https://imgs.signifyd.com/iSaRRS7cmq_TQ19q?8b70dab2d9a82189=7pl57QJmnIYtEa09PdSoKrTa-00_L2D7i4aAasJGZjTNBLTqQPJXHfUB6NNWom_S84rkB2Bs6z8bq7eeEhQohKo8EiXTI6EpkSckpoqYXvffQqBrLoIwmWoqWlARseb3UfrXYl9hIxX2XLV8zrcBETkfbRPTSt8J_RLQVLs"
+  },
+  {
+    "file": "assets/c038a7464b0efcf7ced2c568.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s64617931410262?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A22%203%20300&sdid=5B3E56757F4BE23D-1E418D42D6950E4E&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event25%2Cevent28%2Cevent200%2Cevent273%2Cevent1&products=%3B662%3B%3B%3B%3BeVar61%3Dpaid&aamb=6G1ynYcLPuiQxYZrsz_pkqfLG9yMXBpb2zX5dvJdYQJzPXImdj0y&c1=payment&v1=payment&l2=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&c7=Page%20Name-payment&v7=na&c8=www.mcafee.com&v8=new&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&v23=11%3A30AM&v24=Wednesday&v27=2web&c31=singlepage%20v3&v31=singlepage%20v3&c33=web&v33=web&v35=usd&v36=creditcard&v37=new&v53=en-us%3Adirect%3Aaff%3Amaf&v86=662-1%20years&v105=new%20user&v106=%2C%2C&v114=ir&v115=1934383&v124=direct&v125=en-us&v128=am&v132=ir&v175=mcafee%C2%AE%20pc%20optimizer&v179=%24119.99&v198=undefined%7Cundefined%7Cundefined&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/3a196d5b46ba14ca97b796b8.png",
+    "mime": "image/png",
+    "url": "https://c.evidon.com/pub/icong1.png"
+  },
+  {
+    "file": "assets/2212febed7378240ecb363e1.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s61466753128465?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A22%203%20300&sdid=2C27D9D2B155CF05-28ACB056F322CAE7&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event321&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/349fd003ca7399c0845c6e70.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s67347432540946?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A22%203%20300&sdid=5B28B80B57D8CAE8-204FF95D4437BBCC&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/7e0d924cb97331e6807f0e4b.gif",
+    "mime": "image/gif",
+    "url": "https://d2v83son8kay5v.cloudfront.net/1x1.gif?action=ct-init&hash=67ea8ac4&advertiserId=4015&errorName=&errorCause=&errorMessage=&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUYRt039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D01010000-ec8d-4318-8a00-03c36b2c2799"
+  },
+  {
+    "file": "assets/8497810dffa394d93f94206a.gif",
+    "mime": "image/gif",
+    "url": "https://www.ojrq.net/p/?return=&cid=44522&tpsync=no&auth="
+  },
+  {
+    "file": "assets/42f7ec9d4e67471dcec67e83.gif",
+    "mime": "image/gif",
+    "url": "https://collector-30568.us.tvsquared.com/tv2track.php?action_name=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&idsite=TV-6390453618-1&rec=1&r=592228&h=14&m=57&s=22&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUYRt039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D01010000-ec8d-4318-8a00-03c36b2c2799&urlref=https%3A%2F%2Ffastdltrk.com%2F&_id=074f78f4e8e0e1fd&_idts=1798055842&_idvc=0&_idn=1&_viewts=&cvar=%7B%225%22%3A%5B%22PAGEVIEW%22%2C%22%7B%5C%22rev%5C%22%3A%5C%22%5C%22%2C%5C%22prod%5C%22%3A%5B%5C%22662%5C%22%5D%2C%5C%22id%5C%22%3A%5C%22payment%5C%22%2C%5C%22promo%5C%22%3A%5C%221724%5C%22%7D%22%5D%7D&pdf=1&qt=0&realp=0&wma=0&dir=0&fla=0&java=0&gears=0&ag=0&cookie=1&res=1365x900&_cvar=%7B%225%22%3A%5B%22session%22%2C%22%7B%5C%22user%5C%22%3A%5C%2291372559044076665568852700801423662610%5C%22%7D%22%5D%7D&gt_ms=224"
+  },
+  {
+    "file": "assets/3afbdacc680d18d54e1b1768.gif",
+    "mime": "image/gif",
+    "url": "https://collector-30568.us.tvsquared.com/tv2track.php?action_name=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&idsite=TV-6390453618-1&rec=1&r=292618&h=14&m=57&s=22&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUYRt039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D01010000-ec8d-4318-8a00-03c36b2c2799&urlref=https%3A%2F%2Ffastdltrk.com%2F&_id=074f78f4e8e0e1fd&_idts=1798055842&_idvc=0&_idn=1&_viewts=&cvar=%7B%225%22%3A%5B%22%22%2C%22%22%5D%7D&pdf=1&qt=0&realp=0&wma=0&dir=0&fla=0&java=0&gears=0&ag=0&cookie=1&res=1365x900&_cvar=%7B%225%22%3A%5B%22session%22%2C%22%7B%5C%22user%5C%22%3A%5C%2291372559044076665568852700801423662610%5C%22%7D%22%5D%7D&gt_ms=224"
+  },
+  {
+    "file": "assets/4312497bef5d5b83738b44ab.gif",
+    "mime": "image/gif",
+    "url": "https://www.google.com/pagead/1p-user-list/740246542/?random=1798055842447&cv=11&fst=1798052400000&fmt=3&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6ch0h2v883266441za208zd883266441xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~120213116~120385422~123322201~124411063~125040403~125040411&u_w=1365&u_h=900&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUYRt039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D01010000-ec8d-4318-8a00-03c36b2c2799&ref=https%3A%2F%2Ffastdltrk.com%2F&rcb=6&frm=0&tiba=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&did=dYmQxMT&gdid=dYmQxMT&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=572277562.1798055842&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.108%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.108&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&is_vtc=1&cid=CAQS0wEAogo4dfZ28tDU1TcOyeI-a9LdTHK_W9NEbK845FAIqmozeqwzx3dOk4BrS0JuZXbmN-0KrWcxS0FFt8lCFlu3d-12cDa8t8XKBJ5y9Vmb8eEz2uh8JlHieUYPrfunvPG_7U32OoQdfMxxSlA_2tvbYfhwCDf0pB4noFLmTFvJyhz2e9To5otxZ_e43JuEAJl8GvMV3cnVrlaW5pNHlqtBpzeBkXZ7H6zxsJtK_jpDWzaq10jp1rTgCnxzXVNzbR-wemw2SSxx4toHL3iIVH59cdUL&random=2432377364&rmt_tld=0&ipr=y"
+  },
+  {
+    "file": "assets/a02b76f15d05f9a97acc4d93.gif",
+    "mime": "image/gif",
+    "url": "https://www.google.com/pagead/1p-user-list/740246542/?random=1798055842415&cv=11&fst=1798052400000&fmt=3&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6ch0h2v883266441za208zd883266441xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~120213116~120385422~123322201~124411063~125040403~125040411&u_w=1365&u_h=900&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUYRt039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D01010000-ec8d-4318-8a00-03c36b2c2799&ref=https%3A%2F%2Ffastdltrk.com%2F&rcb=6&frm=0&tiba=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=572277562.1798055842&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.108%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.108&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&is_vtc=1&cid=CAQS0wEAogo4ddgFzYmUFfEfiOCGSRxkv0bZDC2DMf_xhheZdeV18MGpo1aXhp6j9agMaUH6mQpmhh7z6c1AxVxgEnhjgn9kjMtqfDAKkUA21TA7bE8lCV15O-0bGG_9FIcKHxbVpc80IFXMNQ3k8HvIXBdfXhli00L87YR2Auc4k3f-yBZsBJva198qRVX7ctgY3lgBAYEbRPchg8_ggsX1qWkLkfGCK9lP8XGLLG4AvEh9IldS-pX8rvQjVMOdpzOpyMGvvWdnj5_1I7tJv5fD5Yf_Fnnp&random=1944487650&rmt_tld=0&ipr=y"
+  },
+  {
+    "file": "assets/7fb8ebb06e9c330b2f8ba5c1.gif",
+    "mime": "image/gif",
+    "url": "https://sp.analytics.yahoo.com/sp.pl?a=10000&d=Wed%2C%2023%20Dec%202026%2019%3A57%3A22%20GMT&n=5&b=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&.yp=10180750&f=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUYRt039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D01010000-ec8d-4318-8a00-03c36b2c2799&e=https%3A%2F%2Ffastdltrk.com%2F&enc=UTF-8&yv=1.17.2&tagmgr=tealium%2Cgtm"
+  },
+  {
+    "file": "assets/1fc99a77c16c6390c84519bd.gif",
+    "mime": "image/gif",
+    "url": "https://adservice.google.com/ddm/fls/z/dc_pre=CMypz_un6pgDFaAaVgUdO_UcSA;src=13175879;type=cp;cat=mcafe001;rcb=2;ord=3007998820672;npa=0;auiddc=*;u1=www.mcafee.com;u3=https%3A%2F%2Fwww.mcafee.com%2Fcontent%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html;u4=662;u5=new;u6=1724;gdid=dYmQxMT;uaa=x86;uab=64;uafvl=Google%2520Chrome%3B159.0.8154.108%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.108;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=IFA;gtm=45fe6ch0h2v9167479346za200zb883266441zd883266441xecxf1;gcs=G111;gcd=13n3n3n3n5l1;dma=0;dc_fmt=2;tag_exp=115938465~115938469~120213116~120385423~123322201~125040403~125040411;epver=2;ref=https%3A%2F%2Ffastdltrk.com%2F;dc_random=1798055842_GtZQmruUAj9C9ZSKCHfdJz2New5_0PugQw;_dc_test=1;~oref=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUYRt039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D01010000-ec8d-4318-8a00-03c36b2c2799"
+  },
+  {
+    "file": "assets/494c282031c18ec65465d6ab.gif",
+    "mime": "image/gif",
+    "url": "https://adservice.google.com/ddm/fls/z/dc_pre=CNeqz_un6pgDFUA1iAkd9oUiFg;src=13175879;type=cp;cat=mcafe000;rcb=2;ord=8193889418693;npa=0;auiddc=*;u1=www.mcafee.com;u2=91372559044076665568852700801423662610;u3=https%3A%2F%2Fwww.mcafee.com%2Fcontent%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html;u4=662;u5=new;u6=1724;u7=en-us;u8=united%20states;u9=USD;u10=%24119.99;gdid=dYmQxMT;uaa=x86;uab=64;uafvl=Google%2520Chrome%3B159.0.8154.108%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.108;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=IFA;gtm=45fe6ch0h2v9167479346za200zb883266441zd883266441xecxf1;gcs=G111;gcd=13n3n3n3n5l1;dma=0;dc_fmt=2;tag_exp=115938465~115938469~120213116~120385423~123322201~125040403~125040411;epver=2;ref=https%3A%2F%2Ffastdltrk.com%2F;dc_random=1798055842_PLeGp-fcabcUHbSfsCVWZiRLud2PV7TeGg;_dc_test=1;~oref=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUYRt039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D01010000-ec8d-4318-8a00-03c36b2c2799"
+  },
+  {
+    "file": "assets/39a4306eb0e23dbc94987a08.gif",
+    "mime": "image/gif",
+    "url": "https://www.google.com/pagead/1p-conversion/11417955682/?random=907306275&cv=9&fst=1798055842844&num=1&npa=1&label=T4BtCPCrkekcEOLawMQq&guid=ON&resp=GooglemKTybQhCsO&eid=375603260%2C466465925%2C512247838%2C658953496&u_h=900&u_w=1365&ig=1&auid=572277562.1798055842&frm=2&url=https%3A%2F%2F13175879.fls.doubleclick.net%2Factivityi%3Bdc_pre%3DCMypz_un6pgDFaAaVgUdO_UcSA%3Bsrc%3D13175879%3Btype%3Dcp%3Bcat%3Dmcafe001%3Brcb%3D2%3Bord%3D3007998820672%3Bnpa%3D0%3Bauiddc%3D572277562.1798055842%3Bu1%3Dwww.mcafee.com%3Bu3%3Dhttps%253A%252F%252Fwww.mcafee.com%252Fcontent%252Fconsumer%252Fen-us%252Fipz%252Fcheckout%252F2web%252Fpayment.html%3Bu4%3D662%3Bu5%3Dnew%3Bu6%3D1724%3Bgdid%3DdYmQxMT%3Buaa%3Dx86%3Buab%3D64%3Buafvl%3DGoogle%252520Chrome%253B159.0.8154.108%257CNot%25252FA)Brand%253B8.0.0.0%257CChromium%253B159.0.8154.108%3Buamb%3D0%3Buam%3D%3Buap%3DWindows%3Buapv%3D19.0.0%3Buaw%3D0%3Bpscdl%3Dnoapi%3Bfrm%3D0%3B_tu%3DIFA%3Bgtm%3D45&ref=https%3A%2F%2Fwww.mcafee.com%2F&top=https%3A%2F%2Fwww.mcafee.com%2F&hn=www.googleadservices.com&fmt=3&ct_cookie_present=false&crd=CLTesQII8t-xAgit4bECCK_hsQIIobixAgixwbECCLDBsQIIscOxAgiKxbECCMLJsQII1-ixAgi0xrECCOHTsQII3_OxAgiH27ECCNPFsQII68yxAgjtzrECCNXPsQIIivKxAgj02rECCOLqsQII6O6xAgi48rECCJLrsQII-eqxAgic9LECCJfUsQIIyduxAgim3bECCLDesQIIgNuxAgjN4bEC&cerd=ChTI7L4ty6O_Lb6lvy3Grb8tgMG_LQ&fsk=ChEIgP-t2QYQ1fGd7tWWto-AARIsABA7F56g6DJy1Zvj7g8CG0lLZScle3mVWU77qQAvIfC1r3Lii9Q-Uod5tOkaAoam&pscrd=IhMI85PX-6fqmAMV2DWICR09HxzuOiVodHRwczovLzEzMTc1ODc5LmZscy5kb3VibGVjbGljay5uZXQvQlhDaEVJZ1AtdDJRWVFoTWlHdmJ5emtkM1hBUkl0QUpCWWhIMkg5VVdOZmVNam9QRjczakU2bk4xb08ybFFNZGhPSnR3ZmplTHVOUW9kam9iNUdfVVhWZXgwegwICWIICAAQABgAIAA&is_vtc=1&vdi=1&cid=CAQSvgEAogo4dVA8w9LV1BFSegOeChGoJW4d4o7JDbG9Z-EcPBbil0iNY-v2lZU5dXWsWgFydzoaM37Ytm2OFE2sFnGbF-qJhxghlewfCKxAoy0A4q9Le1pCTZBYhX7dHzgaZiPRiU-6g92bphVseZvI3jbMovyvyYKCLMUA75poiAW9Nhm4KcaIYlPMyMrgM8Bfhqi1STw2sPjt4uQQdXgdsCsCAcfQk_8QaUGMZzC39d7u1O-BTmMtE4vIHtjpAa12&random=2465410338&resp=GooglemKTybQhCsO"
+  },
+  {
+    "file": "assets/263d78f4ccca83c418457cd9.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s69166351010169?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A40%203%20300&sdid=3BE3B04A3E908CFF-2F10A0FE55F3F123&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event110&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=72&AQE=1"
+  },
+  {
+    "file": "assets/5e2986d2239e542db3d324ae.png",
+    "mime": "image/png",
+    "url": "https://shopper.shop.pe/pixel.png?info=eyJpZHNob3BwZXIiOiI2YWUxZTVkMWM2MGRiNTg4ZjQ2NWEwZWIiLCJzZXNzaW9uX2lkIjoiMGFhMTJlN2FjOGYzNDAyZTk1N2YxZDc5MzE3MTRhZTAiLCJlbWFpbF9zaGEyNTYiOiI2NTdhMWM3NTUyYjAwYTRhMDk2ODFmOWQ3NzNlNGEwYzcwZDUwY2EyNmEwMmMzZGU2OGFmNTEyNjAwOGJmOWZkIn0="
+  },
+  {
+    "file": "assets/947fd4e034a21630eae4381e.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s61950854182195?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A40%203%20300&sdid=60F495CCB1996E68-7242A23CE3B58385&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event74&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/46a795a81214e3315bbd72d0.gif",
+    "mime": "image/gif",
+    "url": "https://www.google.com/pagead/1p-user-list/740246542/?random=1798055860257&cv=11&fst=1798052400000&fmt=3&bg=ffffff&guid=ON&async=1&en=form_start&gtm=45be6ch0h2v883266441za200zd883266441xecxf1&gcd=13n3n3n3n5l1&dma=0&tag_exp=115616986~115938465~115938469~120213116~120385422~123322201~124411063~125040403~125040411&u_w=1365&u_h=900&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUYRt039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D01010000-ec8d-4318-8a00-03c36b2c2799&ref=https%3A%2F%2Ffastdltrk.com%2F&rcb=6&frm=0&tiba=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&did=dYmQxMT&gdid=dYmQxMT&ae=a&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=572277562.1798055842&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.108%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.108&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&_tu=CA&data=event%3Dform_start&gap.fsrc=1&ept=9&is_vtc=1&cid=CAQS4QEAogo4ddTiH05nR_eg1Yq6j2ZnJ1-zFDCt_52B9zVZzR-cDK1HOJ678QJGoLrq7KsMlAvbyArE6kpeOM4bfjDz3cPh1tUKJTKfpMo0nsxDt6T3-bS1pY1KCGp39qBicE_-Ci79iPjYPD-z2v3fvJ4maC8is4HSQysmaMHqEIBhS46VeRceyN7e8bxPEfmW6YCM6Tr92UNGgyw0vLSlJS9lmdQAVx-BtF-OS4TtKJnwh2qu2Un9h4X91ukivMNI08epqAjVONxb-DYPeP63oFVB8uhcLweRBXYY3gFQ8FM71m4&random=2516802056&rmt_tld=0&ipr=y"
+  },
+  {
+    "file": "assets/f7580de147e03f944ff0ed89.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s63023364858291?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A40%203%20300&sdid=6FCB1E28D6360B84-41519AD08E9A5DFE&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v105=new&v106=email&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=30&AQE=1"
+  },
+  {
+    "file": "assets/f8caf7622a9d740f6d215e87.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/circle-exclamation-mark.svg"
+  },
+  {
+    "file": "assets/f2bc268cfc70686c545a86e3.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s61266470289901?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A52%203%20300&sdid=3D2917B760DD9A4B-24AB65C02857F3AF&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=40&AQE=1"
+  },
+  {
+    "file": "assets/ee6cc19e23194bcf4febd282.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s67476302021228?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A52%203%20300&sdid=58B2F00CB77B1329-56E4457D71EB68DD&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/4aa1a4962b31b0cfc3d14f05.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s66672789678899?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A58%203%20300&sdid=61694275E31C75A6-0BBA03DDA18D9B6C&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event186&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=27&AQE=1"
+  },
+  {
+    "file": "assets/87c7a6ab3147929b3cd73d69.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s62090340481817?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A57%3A58%203%20300&sdid=4089C1EF30FEC8C3-5DAE4E77C7DF889F&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event203&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/1ed81f2b8ac7ac60475a1010.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s63151314579600?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A3%203%20300&sdid=79E58EE10BE08876-18BBB6CB47C9C01F&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event206&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=48&AQE=1"
+  },
+  {
+    "file": "assets/72fb4e3997d45d4ceddc8115.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s64563001944189?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A5%203%20300&sdid=24E52EAD0B3D5095-6FB6D1C095140D67&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event207&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=537&AQE=1"
+  },
+  {
+    "file": "assets/01b3dd47dbda4e4f6f5d38f1.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s67244288720407?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A27%203%20300&sdid=209D727536C58DD3-1E00A56742FEB037&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event204&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=66&AQE=1"
+  },
+  {
+    "file": "assets/d85ad9921d063b3c1b7582e4.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s68005912726805?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A28%203%20300&sdid=22EF26235D83A6B2-54399ACCB0547C2B&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event205&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=60&AQE=1"
+  },
+  {
+    "file": "assets/0ccfd198c7b426f49bb6f66b.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s66136651500666?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A30%203%20300&sdid=6EC3A778FE6DF434-6127738B0AEB4160&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event208&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=153&AQE=1"
+  },
+  {
+    "file": "assets/4e40c9d535638e5cbf5c0ee9.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s68427325352478?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A30%203%20300&sdid=3E65F16F9E7B4AFE-7182B44553CBBAB2&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event314&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=56&AQE=1"
+  },
+  {
+    "file": "assets/a115f0bdca2d17acd7fb2766.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s62615850678361?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A31%203%20300&sdid=1A7C88200144B6F3-05EC30AB3539F074&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event316&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&c.&a.&activitymap.&page=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&link=Alabama&region=state-listbox&.activitymap&.a&.c&pid=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&oid=javascript%3Avoid%280%29&ot=A&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=51&AQE=1"
+  },
+  {
+    "file": "assets/32294530e464af43cf17f68f.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s6922766992073?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A38%203%20300&sdid=5898F6D342249A68-6CD78B6EE29B7A4C&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event316&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&c.&a.&activitymap.&page=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&link=Alaska&region=state-listbox&.activitymap&.a&.c&pid=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&oid=javascript%3Avoid%280%29&ot=A&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=56&AQE=1"
+  },
+  {
+    "file": "assets/80651f34ddcb71a106472baf.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s64377601844033?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A43%203%20300&sdid=3F629CE818D858B6-5883DA184C248EBF&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event315&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&c.&a.&activitymap.&page=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&link=New%20York&region=state-listbox&.activitymap&.a&.c&pid=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&oid=javascript%3Avoid%280%29&ot=A&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=95&AQE=1"
+  },
+  {
+    "file": "assets/1da742286dc4055ae20dd338.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s62529486286181?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A52%203%20300&sdid=6B9F35E8D3250D38-1D3F961A3C4D1D5D&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event2&c2=SinglePage%20v3%20CTA%20button&v2=SinglePage%20v3%20CTA%20button&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&c7=Nav%20Element-SinglePage%20v3%20CTA%20button&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=59&AQE=1"
+  },
+  {
+    "file": "assets/dc61c4a4451f6b05af861605.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s69600953772082?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A53%203%20300&sdid=2D2EF300B97AC676-43BBF40003EA523C&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event111&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&pe=lnk_o&pev2=no%20link_name&c.&a.&activitymap.&page=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&link=Buy%20Now&region=BODY&.activitymap&.a&.c&pid=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&oid=function%28%29%7Bt.context.processCartForm%28t.context%2Cel%29%7D&oidt=2&ot=A&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=42&AQE=1"
+  },
+  {
+    "file": "assets/34de2ef6781526d17776079b.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s6404445983885?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A53%203%20300&sdid=7CEDC25A2549C902-3BE9ADF7728EB6BB&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event112&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&v178=McAfee%2B%E2%84%A2%20Advanced%20-%20Family%20-%20%24119.99&v179=%24130.64&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/0246fb8c686f7c2b03ee4a00.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s64346256043551?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A53%203%20300&sdid=4B2FD03B98594064-42393E17BAF5AB19&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event113%2Cevent111&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v36=CreditCard&v37=new&v124=direct&v128=am&v133=visa&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/d55cd3cf5790f0a9030cb8eb.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s64055517931147?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A53%203%20300&sdid=501AC5A4D2EFD1B1-59DC1495B856299B&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event190&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&v140=crosssell&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=72&AQE=1"
+  },
+  {
+    "file": "assets/3bc80d08b2cf018e1374c523.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s69218806944488?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A58%3A53%203%20300&sdid=2AEA0F3915CE68F4-61662A220BA5DF30&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event258&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v130=crosssell%20smallscreen&v133=visa&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/fd475e2783bd226aa7602f3d.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s69354617929490?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A59%3A2%203%20300&sdid=674E9A972112205C-758EB4AF454D8064&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event2&c2=SinglePage%20v3%20Skip&v2=SinglePage%20v3%20Skip&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&c7=Nav%20Element-SinglePage%20v3%20Skip&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=37&AQE=1"
+  },
+  {
+    "file": "assets/3473c81e0ef013df616a440e.css",
+    "mime": "text/css",
+    "url": "https://www.mcafee.com/E8QwVz/JgM38/_KDzw/qSku/XQO1Yt/VjJe/DChNaQE/gV3pX"
+  },
+  {
+    "file": "assets/18bf1b7778d941d93c2cd95e.css",
+    "mime": "text/css",
+    "url": "https://www.mcafee.com/E8QwVz/JgM38/_KDzw/qSku/XQO1Yt/VjJe/VjJvKEh/SbUlY"
+  },
+  {
+    "file": "assets/3473c81e0ef013df616a440e.css",
+    "mime": "text/css",
+    "url": "https://www.mcafee.com/E8QwVz/JgM38/_KDzw/qSku/XQO1Yt/VjJe/DChNaQE/gV3pX"
+  },
+  {
+    "file": "assets/80a7edd96f5f8cb75977bfe9.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.akamai.com/site/ko/images/logo/akamai-logo1.svg"
+  },
+  {
+    "file": "assets/af56f2d3d9857c1074915cd4.bin",
+    "mime": "application/octet-stream",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/resources/fonts/McAfeeSans-Light.woff2"
+  },
+  {
+    "file": "assets/cf9da9982f8d3868b8d85e79.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s68237754588297?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A59%3A16%203%20300&sdid=00B831352D8B2A88-1B445A1F89B78B9D&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event190&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unknown&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=new&v124=direct&v128=am&v133=visa&v140=oauth-otp&pe=lnk_o&pev2=no%20link_name&c.&a.&activitymap.&page=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&link=Skip&region=crosssell&.activitymap&.a&.c&pid=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&oid=function%28%29%7Bt.context.processCartForm%28t.context%2Cel%29%7D&oidt=2&ot=A&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=77&AQE=1"
+  },
+  {
+    "file": "assets/a6b1ae9b27d402b69a6e8619.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+  },
+  {
+    "file": "assets/f05b7e1c85608eb30c6dee75.css",
+    "mime": "text/css",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/theme-consumer-checkout-default.min.css?ver=150.0"
+  },
+  {
+    "file": "assets/1ab3bbad71afb31a573dfb8c.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/m-shield.svg"
+  },
+  {
+    "file": "assets/49c470a85c03b7144e7a4764.avif",
+    "mime": "image/avif",
+    "url": "https://www.mcafee.com/content/dam/ipz/consumer/en-us/payment-icons/logo_paypal.png"
+  },
+  {
+    "file": "assets/6d11a50418f28b0d59d2a429.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/secure-checkout-blue-icon.svg"
+  },
+  {
+    "file": "assets/d9f4241e02cf7a643911c9ff.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/alert-danger-icon.svg"
+  },
+  {
+    "file": "assets/dea96f9704796a5e33fbc239.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/cvv_tooltipImage.png"
+  },
+  {
+    "file": "assets/24b05419897c2b609e48020d.css",
+    "mime": "text/css",
+    "url": "https://www.mcafee.com/E8QwVz/JgM38/_KDzw/qSku/XQO1Yt/VjJe/OmwdSGR/5IyxY"
+  },
+  {
+    "file": "assets/52d84b4132cd7fed7b5867d2.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/icn-30.svg"
+  },
+  {
+    "file": "assets/84a2c0bc5244a079365c2e89.webp",
+    "mime": "image/webp",
+    "url": "https://www.mcafee.com/content/dam/ipz/consumer/en/company-logo/mcafee_170x33.png"
+  },
+  {
+    "file": "assets/4e417739a0cfd2ffe2641384.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/content/dam/ipz/consumer/en-us/icons/remove_icon.png"
+  },
+  {
+    "file": "assets/dcff874b2f77a18ac57c1682.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/content/dam/ipz/McAfeeAI.png"
+  },
+  {
+    "file": "assets/3146b2f2e889ee37ed6491af.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/deepfake1.svg"
+  },
+  {
+    "file": "assets/472701eb49743f680b6aa789.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/deepfake2.svg"
+  },
+  {
+    "file": "assets/f41e40fe9b5c2561103ecada.avif",
+    "mime": "image/avif",
+    "url": "https://www.mcafee.com/content/dam/ipz/consumer/unified-cart/upgrade-notify.png"
+  },
+  {
+    "file": "assets/d4f22c95748927b9b96c160d.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/ipt/new-skin/McAfee-logo-with-shield.svg"
+  },
+  {
+    "file": "assets/e66aca3b1b314b638de5f88c.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2"
+  },
+  {
+    "file": "assets/b90e8e77615e0cf2fb0bfd61.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2"
+  },
+  {
+    "file": "assets/2524e37a409f80d0a151bf30.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2"
+  },
+  {
+    "file": "assets/adae7644e4724a80469d95e2.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/experience-fragments/consumer/en-us/ipz/checkout/payment_screens/web_redesign/braintreepaypal/redesign-master/_jcr_content/root/flexcard_copy_copy_c/flexcard_img.coreimg.png/1666068418887.png"
+  },
+  {
+    "file": "assets/2f052d6e563e0b1712f420fd.webp",
+    "mime": "image/webp",
+    "url": "https://www.mcafee.com/experience-fragments/consumer/en-us/ipz/checkout/screens/segmented_price_nopromo/master/_jcr_content/root/section/main_section_content/image.coreimg.png/1697089108335.png"
+  },
+  {
+    "file": "assets/774ec6cbda50b02dea2f6778.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/resources/img/flags.png"
+  },
+  {
+    "file": "assets/fd0902f56522c490a553b2b9.avif",
+    "mime": "image/avif",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/abtest/paypal-new-icon.png"
+  },
+  {
+    "file": "assets/8b00ed9ac8731642848b7dc2.png",
+    "mime": "image/png",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/abtest/credit-card-icon.png"
+  },
+  {
+    "file": "assets/4f1024f67006a547bd80eaa0.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/pymt-icon-visa.svg"
+  },
+  {
+    "file": "assets/0fada183031495e1387732f2.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/pymt-icon-mc.svg"
+  },
+  {
+    "file": "assets/2c45c84a7b45457ff46adc33.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/pymt-icon-amex.svg"
+  },
+  {
+    "file": "assets/2844e45e422c7b6597260b4c.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/pymt-icon-disc.svg"
+  },
+  {
+    "file": "assets/920d2f2d73cf3657bb132910.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/jcb.svg"
+  },
+  {
+    "file": "assets/1511bfadcf436f75bdad16b6.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/payment-icons/union-pay.svg"
+  },
+  {
+    "file": "assets/b78bd32767ea0ca3a8f49e1c.bin",
+    "mime": "application/octet-stream",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/resources/fonts/fontawesome-webfont.4.4.0.woff2"
+  },
+  {
+    "file": "assets/de906b5523d0e63a1696e8b3.svg",
+    "mime": "image/svg+xml",
+    "url": "https://www.mcafee.com/content/dam/ipz/images/ic-info.svg"
+  },
+  {
+    "file": "assets/d9637dce6b158a407b0648a2.bin",
+    "mime": "application/octet-stream",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/resources/fonts/McAfeeSans-Regular.woff2"
+  },
+  {
+    "file": "assets/616d08809ddd2c11d04beb12.bin",
+    "mime": "application/octet-stream",
+    "url": "https://www.mcafee.com/etc.clientlibs/mcafee-consumer-wcm-themes/ipz/resources/fonts/McAfeeSans-Bold.woff2"
+  },
+  {
+    "file": "assets/bd2660b3ebf50e6bf1b7f59b.png",
+    "mime": "image/png",
+    "url": "https://imgs.signifyd.com/fp/clear.png"
+  },
+  {
+    "file": "assets/b7a2e37c9f8480d6c33fb0d5.png",
+    "mime": "image/png",
+    "url": "https://w2txo5aaubl7mj7j2kke6ugkx6hxtp6aqpbswwvj41c258ae42e96b82alp.g.aa.online-metrix.net/IuiIja00Jn5jchfb?9f43db98d40d8828=_-MpqB8QRulqAclxUJPnuooxS2kjzHwPwDP5XGtnlT11VGkqgRhqiQlQgt9CsG7K7lLcuAPnIPtE6navPxskhUHYDblRM0pLuyFczSWSf1lq7v5_F7TBaDG0cU3jNyijDM58j9cHj2fbNshuRwykiFOnexVgioeYjBhZ"
+  },
+  {
+    "file": "assets/7fa8fd28a866377694d1bcd2.png",
+    "mime": "image/png",
+    "url": "https://h.online-metrix.net/ZQbPHRB5lnTomuIe?f4270f4ef8411614=ZBoV6PzMqA_bnPoEkmDkhNoNr99qzGEh7z0kNp9e_c3iq5k-jUghhC4MfNmbJy6dkkdF1wJZYzVngYiVGj3WgkApeaUJM9ZaPQ-IRCslNfS86duNtIvl0fAZ0vh2_mqYiyoXZkFN6m1zTRiN9x2zxcc0L_FT3HZTPqCyj-hT7VvDv-XmsIgjTBBWnwEAo8FS3JpSelMsByfK32XwP48&jf=34313e26736b645d7a6e643d746c725d3b58424c584b553d6c5743427950495826716b6c5f646974653f31353138303535303433247161665d767978653f7f65623a656b6471632e73696c5f6b67793f3b30353933383131323438353063383e343a6b653364303a3033323e30383a613834343a6b653364303b3033323538313630303830366d31623034383937363030666b31356736323d3838393230636764603d633b3a643f353b3e303365643f3531323c32633b66313366366a6533623969643263616c3a3233326c63663d643938656a3764316935306c35363b32603f656231333065333a34383b3133666e393739326430656c613a313e66383131306734636e362673696c5f716b65353132363538323039303062356d3931613962646a61393037606c623433616e663a3b6030673167323f35633a393933333e616735383437396261313264303538373769663461373c346132323a30373a613635393c3067643035386d32623562603b656233666d636332633a336635383f32303f663063663a3163326b37656e34653163313d353033306b316637247b6b64703d39"
+  },
+  {
+    "file": "assets/541b4ce8824b944d4edb11cb.png",
+    "mime": "image/png",
+    "url": "https://imgs.signifyd.com/12dVkrNVFdOcgwJx?9a0381f7341c6d43=HNeXOdl6ZfaDZJPyIA_v017HL_bLnzviAQF-gZQypYVLsxxeFYdFXiEouwqNp4WvR6b4hWQsRXkO4mgt4wgbrRn48eQODL9ggKofMNTGexOA3wU3fmMOrbh_DmjX1i9oCY-FnrnC44Qe7J8ZObTmnSHhbOomKkgtUIOR2mI81ji0E705YvfxNCFTf0EmPlvdEiu5hId2VpamSlBKx3Y&jf=34313c26736b645d7a6e643d746c725d43416534606c6364373a794151357a3a26716b6c5f646974653f31353138303535303433247161665d767978653f7f65623a656b6471632e73696c5f6b67793f3b30353933383131323438353063383e343a6b653364303a3033323e30383a613834343a6b653364303b30333235383136303038303630353631326b33363b6b656131633261613b6e613538306b61303b3a3e346164366a626631316230376a3130676e39323937323761313f303862303c343b613b313b3231636d303a3a316437346b3763343966343e30373335606b626161356a3534663b3e306737663c303139636230366d6663633a37653039343536676e632673696c5f716b65353132363438323038343334373b3761353138396c65313b38336b636465316a303234343e633066623933603c31623035303532363d65616b30353a353331613239653c6160373738323030303d39376d323639623e303b333b37636d63323a63323f383232366a633a30633e336761656e37363c663564646b3766323063316a64353a313a69353563313d3824716b6e703f32"
+  },
+  {
+    "file": "assets/2c0370ccb4186d7557734be3.png",
+    "mime": "image/png",
+    "url": "https://imgs.signifyd.com/iMtslb_rclCOaMIa?c588d1d61276174a=2r7aa4Mu-XWkpQ1YmxtHLqnjUaiqJV9lv2w6fAZya26IJrdYLJw8uz2Ub1sn47fogP_appB2ajMmqJgj8xsrkZWGCGknSUKIdx-da3XwOvtdFVuTj-uOle4rUPmu41tpHRee894Ra2V0IHrrxjIy_w7PrQF-Fb0e51PezLg"
+  },
+  {
+    "file": "assets/e94961da1770ff207ae97a39.png",
+    "mime": "image/png",
+    "url": "https://imgs.signifyd.com/RZ1Lt_Qfgcfa6sVw?0c21817e558209e7=JdPYrrNd_t7IG_d7GPYF5uJ3lo5aDMYnVYvFzYBZ-o1aBp-BA6c3y5TMC4ZTX41d8OFm9fc9pRVl0c5BGzF8YaQE6-2EGTcYT5YK9qr4G6cbVbldC3VoPyyL7Zm3hTW5tji9qxEzyy4sotheQxvvirHeEE9wuNubUU-SLE8"
+  },
+  {
+    "file": "assets/8d2f8724d065a0535e58dcc6.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s66005975168222?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A59%3A30%203%20300&sdid=2A631E931D7D1CFC-7C6E3EED788974CB&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event25%2Cevent28%2Cevent200%2Cevent273%2Cevent1&products=%3B662%3B%3B%3B%3BeVar61%3Dpaid&aamb=6G1ynYcLPuiQxYZrsz_pkqfLG9yMXBpb2zX5dvJdYQJzPXImdj0y&c1=payment&v1=payment&l2=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&c7=Page%20Name-payment&v7=na&c8=www.mcafee.com&v8=new&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unauthenticated%3A%20existing&v20=na&v21=united%20states&v23=11%3A30AM&v24=Wednesday&v27=2web&v28=payment&c31=singlepage%20v3&v31=singlepage%20v3&c33=web&v33=web&v35=usd&v36=creditcard&v37=cof&v53=en-us%3Adirect%3Aaff%3Amaf&v86=662-1%20years&v105=new%20user&v106=%2C%2C&v114=ir&v115=1934383&v124=direct&v125=en-us&v128=am&v132=ir&v175=mcafee%C2%AE%20pc%20optimizer&v179=%24119.99&v198=undefined%7Cundefined%7Cundefined&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/8d82d3151576844159ef379f.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s61921504503975?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A59%3A30%203%20300&sdid=60BC09496BA8FE6E-0D4CB4A6972756E2&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event321&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/b8639ed462fa24812283efa8.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s64804573228199?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A59%3A30%203%20300&sdid=275231A31A553A01-6961ACAFD4C2BCB0&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event287&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/c8fcef89c80ae98407aef189.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s62328432315254?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A59%3A30%203%20300&sdid=42949EFE3DF2ADC2-10D708ECD802FC80&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v64=1100289903256299FA9F498CE48CDA8&v186=ce6714bd-a49f-417e-ab89-799cf627ce65&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/21460b5c03225691b94bede9.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s61212887166664?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A59%3A30%203%20300&sdid=116E1BA390C825AF-404EDF1FE7AE49C1&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event110&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unauthenticated%3A%20existing&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=cof&v124=direct&v128=am&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/7af8ced3cb0f6519401809d0.gif",
+    "mime": "image/gif",
+    "url": "https://d2v83son8kay5v.cloudfront.net/1x1.gif?action=ct-init&hash=67ea8ac4&advertiserId=4015&errorName=&errorCause=&errorMessage=&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUdxJ039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D0d010032-9f34-4262-bc00-12376b2c281a"
+  },
+  {
+    "file": "assets/3a196d5b46ba14ca97b796b8.png",
+    "mime": "image/png",
+    "url": "https://c.evidon.com/pub/icong1.png"
+  },
+  {
+    "file": "assets/340be7d9bc47b175d365e48a.gif",
+    "mime": "image/gif",
+    "url": "https://sp.analytics.yahoo.com/sp.pl?a=10000&d=Wed%2C%2023%20Dec%202026%2019%3A59%3A30%20GMT&n=5&b=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&.yp=10180750&f=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUdxJ039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D0d010032-9f34-4262-bc00-12376b2c281a&e=https%3A%2F%2Ffastdltrk.com%2F&enc=UTF-8&yv=1.17.2&tagmgr=tealium%2Cgtm"
+  },
+  {
+    "file": "assets/95295540baa47f435406821d.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s69276393629880?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A59%3A30%203%20300&sdid=61E74F88123313C2-31043F5F62373ACE&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&events=event74&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v18=unauthenticated%3A%20existing&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&v37=cof&v124=direct&v128=am&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&AQE=1"
+  },
+  {
+    "file": "assets/c4cc23248e8f24f66cab16ef.gif",
+    "mime": "image/gif",
+    "url": "https://collector-30568.us.tvsquared.com/tv2track.php?action_name=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&idsite=TV-6390453618-1&rec=1&r=775445&h=14&m=59&s=31&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUdxJ039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D0d010032-9f34-4262-bc00-12376b2c281a&urlref=https%3A%2F%2Ffastdltrk.com%2F&_id=074f78f4e8e0e1fd&_idts=1798055842&_idvc=0&_idn=0&_viewts=&cvar=%7B%225%22%3A%5B%22PAGEVIEW%22%2C%22%7B%5C%22rev%5C%22%3A%5C%22%5C%22%2C%5C%22prod%5C%22%3A%5B%5C%22662%5C%22%5D%2C%5C%22id%5C%22%3A%5C%22payment%5C%22%2C%5C%22promo%5C%22%3A%5C%221724%5C%22%7D%22%5D%7D&pdf=1&qt=0&realp=0&wma=0&dir=0&fla=0&java=0&gears=0&ag=0&cookie=1&res=1365x900&_cvar=%7B%225%22%3A%5B%22session%22%2C%22%7B%5C%22user%5C%22%3A%5C%2291372559044076665568852700801423662610%5C%22%7D%22%5D%7D&gt_ms=87"
+  },
+  {
+    "file": "assets/da0391380aedabcc90c72c71.gif",
+    "mime": "image/gif",
+    "url": "https://collector-30568.us.tvsquared.com/tv2track.php?action_name=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&idsite=TV-6390453618-1&rec=1&r=942313&h=14&m=59&s=31&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUdxJ039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D0d010032-9f34-4262-bc00-12376b2c281a&urlref=https%3A%2F%2Ffastdltrk.com%2F&_id=074f78f4e8e0e1fd&_idts=1798055842&_idvc=0&_idn=0&_viewts=&cvar=%7B%225%22%3A%5B%22%22%2C%22%22%5D%7D&pdf=1&qt=0&realp=0&wma=0&dir=0&fla=0&java=0&gears=0&ag=0&cookie=1&res=1365x900&_cvar=%7B%225%22%3A%5B%22session%22%2C%22%7B%5C%22user%5C%22%3A%5C%2291372559044076665568852700801423662610%5C%22%7D%22%5D%7D&gt_ms=87"
+  },
+  {
+    "file": "assets/083ceb892e3a33ce88bf812d.gif",
+    "mime": "image/gif",
+    "url": "https://smetrics.mcafee.com/b/ss/mcafeewwconsumermain/1/JS-2.22.4/s66932024969767?AQB=1&ndh=1&pf=1&t=23%2F11%2F2026%2014%3A59%3A30%203%20300&sdid=51F64B986206E35B-49B0ECC0A7ABEEF3&mid=91372559044076665568852700801423662610&aamlh=9&ce=UTF-8&ns=mcafeeconsumer&cdp=2&g=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html&r=https%3A%2F%2Ffastdltrk.com%2F&cc=usd&c5=%5Bconsumer%3Aweb%5Dcart&v5=%5Bconsumer%3Aweb%5Dcart&c6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v6=%5Bconsumer%3Aweb%5Dbilling%20and%20payment&v7=na&c8=www.mcafee.com&c9=en-us&v9=en-us&v13=1724%3Aimpact%20affiliate%20%26%20partnerships&v14=direct&c15=consumer&v15=consumer&v20=na&v21=united%20states&c33=web&v33=web&v35=usd&pe=lnk_o&pev2=no%20link_name&s=1365x900&c=24&j=1.6&v=N&k=Y&bw=1365&bh=900&mcorgid=A729776A5245B1590A490D44%40AdobeOrg&lrt=76&AQE=1"
+  },
+  {
+    "file": "assets/32d4e4bd20d76045c49a4e94.gif",
+    "mime": "image/gif",
+    "url": "https://www.google.com/pagead/1p-user-list/740246542/?random=1798055970657&cv=11&fst=1798052400000&fmt=3&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1v883266441za208zd883266441xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938469~119860443~120213116~120385423~123322201~124896444~125040403~125040411&u_w=1365&u_h=900&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUdxJ039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D0d010032-9f34-4262-bc00-12376b2c281a&ref=https%3A%2F%2Ffastdltrk.com%2F&rcb=11&frm=0&tiba=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=572277562.1798055842&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.108%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.108&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&is_vtc=1&cid=CAQS4QEAogo4dVQD4aw8OITrMisuhUgjOqqn9VLST10foOPqNrK-kBTPi4oTZB5_mFnWDc1CIfsmGhV8nhYGISAcVOtnfKpPR_EyxGfrtqOAsb0ykexm4i-0SI_BDmPotQJmHxxPQ9PXM-WMSfs1P_2dqti0UHIfm1vTc1tsHQY4VI7f7fAVo-SqafLK__qmYU6vueKhPQ9UcgizB_sQz99SE-f43o2WCiyLJ_NLeYWb6PFC9gSX5HnTFN5xc097SD7yJhkPExkntoJdzXmtBYoNEIS9xw6vmxf-ACcYeDzxyaBJaMI&random=3635393496&rmt_tld=0&ipr=y"
+  },
+  {
+    "file": "assets/c6ba19e7c28f982c621c24eb.gif",
+    "mime": "image/gif",
+    "url": "https://www.google.com/pagead/1p-user-list/740246542/?random=1798055970693&cv=11&fst=1798052400000&fmt=3&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6cg1v883266441za208zd883266441xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938469~119860443~120213116~120385423~123322201~124896444~125040403~125040411&u_w=1365&u_h=900&url=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUdxJ039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D0d010032-9f34-4262-bc00-12376b2c281a&ref=https%3A%2F%2Ffastdltrk.com%2F&rcb=11&frm=0&tiba=Antivirus%20Software%20and%20Internet%20Security%20For%20Your%20PC%20or%20Mac%20%7C%20McAfee&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=572277562.1798055842&uaa=x86&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.108%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.108&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&is_vtc=1&cid=CAQS4QEAogo4dd0cfFTOJLoyG11OIx2kRKhTUh8EvbMdtQngT5kH5e9_728kDszySJDNSLC71k7auzXQOT5tjc6AeDQOr73Oh3MTkVVa-l6ioZJmAlK3Pzyl5Nmt0rdZ0-nnTl1xjEbf8YjMme8-rVfoJdEnIdhGGWg14reBUBtt-l_vscOJX0hxZKq9mUMuiMhVzfisgxIpq9r_RSNsFhOWOVGZ6kyB6A5fvCunWFcDLzboRzZIunOInHMOSirjYuRAUtVUNDXdJGwmhxUe3O7ZzLy4PkNv6fbw3OukOXNCGQL7I2k&random=2442895513&rmt_tld=0&ipr=y"
+  },
+  {
+    "file": "assets/b1e134758d9ca67c5abd42da.gif",
+    "mime": "image/gif",
+    "url": "https://adservice.google.com/ddm/fls/z/dc_pre=CIGW7bio6pgDFdwtiAkd-rspEg;src=13175879;type=cp;cat=mcafe000;rcb=10;ord=3403871673808;npa=0;auiddc=*;u1=www.mcafee.com;u2=91372559044076665568852700801423662610;u3=https%3A%2F%2Fwww.mcafee.com%2Fcontent%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html;u4=662;u5=cof;u6=1724;u7=en-us;u8=united%20states;u9=USD;u10=%24119.99;gdid=dYmQxMT;uaa=x86;uab=64;uafvl=Google%2520Chrome%3B159.0.8154.108%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.108;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=IFA;gtm=45fe6cg1v9167479346za200zb883266441zd883266441xecxf1;gcs=G111;gcd=13n3n3n3n5l1;dma=0;dc_fmt=2;tag_exp=115938466~115938469~119860443~120213116~120385423~123322201~124411062~125040403~125040411;epver=2;ref=https%3A%2F%2Ffastdltrk.com%2F;dc_random=1798055971_bx64wJqZauipR9IhZp-s17-IaXrMtT5hbg;_dc_test=1;~oref=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUdxJ039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D0d010032-9f34-4262-bc00-12376b2c281a"
+  },
+  {
+    "file": "assets/b5f9ae7b6af30cbf0ed74de3.gif",
+    "mime": "image/gif",
+    "url": "https://adservice.google.com/ddm/fls/z/dc_pre=CKCO7bio6pgDFbQSVgUdQYQPWg;src=13175879;type=cp;cat=mcafe001;rcb=10;ord=6338794435015;npa=0;auiddc=*;u1=www.mcafee.com;u3=https%3A%2F%2Fwww.mcafee.com%2Fcontent%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html;u4=662;u5=cof;u6=1724;gdid=dYmQxMT;uaa=x86;uab=64;uafvl=Google%2520Chrome%3B159.0.8154.108%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.108;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=IFA;gtm=45fe6cg1v9167479346za200zb883266441zd883266441xecxf1;gcs=G111;gcd=13n3n3n3n5l1;dma=0;dc_fmt=2;tag_exp=115938466~115938469~119860443~120213116~120385423~123322201~124411062~125040403~125040411;epver=2;ref=https%3A%2F%2Ffastdltrk.com%2F;dc_random=1798055971_dReSJE8AdJhwdu4KSsCIOjRHnNtpVTUY7w;_dc_test=1;~oref=https%3A%2F%2Fwww.mcafee.com%2Fconsumer%2Fen-us%2Fipz%2Fcheckout%2F2web%2Fpayment.html%3Firclickid%3D0KQyaSS4TxyZTYuR4nX%253AqxtyUkrTUdxJ039S0U0%26sharedid%3D15065%26irpid%3D1934383%26affid%3D1724%26csrc%3Dir%26ccoe%3Ddirect%26ccoel2%3Dam%26csrcl2%3D1934383%26irgwc%3D1%26afsrc%3D1%26culture%3Den-us%26moguid%3De7eec76d-18e4-439a-a940-37ae0ac6d6ea%26ccpubn%3Den-us%253Adirect%253Aaff%253Amaf%26tgclid%3D0d010032-9f34-4262-bc00-12376b2c281a"
+  },
+  {
+    "file": "assets/1e95045b84fceabf1c6e3aaa.gif",
+    "mime": "image/gif",
+    "url": "https://www.google.com/pagead/1p-conversion/11417955682/?random=1014134975&cv=9&fst=1798055971458&num=1&npa=1&label=T4BtCPCrkekcEOLawMQq&guid=ON&resp=GooglemKTybQhCsO&eid=375603261%2C466465926%2C512247838%2C658953496&u_h=900&u_w=1365&ig=1&auid=572277562.1798055842&frm=2&url=https%3A%2F%2F13175879.fls.doubleclick.net%2Factivityi%3Bdc_pre%3DCKCO7bio6pgDFbQSVgUdQYQPWg%3Bsrc%3D13175879%3Btype%3Dcp%3Bcat%3Dmcafe001%3Brcb%3D10%3Bord%3D6338794435015%3Bnpa%3D0%3Bauiddc%3D572277562.1798055842%3Bu1%3Dwww.mcafee.com%3Bu3%3Dhttps%253A%252F%252Fwww.mcafee.com%252Fcontent%252Fconsumer%252Fen-us%252Fipz%252Fcheckout%252F2web%252Fpayment.html%3Bu4%3D662%3Bu5%3Dcof%3Bu6%3D1724%3Bgdid%3DdYmQxMT%3Buaa%3Dx86%3Buab%3D64%3Buafvl%3DGoogle%252520Chrome%253B159.0.8154.108%257CNot%25252FA)Brand%253B8.0.0.0%257CChromium%253B159.0.8154.108%3Buamb%3D0%3Buam%3D%3Buap%3DWindows%3Buapv%3D19.0.0%3Buaw%3D0%3Bpscdl%3Dnoapi%3Bfrm%3D0%3B_tu%3DIFA%3Bgtm%3D4&ref=https%3A%2F%2Fwww.mcafee.com%2F&top=https%3A%2F%2Fwww.mcafee.com%2F&hn=www.googleadservices.com&fmt=3&ct_cookie_present=false&crd=CLTesQII8t-xAgit4bECCK_hsQIIobixAgixwbECCLDBsQIIscOxAgiKxbECCMLJsQII1-ixAgi0xrECCOHTsQII3_OxAgiH27ECCNPFsQII68yxAgjtzrECCNXPsQIIivKxAgj02rECCOLqsQII6O6xAgi48rECCJLrsQII-eqxAgic9LECCJfUsQIIyduxAgim3bECCLDesQIIgNuxAgjN4bEC&cerd=ChiR574tyOy-Lcyjvy2-pb8txq2_LYyxvy0&fsk=ChEIgP-t2QYQ1fGd7tWWto-AARIsABA7F57Wa4GJiGAcjtavjXQ90YncWqisGaN_eTQJlKX9_UO7fjWAlyA-zwMaAuGz&pscrd=IhMIldSAuajqmAMVKHRHAR0MxQBSOiVodHRwczovLzEzMTc1ODc5LmZscy5kb3VibGVjbGljay5uZXQvQlhDaEVJZ1AtdDJRWVFoTWlHdmJ5emtkM1hBUkl0QUpCWWhIMnVfQnp3Tk1hM3pSSHh3R3lmbnE0RG1hemFmZ3NMRUpwUVhPNnR0c2ZDbmYxbGpjVDhVOUoxegwICWIICAAQABgAIAA&is_vtc=1&vdi=1&cid=CAQSvgEAogo4dZ6ACSXsZ1cFf7Kqy_YKzVCIIFRjZ_BarneyGQ_WuHJ-DtmMLcYuu8YzaabM8yXzh6SBAGMPUF0K_eZAWBKOUvQ3qiTUaZ7ZHrt2dfmbUmzsJcH6xNErOAqVmEKFFZ0O99osKGq8vtXozjhGqT4anW8-5yiyX67njoz5GdJ01k2d6Y2qRVEFOYQeSNzSx0thfft26lLPj-KEwaUO9G1Gi-ETbeVUua6VF3ZDP2HZ08CVMM-4JunPAAAz&random=4117471550&resp=GooglemKTybQhCsO"
+  }
+]

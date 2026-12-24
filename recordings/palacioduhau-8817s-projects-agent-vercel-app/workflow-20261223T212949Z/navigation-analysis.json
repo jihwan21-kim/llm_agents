@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 7,
+  "observed_transition_count": 13,
+  "html_routes": [],
+  "js_route_hints": [],
+  "html_coverage": {
+    "anchor_tags": 0,
+    "form_tags": 7,
+    "button_tags": 385,
+    "role_button_tags": 0
+  },
+  "har_coverage": {
+    "entries": 30,
+    "script_entries": 13,
+    "first_party_scripts": 10,
+    "external_scripts": 3,
+    "script_bodies_analyzed": 13,
+    "unavailable_script_bodies": 0
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "click",
+        "outcome": "unfinished",
+        "observed": false
+      }
+    ],
+    "temporal_dom_candidates": [
+      {
+        "from": 4,
+        "to": 5,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      }
+    ],
+    "potential_reachable_states": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "potentially_unreachable_states": [],
+    "invalid_edges": 0,
+    "no_change_edge_count": 7,
+    "reachable_states": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "unreachable_states": [
+      5,
+      6
+    ]
+  },
+  "html_route_count": 0,
+  "js_route_hint_count": 0
+}

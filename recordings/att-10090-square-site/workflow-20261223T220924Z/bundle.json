@@ -1,0 +1,99 @@
+{
+  "version": 2,
+  "app": "att-10090-square-site",
+  "id": "workflow-20261223T220924Z",
+  "name": "workflow",
+  "startUrl": "https://att-10090.square.site/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://att-10090.square.site/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "235e919c14f297d2c20febedac708b34cbcb66837d22744d009069a2a6616909"
+    },
+    {
+      "index": 1,
+      "url": "https://att-10090.square.site/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "cb250e2f254d501b29d5f81cc33d27c7c6699d94ca7f8e3529266400e44a7910"
+    },
+    {
+      "index": 2,
+      "url": "https://att-10090.square.site/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "801f415dd3f34c7514f5ba9eafaeea867554f80e009e1141a2a24c7e5b68802c"
+    },
+    {
+      "index": 3,
+      "url": "https://att-10090.square.site/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "c15a7912ee26cfd87f7cc2248e31142c45c8789396dddd52836e3dc85d250535"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div",
+      "tag": "div",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "#form-button-bf601aa0-4019-11ed-9bc3-c5ded10fcf50",
+      "tag": "button",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 78,
+  "exportedAssets": 31
+}

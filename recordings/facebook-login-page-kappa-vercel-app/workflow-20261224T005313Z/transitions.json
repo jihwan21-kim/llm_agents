@@ -1,0 +1,83 @@
+[
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 0,
+    "to": 1,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "body > div:nth-of-type(1) > div",
+    "tag": "div",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 1
+  },
+  {
+    "kind": "click",
+    "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(2) > form > input:nth-of-type(1)",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 2
+  },
+  {
+    "kind": "change",
+    "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(2) > form > input:nth-of-type(1)",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 3
+  },
+  {
+    "kind": "click",
+    "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(2) > form > button",
+    "tag": "button",
+    "from": 1,
+    "to": 2,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 4
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > main",
+    "tag": "main",
+    "from": 2,
+    "to": 2,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 5
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > main",
+    "tag": "main",
+    "from": 2,
+    "to": 2,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 6
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > main",
+    "tag": "main",
+    "from": 2,
+    "to": 2,
+    "outcome": "no-change",
+    "observed": true,
+    "action_id": 7
+  }
+]

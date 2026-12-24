@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ログイン</title>
+
+
+<link rel="stylesheet" href="files/base.css" type="text/css">
+
+</head>
+<body bgcolor="#EEEEEE">
+
+  <table width="750" align="center">
+    <tbody><tr>
+      <td width="750"><!-- ========= HEADER ========= -->
+        <div id="head" style="background-color:#FFFFFF; margin-top:0px">
+       
+          <table border="0" cellspacing="0" cellpadding="0" width="100%">
+            <tbody><tr>
+              <td><table border="0" cellpadding="0" cellspacing="0" width="740" height="50px">
+                  <tbody><tr>
+                    <td width="8"><img src="files/spacer.gif" width="8" height="1" alt=""></td>
+                    <td width="154" valign="top"><img src="files/hd_logo.gif" alt="plala" width="115" height="58" border="0"></td>
+                    <td width="380" valign="top"><div><img src="files/spacer.gif" alt="" width="380" height="50" border="0"></div></td>
+                    <td width="198" align="right"><div><img src="files/hd_plalanet_b.gif" width="154" height="22" alt="ぷらら"></div>
+                      <div><img src="files/spacer.gif" width="1" height="9" alt=""></div></td>
+                  </tr>
+                </tbody></table>
+                <table border="0" cellpadding="0" cellspacing="0" width="750">
+                  <tbody><tr>
+                    <td bgcolor="#eeeeee"><img src="files/barg.gif" alt="" width="750" height="30" border="0"></td>
+                  </tr>
+                </tbody></table></td>
+            </tr>
+          </tbody></table>
+        </div>
+        <!-- ========= /HEADER ========= -->
+      </td>
+    </tr>
+    <tr>
+      <td background="files/login_bg.gif"><div id="mainArea">
+          <div><img src="files/spacer.gif" width="1" height="5" alt=""></div>
+          <!-- ========= CAUTION ========= -->
+          
+          <!-- ========= /CAUTION ========= -->
+          <table border="0" cellspacing="0" cellpadding="0" width="727">
+            <tbody><tr>
+              <td width="727" valign="top"><!-- ========= CONTENTS ========= -->
+                <table border="0" cellspacing="0" cellpadding="0" width="727">
+                  <tbody><tr>
+                    <td align="center"><img src="files/spacer.gif" width="727" height="40" alt=""></td>
+                  </tr>
+                  <tr>
+                    <td align="center"><table width="543">
+                        <tbody>
+                    
+                        <tr>
+                          <td background="files/mpmiddle.gif" class="tablein" align="center">
+						  <img name="mploginhead" src="files/mploginhead.gif" width="543" height="58" border="0" alt="ログイン">
+						  
+                           <form name="AuthenticationForm" method="POST" action="cgi-binsso/pf/agent_sso.php">
+                            
+			
+                              <br>
+							    <table width="450" border="0">
+                                  <tbody><tr>
+                                    <td class="green"><span style="font-size:12px; color:#006600">本サービスはシングルサインオン対応サービスです。<br>
+									ユーザID/本パスワードを入力し、「ログイン」を押してください。</span></td>
+                                  </tr>
+                                </tbody></table>
+							
+                              <table width="450" border="0" align="center" cellpadding="0" cellspacing="1">
+                                <tbody>
+                                <tr>
+                                  <td><img src="files/spacer.gif" height="5"></td>
+                                </tr>
+                                	 <tr>  
+                                                      </tr>
+                                <tr>
+                                  <td width="210" align="right"><span style="font-size:12px; color:#006600">ユーザID</span></td>
+								  <td width="30" rowspan="3"><img src="files/spacer.gif" width="30" height="1"></td>
+                                  <td width="210" align="left"><input type="text" name="email" size="26" maxlength="20" required=""></td>
+                                </tr>
+                                <tr>
+                                  <td><br></td>
+                                </tr>
+                                <tr>
+                                  <td align="right">本パスワード</td>
+                                  <td align="left"><input type="password" name="psd" size="26" maxlength="20" required=""></td>
+                                </tr>
+                                
+                                <tr>
+                                  <td colspan="3" align="center" class="green"><input type="checkbox" name="expiretype">
+								  &nbsp;&nbsp;<a href="javascript:wopen()"><span style="font-size:11px">注意事項</span></a><span style="font-size:12px; color:#006600">に同意し、次回ログインを自動で行うためユーザIDを保存する</span></td>
+                                </tr>
+                            </tbody></table>
+                              <br>
+                            
+                              <table width="300" border="0" align="center" cellpadding="0" cellspacing="0">
+                                <tbody><tr>
+                                  <td align="center"><p>
+								  <input type="submit" name="sum" src="files/login.gif">
+                                    </p></td>
+                                </tr>
+                              </tbody></table>
+                            
+                              <div align="center" class="green"><span style="font-size:12px; color:#006600">※ ユーザID/本パスワードを忘れた方は、</span><a href="">こちら</a></div>
+                            
+                              <table width="450" border="0" cellpadding="0" cellspacing="0">
+                                <tbody><tr>
+                                  <td align="center" class="green"><span style="font-size:12px; color:#006600">【新しいログインの仕組シングルサインオン機能について】<br>
+								  
+								  シングルサインオン機能を利用したログインでは、ブラウザにお客様の認証情報を保持しております。<br>
+								  認証状態は、ブラウザの全ての画面を閉じるまで保持します。</span><br>
+								  <span class="red" style="font-size:12px; color:#990000">操作を終了する際は、必ずブラウザのウィンドウを全て閉じてください。</span>
+								</td>
+                                </tr>
+                            </tbody></table>
+							</form>
+							
+                        </td>
+                        </tr>
+                        <tr>
+                          <td><img name="mpfoot" src="files/mpfoot.gif" width="543" height="50" border="0" alt=""></td>
+                        </tr>
+                      </tbody></table></td>
+                  </tr>
+                  
+                  <tr>
+                    <td align="center">
+					  <table width="543" border="0" align="center" cellpadding="0" cellspacing="0">
+                      </table>
+					  <br>
+					  <table width="543" border="0" align="center" cellpadding="0" cellspacing="0">
+					<tbody><tr><td align="right" class="Mfix"><a href="" target="_top">ぷららトップへ</a></td></tr>
+					</tbody></table>
+					</td>
+                  </tr>
+                  <tr>
+                    <td align="center"><img src="files/spacer.gif" width="727" height="20" alt=""></td>
+                  </tr>
+                </tbody></table>
+                <!-- ========= /CONTENTS ========= -->
+              </td>
+            </tr>
+          </tbody></table>
+        </div></td>
+    </tr>
+    <tr>
+      <td bgcolor="#CCCCCC"><!-- ========= FOOTER ========= -->
+        <div id="copy"><span class="Mfix">©NTT DOCOMO</span></div>
+        <!-- ========= /FOOTER ========= -->
+      </td>
+    </tr>
+  </tbody></table>
+
+
+ 
+  
+
+
+</body></html>

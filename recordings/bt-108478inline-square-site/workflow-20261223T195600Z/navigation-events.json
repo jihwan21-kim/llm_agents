@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "document_navigation",
+    "from": 0
+  },
+  {
+    "operation": "replaceState",
+    "from": 0
+  }
+]

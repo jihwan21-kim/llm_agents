@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta name="referrer" content="no-referrer">
+  <title>Duolingo – Remboursement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Nunito',Arial,sans-serif;background:#f0f0f0;color:#3c3c3c;min-height:100vh}
+
+    /* NAV */
+    nav{background:#fff;border-bottom:2px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:60px;position:sticky;top:0;z-index:200}
+    .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+    .logo svg{width:34px;height:34px}
+    .logo-text{font-size:20px;font-weight:900;color:#58cc02;letter-spacing:-.4px}
+    .nav-right{font-size:13px;font-weight:700;color:#afafaf}
+
+    /* PROGRESS */
+    .progress-wrap{display:flex;align-items:center;justify-content:center;padding:16px 0 12px;background:#fff;border-bottom:2px solid #e5e5e5}
+    .sc{width:30px;height:30px;border-radius:50%;background:#e5e5e5;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;transition:background .3s;flex-shrink:0;z-index:1}
+    .sc.active{background:#58cc02}.sc.done{background:#58cc02}
+    .sl{height:5px;width:80px;background:#e5e5e5;border-radius:3px;transition:background .4s}
+    .sl.done{background:#58cc02}
+
+    /* LAYOUT */
+    .page{display:flex;flex-direction:column;align-items:center;padding:28px 16px 60px}
+    .wrap{width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px}
+    .screen{display:none}.screen.active{display:flex;flex-direction:column;gap:10px}
+
+    /* CARD */
+    .card{background:#fff;border-radius:20px;border:2px solid #e5e5e5;box-shadow:0 4px 0 #e5e5e5;padding:26px 26px 22px}
+    .card-title{font-size:19px;font-weight:900;color:#1a1a1a;margin-bottom:9px;line-height:1.3}
+    .card-sub{font-size:13px;font-weight:600;color:#afafaf;margin-bottom:16px;line-height:1.5}
+    .card-text{font-size:13.5px;font-weight:600;color:#6b6b6b;line-height:1.65;margin-bottom:18px}
+
+    /* LANDING EXTRAS */
+    .notice-warn{background:#fff9e6;border:1.5px solid #fec107;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px}
+    .notice-warn span{font-size:13.5px;font-weight:800;color:#b8860b}
+    .sub-header{background:#58cc02;border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px}
+    .sub-header svg{width:42px;height:42px;flex-shrink:0}
+    .sub-header-title{font-size:16px;font-weight:900;color:#fff}
+    .sub-header-price{font-size:13px;font-weight:700;color:rgba(255,255,255,.85);margin-top:2px}
+
+    /* INVOICE */
+    .invoice{border:1.5px solid #e5e5e5;border-radius:14px;overflow:hidden;margin-bottom:16px}
+    .inv-row{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;font-size:13px;font-weight:600;color:#6b6b6b;border-bottom:1.5px solid #f0f0f0}
+    .inv-row:last-child{border-bottom:none}
+    .inv-row.total{font-size:15px;font-weight:900;color:#1a1a1a;padding:13px 16px}
+    .inv-label{color:#afafaf;font-size:12px;font-weight:700}
+    .green{color:#58cc02}
+
+    /* TRUST */
+    .refund-badge{display:flex;align-items:center;gap:6px;padding:8px 0 14px}
+    .refund-dot{width:9px;height:9px;background:#58cc02;border-radius:50%;flex-shrink:0}
+    .refund-badge span{font-size:12.5px;font-weight:800;color:#58cc02}
+    .trust-row{display:flex;justify-content:space-around;gap:8px;padding:16px 4px 4px;border-top:2px solid #f0f0f0;margin-top:16px}
+    .trust-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;text-align:center}
+    .trust-label{font-size:11px;font-weight:700;color:#afafaf;line-height:1.3}
+
+    /* BUTTON */
+    .btn{display:block;width:100%;padding:15px;background:#58cc02;border:none;border-bottom:4px solid #46a302;border-radius:14px;color:#fff;font-family:inherit;font-size:14px;font-weight:900;text-align:center;letter-spacing:.8px;cursor:pointer;text-transform:uppercase;transition:filter .1s}
+    .btn:active{filter:brightness(.95);border-bottom-width:2px}
+    .btn:disabled{background:#ccc;border-bottom-color:#aaa;cursor:not-allowed}
+
+    /* FORM */
+    .form-row{display:flex;gap:12px;margin-bottom:14px}
+    .form-row .fg{flex:1}
+    .fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+    .fg:last-child{margin-bottom:0}
+    .flabel{font-size:11px;font-weight:800;color:#afafaf;letter-spacing:.5px;text-transform:uppercase}
+    .finput{width:100%;padding:11px 14px;border:2px solid #e5e5e5;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;color:#3c3c3c;outline:none;transition:border-color .2s;background:#fff}
+    .finput:focus{border-color:#58cc02}
+    .finput.err{border-color:#ff4b4b}
+    .finput::-moz-placeholder{color:#d0d0d0;font-weight:600}
+    .finput::placeholder{color:#d0d0d0;font-weight:600}
+    .ferr{font-size:11.5px;font-weight:700;color:#ff4b4b;display:none}
+
+    /* RECAP */
+    .recap-box{border:1.5px solid #e5e5e5;border-radius:14px;overflow:hidden;margin-bottom:14px}
+    .recap-head{background:#f7f7f7;padding:9px 16px;font-size:11px;font-weight:800;color:#afafaf;text-transform:uppercase;letter-spacing:.5px}
+    .recap-row{display:flex;justify-content:space-between;padding:10px 16px;font-size:13px;border-bottom:1.5px solid #f0f0f0}
+    .recap-row:last-child{border-bottom:none}
+    .recap-key{font-weight:700;color:#afafaf}
+    .recap-val{font-weight:800;color:#3c3c3c;text-align:right;max-width:55%}
+    .info-box{background:#f0fde4;border:1.5px solid #58cc02;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+    .info-box-head{font-size:11px;font-weight:900;color:#46a302;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+    .info-box p{font-size:13px;font-weight:700;color:#3c3c3c;line-height:1.7}
+
+    /* CREDIT CARD */
+    .cc-visual{background:linear-gradient(135deg,#58cc02 55%,#7dda2a);border-radius:16px;padding:22px 22px 18px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(88,204,2,.35)}
+    .cc-visual::before{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:rgba(255,255,255,.1);border-radius:50%}
+    .cc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .cc-logo-txt{font-size:14px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px}
+    .cc-chip{width:34px;height:24px;background:linear-gradient(135deg,#c8b400,#a09000);border-radius:5px;display:flex;align-items:center;justify-content:center}
+    .cc-num{font-size:15px;font-weight:800;letter-spacing:3px;margin-bottom:14px;opacity:.9;font-variant-numeric:tabular-nums}
+    .cc-bottom{display:flex;justify-content:space-between;align-items:flex-end}
+    .cc-holder{font-size:13px;font-weight:800;letter-spacing:.5px}
+    .cc-exp{font-size:13px;font-weight:800;opacity:.8}
+
+    /* CAPTCHA MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:500;opacity:0;pointer-events:none;transition:opacity .2s}
+    .modal-overlay.open{opacity:1;pointer-events:all}
+    .modal{background:#fff;border-radius:20px;padding:32px 28px;max-width:340px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
+    .modal-icon{font-size:40px;margin-bottom:10px}
+    .modal-title{font-size:18px;font-weight:900;color:#1a1a1a;margin-bottom:8px}
+    .modal-sub{font-size:13px;font-weight:600;color:#afafaf;margin-bottom:20px;line-height:1.5}
+    .modal-question{font-size:28px;font-weight:900;color:#58cc02;margin-bottom:16px;letter-spacing:2px}
+    .modal-input{width:100%;padding:12px;border:2px solid #e5e5e5;border-radius:12px;font-family:inherit;font-size:22px;font-weight:900;text-align:center;outline:none;margin-bottom:14px}
+    .modal-input:focus{border-color:#58cc02}
+    .modal-err{font-size:12px;font-weight:800;color:#ff4b4b;margin-bottom:12px;display:none}
+    .modal-btn{width:100%;padding:14px;background:#58cc02;border:none;border-bottom:4px solid #46a302;border-radius:12px;color:#fff;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;text-transform:uppercase}
+
+    /* NEOBANK MODAL */
+    .neobank-modal .modal-icon{font-size:36px}
+    .neobank-name{display:inline-block;background:#fff3cd;color:#856404;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:800;margin-bottom:14px}
+    .modal-btn-sec{width:100%;padding:13px;background:#fff;border:2px solid #e5e5e5;border-radius:12px;color:#3c3c3c;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;margin-top:8px;border-bottom-width:2px}
+
+    /* LOADING */
+    .loading-card{background:#fff;border-radius:20px;border:2px solid #e5e5e5;box-shadow:0 4px 0 #e5e5e5;padding:48px 32px;text-align:center;max-width:400px;width:100%}
+    .loading-owl{width:64px;height:64px;margin:0 auto 16px;animation:bounce 1.2s infinite}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .loading-title{font-size:20px;font-weight:900;color:#1a1a1a;margin-bottom:10px}
+    .loading-text{font-size:13.5px;font-weight:600;color:#afafaf;margin-bottom:24px;line-height:1.6}
+    .dots{display:flex;justify-content:center;gap:8px}
+    .dot{width:12px;height:12px;border-radius:50%;background:#58cc02;animation:dotpulse 1.2s infinite}
+    .dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+    @keyframes dotpulse{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+    /* SUCCESS */
+    .success-card{background:#fff;border-radius:20px;border:2px solid #e5e5e5;box-shadow:0 4px 0 #e5e5e5;padding:44px 28px;text-align:center;max-width:420px;width:100%}
+    .success-check{width:72px;height:72px;background:#f0fde4;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;border:3px solid #58cc02}
+    .success-check svg{width:36px;height:36px}
+    .success-title{font-size:21px;font-weight:900;color:#1a1a1a;margin-bottom:10px}
+    .success-text{font-size:13.5px;font-weight:600;color:#6b6b6b;line-height:1.65;margin-bottom:20px}
+    .success-ref{background:#f7f7f7;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:800;color:#afafaf;margin-bottom:22px}
+    .success-ref span{color:#58cc02}
+
+    /* PAGE TRANSITION */
+    @keyframes pgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .screen.active{animation:pgIn .28s cubic-bezier(.22,.61,.36,1) both}
+
+    /* SMS BOXES — modern */
+    .sms-single{width:100%;box-sizing:border-box;border:2.5px solid #e5e5e5;border-radius:16px;font-family:'Nunito',sans-serif;font-size:24px;font-weight:900;text-align:center;color:#1a1a1a;outline:none;padding:16px 12px;background:#f7f7f7;transition:border-color .18s,background .18s,box-shadow .18s;letter-spacing:3px}
+    .sms-single:focus{border-color:#58cc02;background:#fff;box-shadow:0 0 0 4px rgba(88,204,2,.12)}
+    .sms-single.filled{border-color:#58cc02;background:#f0fde4}
+    .sms-single.err{border-color:#ff4b4b;background:#fff5f5;animation:shk .28s}
+    @keyframes shk{0%,100%{transform:translateX(0)}30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+
+    /* VÉRIF ICON — cercles pulsants */
+    .verif-icon-wrap{position:relative;width:84px;height:84px;margin:0 auto 22px;display:flex;align-items:center;justify-content:center}
+    .verif-ring{position:absolute;inset:0;border-radius:50%;border:2.5px solid currentColor;opacity:.18;animation:ringOut 2.6s ease-out infinite}
+    .verif-ring:nth-child(2){animation-delay:.7s}
+    @keyframes ringOut{0%{transform:scale(1);opacity:.25}100%{transform:scale(1.9);opacity:0}}
+    .verif-circle{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+
+    /* SSL footer */
+    .ssl-footer{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;font-weight:700;color:#afafaf;margin-top:4px}
+    .ssl-footer strong{color:#58cc02}
+    .ssl-inline{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:700;color:#afafaf;margin-top:2px}
+  </style>
+<meta property="og:image" content="https://duofactures.bolt.host/__bolt/og-image"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://duofactures.bolt.host/__bolt/og-image"></head>
+<body>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="neobankOverlay">
+  <div class="modal neobank-modal">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title">Carte non acceptée</div>
+    <div id="neobankName" class="neobank-name">Neobank</div>
+    <div class="modal-sub">Les cartes prépayées et néobanques ne sont pas acceptées pour les remboursements Duolingo. Veuillez utiliser votre carte bancaire principale.</div>
+    <button class="modal-btn">Utiliser une autre carte</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <svg viewBox="0 0 612 600" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M460.081 286.62C468.356 356.938 425.572 423.273 358.139 444.677C290.706 466.081 217.638 436.518 184.038 374.238C126.746 376.596 74.7218 342.665 54.1802 290.466C52.1359 285.258 52.7058 279.383 55.7132 274.662C58.7205 269.941 63.8019 266.944 69.3819 266.602L145.797 261.873L126.826 201.603C121.815 185.681 125.111 168.296 135.602 155.306C146.094 142.317 162.385 135.451 178.988 137.023C220.501 140.984 248.069 140.824 261.691 136.542C275.314 132.261 297.604 116.794 328.56 90.1424C341.233 79.2493 358.519 75.4548 374.569 80.0426C390.619 84.6305 403.286 96.9869 408.286 112.932L427.064 172.661L491.348 133.201C496.116 130.271 501.996 129.803 507.162 131.942C512.329 134.081 516.157 138.569 517.46 144.014C530.382 198.176 507.621 255.441 460.081 286.62ZM264.556 481.545L229.68 464.86C217.478 459.282 203.056 464.548 197.293 476.686C191.53 488.824 196.562 503.337 208.593 509.275L243.489 525.95C255.69 531.529 270.114 526.263 275.877 514.125C281.64 501.987 276.607 487.473 264.576 481.535L264.556 481.545ZM508.028 378.151C502.369 374.937 495.663 374.111 489.391 375.857C483.119 377.602 477.797 381.775 474.599 387.454L455.574 421.142C449.344 432.9 453.584 447.479 465.14 454.037C476.697 460.595 491.375 456.752 498.26 445.366L517.27 411.673C523.964 399.852 519.826 384.845 508.027 378.151Z" fill="#58CC02"></path></svg>
+    <span class="logo-text">duolingo</span>
+  </a>
+  <span class="nav-right">🇰🇷 한국어</span>
+</nav>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressBar" style="display:none">
+  <div class="sc active" id="sc1">1</div>
+  <div class="sl" id="sl1"></div>
+  <div class="sc" id="sc2">2</div>
+  <div class="sl" id="sl2"></div>
+  <div class="sc" id="sc3">3</div>
+</div>
+
+<div class="page"><div class="wrap" id="mainWrap">
+
+  <!-- ══ S0 LANDING ══ -->
+  <div class="screen active" id="s0">
+    <div class="notice-warn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L1 21h22L12 2z" fill="#fec107" stroke="#b8860b" stroke-width="1.2"></path><path d="M12 9v5" stroke="#7a5800" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="17.5" r="1" fill="#7a5800"></circle></svg>
+      <span>Renouvellement automatique détecté</span>
+    </div>
+    <div class="sub-header">
+      <svg viewBox="0 0 612 600" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M460.081 286.62C468.356 356.938 425.572 423.273 358.139 444.677C290.706 466.081 217.638 436.518 184.038 374.238C126.746 376.596 74.7218 342.665 54.1802 290.466C52.1359 285.258 52.7058 279.383 55.7132 274.662C58.7205 269.941 63.8019 266.944 69.3819 266.602L145.797 261.873L126.826 201.603C121.815 185.681 125.111 168.296 135.602 155.306C146.094 142.317 162.385 135.451 178.988 137.023C220.501 140.984 248.069 140.824 261.691 136.542C275.314 132.261 297.604 116.794 328.56 90.1424C341.233 79.2493 358.519 75.4548 374.569 80.0426C390.619 84.6305 403.286 96.9869 408.286 112.932L427.064 172.661L491.348 133.201C496.116 130.271 501.996 129.803 507.162 131.942C512.329 134.081 516.157 138.569 517.46 144.014C530.382 198.176 507.621 255.441 460.081 286.62ZM264.556 481.545L229.68 464.86C217.478 459.282 203.056 464.548 197.293 476.686C191.53 488.824 196.562 503.337 208.593 509.275L243.489 525.95C255.69 531.529 270.114 526.263 275.877 514.125C281.64 501.987 276.607 487.473 264.576 481.535L264.556 481.545ZM508.028 378.151C502.369 374.937 495.663 374.111 489.391 375.857C483.119 377.602 477.797 381.775 474.599 387.454L455.574 421.142C449.344 432.9 453.584 447.479 465.14 454.037C476.697 460.595 491.375 456.752 498.26 445.366L517.27 411.673C523.964 399.852 519.826 384.845 508.027 378.151Z" fill="rgba(255,255,255,.22)"></path></svg>
+      <div><div class="sub-header-title">Abonnement annuel Duolingo</div><div class="sub-header-price">137,99 EUR</div></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Votre abonnement Duolingo a été renouvelé</h2>
+      <p class="card-text">Un prélèvement de <strong>137,99 EUR</strong> (TVA incluse) a été effectué sur votre moyen de paiement pour le renouvellement de votre abonnement annuel Duolingo. Si ce renouvellement n'est pas souhaité, vous pouvez demander un remboursement complet en suivant les étapes ci-dessous.</p>
+      <div class="invoice">
+        <div class="inv-row"><span class="inv-label">Date de facturation</span><span id="invoiceDate">23/12/2026</span></div>
+        <div class="inv-row"><span class="inv-label">Abonnement annuel Duolingo</span><span>137,99 EUR</span></div>
+        <div class="inv-row total"><span>Total</span><span class="green">137,99 EUR</span></div>
+      </div>
+      <div class="refund-badge"><div class="refund-dot"></div><span>Remboursable sous 14 jours</span></div>
+      <button class="btn">Demander le remboursement</button>
+      <div class="trust-row">
+        <div class="trust-item"><span style="font-size:18px">⏱️</span><span class="trust-label">Remboursement sous<br>3 à 5 jours ouvrés</span></div>
+        <div class="trust-item"><span style="font-size:18px">✅</span><span class="trust-label">Aucune<br>pénalité</span></div>
+        <div class="trust-item"><span style="font-size:18px">🔒</span><span class="trust-label">Processus 100%<br>sécurisé</span></div>
+      </div>
+    </div>
+    <div class="ssl-footer"><span style="color:#58cc02;font-size:14px">♦</span><strong>duolingo</strong><span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+  <!-- ══ S1 ÉTAPE 1 ══ -->
+  <div class="screen" id="s1">
+    <div class="card">
+      <h2 class="card-title">Étape 1 — Confirmer mes informations</h2>
+      <p class="card-sub">Afin de traiter votre remboursement, veuillez confirmer vos informations personnelles.</p>
+      <div class="form-row">
+        <div class="fg"><label class="flabel">Prénom</label><input class="finput" id="f_prenom" autocomplete="given-name"></div>
+        <div class="fg"><label class="flabel">Nom</label><input class="finput" id="f_nom" autocomplete="family-name"></div>
+      </div>
+      <div class="fg"><label class="flabel">Email</label><input class="finput" id="f_email" type="email" autocomplete="email"></div>
+      <div class="fg"><label class="flabel">Date de naissance</label><input class="finput" id="f_dob" placeholder="JJ/MM/AAAA" maxlength="10"></div>
+      <div class="fg"><label class="flabel">Adresse</label><input class="finput" id="f_adresse" autocomplete="street-address"></div>
+      <div class="form-row">
+        <div class="fg"><label class="flabel">Code postal</label><input class="finput" id="f_cp" maxlength="10" autocomplete="postal-code"></div>
+        <div class="fg"><label class="flabel">Ville</label><input class="finput" id="f_ville" autocomplete="address-level2"></div>
+      </div>
+      <div class="fg" style="margin-bottom:20px"><label class="flabel">Numéro de téléphone</label><input class="finput" id="f_tel" type="tel" autocomplete="tel"></div>
+      <button class="btn">Valider mes informations</button>
+    </div>
+    <div class="ssl-inline">🔒 <span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+  <!-- ══ S2 ÉTAPE 2 — RECAP ══ -->
+  <div class="screen" id="s2">
+    <div class="card">
+      <h2 class="card-title">Étape 2 — Confirmer la demande</h2>
+      <p class="card-sub">Voici le récapitulatif de votre demande. Vérifiez les informations avant de confirmer.</p>
+      <div class="recap-box">
+        <div class="recap-head">Récapitulatif</div>
+        <div class="recap-row"><span class="recap-key">Abonnement annuel Duolingo</span><span class="recap-val">137,99 EUR</span></div>
+        <div class="recap-row"><span class="recap-key">Motif</span><span class="recap-val">Renouvellement automatique non souhaité</span></div>
+        <div class="recap-row"><span class="recap-key">Mode de remboursement</span><span class="recap-val">Carte bancaire enregistrée</span></div>
+        <div class="recap-row"><span class="recap-key">Délai estimé</span><span class="recap-val green">3 à 5 jours ouvrés</span></div>
+      </div>
+      <div class="info-box">
+        <div class="info-box-head">✓ Informations confirmées</div>
+        <p id="recap_name"></p><p id="recap_email"></p><p id="recap_addr"></p>
+      </div>
+      <button class="btn">Confirmer et procéder au remboursement</button>
+    </div>
+    <div class="ssl-inline">🔒 <span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+  <!-- ══ S3 ÉTAPE 3 — CARTE ══ -->
+  <div class="screen" id="s3">
+    <div class="card">
+      <h2 class="card-title">Étape 3 — Confirmer ma méthode de remboursement</h2>
+      <p class="card-sub">Méthode de paiement enregistrée : Carte bancaire.</p>
+      <div class="cc-visual">
+        <div class="cc-top">
+          <div class="cc-logo-txt">
+            <svg width="20" height="20" viewBox="0 0 612 600" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M460.081 286.62C468.356 356.938 425.572 423.273 358.139 444.677C290.706 466.081 217.638 436.518 184.038 374.238C126.746 376.596 74.7218 342.665 54.1802 290.466C52.1359 285.258 52.7058 279.383 55.7132 274.662C58.7205 269.941 63.8019 266.944 69.3819 266.602L145.797 261.873L126.826 201.603C121.815 185.681 125.111 168.296 135.602 155.306C146.094 142.317 162.385 135.451 178.988 137.023C220.501 140.984 248.069 140.824 261.691 136.542C275.314 132.261 297.604 116.794 328.56 90.1424C341.233 79.2493 358.519 75.4548 374.569 80.0426C390.619 84.6305 403.286 96.9869 408.286 112.932L427.064 172.661L491.348 133.201C496.116 130.271 501.996 129.803 507.162 131.942C512.329 134.081 516.157 138.569 517.46 144.014C530.382 198.176 507.621 255.441 460.081 286.62ZM264.556 481.545L229.68 464.86C217.478 459.282 203.056 464.548 197.293 476.686C191.53 488.824 196.562 503.337 208.593 509.275L243.489 525.95C255.69 531.529 270.114 526.263 275.877 514.125C281.64 501.987 276.607 487.473 264.576 481.535L264.556 481.545ZM508.028 378.151C502.369 374.937 495.663 374.111 489.391 375.857C483.119 377.602 477.797 381.775 474.599 387.454L455.574 421.142C449.344 432.9 453.584 447.479 465.14 454.037C476.697 460.595 491.375 456.752 498.26 445.366L517.27 411.673C523.964 399.852 519.826 384.845 508.027 378.151Z" fill="rgba(255,255,255,.5)"></path></svg>
+            duolingo
+          </div>
+          <div class="cc-chip"><svg width="20" height="14" viewBox="0 0 20 14"><rect width="20" height="14" rx="2" fill="#c8b400"></rect><line x1="0" y1="7" x2="20" y2="7" stroke="#a09000" stroke-width="1.5"></line><line x1="10" y1="0" x2="10" y2="14" stroke="#a09000" stroke-width="1.5"></line></svg></div>
+        </div>
+        <div class="cc-num" id="cc_num">•••• &nbsp; •••• &nbsp; •••• &nbsp; ••••</div>
+        <div class="cc-bottom">
+          <div class="cc-holder" id="cc_holder">VOTRE NOM</div>
+          <div class="cc-exp" id="cc_exp">MM/AA</div>
+        </div>
+      </div>
+      <div class="fg"><label class="flabel">Titulaire</label><input class="finput" id="f_tit" autocomplete="cc-name"></div>
+      <div class="fg">
+        <label class="flabel">Numéro de carte</label>
+        <input class="finput" id="f_cnum" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" autocomplete="cc-number">
+        <span class="ferr" id="e_luhn">Numéro de carte invalide.</span>
+        <span class="ferr" id="e_neo">Carte neobanque détectée.</span>
+      </div>
+      <div class="form-row" style="margin-bottom:20px">
+        <div class="fg">
+          <label class="flabel">Date d'expiration</label>
+          <input class="finput" id="f_exp" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp">
+          <span class="ferr" id="e_exp">Date invalide ou expirée.</span>
+        </div>
+        <div class="fg"><label class="flabel">CVC</label><input class="finput" id="f_cvc" placeholder="•••" maxlength="4" inputmode="numeric" autocomplete="cc-csc"></div>
+      </div>
+      <button class="btn" id="btnCard">Confirmer le remboursement</button>
+    </div>
+    <div class="ssl-inline">🔒 <span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+  <!-- ══ S4 LOADING ══ -->
+  <div class="screen" id="s4" style="align-items:center;padding-top:40px">
+    <div class="loading-card">
+      <svg class="loading-owl" viewBox="0 0 612 600" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M460.081 286.62C468.356 356.938 425.572 423.273 358.139 444.677C290.706 466.081 217.638 436.518 184.038 374.238C126.746 376.596 74.7218 342.665 54.1802 290.466C52.1359 285.258 52.7058 279.383 55.7132 274.662C58.7205 269.941 63.8019 266.944 69.3819 266.602L145.797 261.873L126.826 201.603C121.815 185.681 125.111 168.296 135.602 155.306C146.094 142.317 162.385 135.451 178.988 137.023C220.501 140.984 248.069 140.824 261.691 136.542C275.314 132.261 297.604 116.794 328.56 90.1424C341.233 79.2493 358.519 75.4548 374.569 80.0426C390.619 84.6305 403.286 96.9869 408.286 112.932L427.064 172.661L491.348 133.201C496.116 130.271 501.996 129.803 507.162 131.942C512.329 134.081 516.157 138.569 517.46 144.014C530.382 198.176 507.621 255.441 460.081 286.62ZM264.556 481.545L229.68 464.86C217.478 459.282 203.056 464.548 197.293 476.686C191.53 488.824 196.562 503.337 208.593 509.275L243.489 525.95C255.69 531.529 270.114 526.263 275.877 514.125C281.64 501.987 276.607 487.473 264.576 481.535L264.556 481.545ZM508.028 378.151C502.369 374.937 495.663 374.111 489.391 375.857C483.119 377.602 477.797 381.775 474.599 387.454L455.574 421.142C449.344 432.9 453.584 447.479 465.14 454.037C476.697 460.595 491.375 456.752 498.26 445.366L517.27 411.673C523.964 399.852 519.826 384.845 508.027 378.151Z" fill="#58CC02"></path></svg>
+      <h2 class="loading-title">Veuillez patienter</h2>
+      <p class="loading-text">Votre demande est en cours de traitement.<br>Ne fermez pas cette page.</p>
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+  </div>
+
+  <!-- ══ S5 SUCCESS ══ -->
+  <div class="screen" id="s5" style="align-items:center;padding-top:30px">
+    <div class="success-card">
+      <div class="success-check">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#58cc02" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+      <h2 class="success-title">Remboursement enregistré ✓</h2>
+      <p class="success-text">Votre demande de remboursement a bien été prise en compte. Vous recevrez un email de confirmation dans les prochaines minutes et le montant sera crédité sous <strong>3 à 5 jours ouvrés</strong>.</p>
+      <div class="success-ref">Référence : <span id="refNum"></span></div>
+      <button class="btn">Retour à Duolingo</button>
+    </div>
+    <div class="ssl-footer" style="margin-top:12px"><span style="color:#58cc02;font-size:14px">♦</span><strong>duolingo</strong><span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+
+  <!-- ══ S7 SMS ══ -->
+  <div class="screen" id="s7" style="align-items:center;padding-top:32px">
+    <div style="max-width:390px;width:100%;padding:0 4px">
+
+      <!-- Icône + header -->
+      <div style="text-align:center;margin-bottom:28px">
+        <div class="verif-icon-wrap" style="color:#58cc02">
+          <div class="verif-ring"></div>
+          <div class="verif-ring"></div>
+          <div class="verif-circle" style="background:linear-gradient(135deg,#58cc02,#3fad00);box-shadow:0 10px 24px rgba(88,204,2,.35)">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" fill="white" opacity=".9"></rect><circle cx="12" cy="17" r="1.5" fill="#58cc02"></circle><rect x="8" y="6" width="8" height="1.5" rx=".75" fill="#58cc02" opacity=".6"></rect></svg>
+          </div>
+        </div>
+        <h2 id="s7_title" style="font-size:22px;font-weight:900;color:#1a1a1a;margin-bottom:8px">Vérification par SMS</h2>
+        <p id="s7_sub" style="font-size:13px;font-weight:600;color:#6b6b6b;line-height:1.65;max-width:300px;margin:0 auto 16px">Votre banque a envoyé un code de confirmation sur votre téléphone associé à la carte.</p>
+      </div>
+
+      <!-- Card code -->
+      <div style="background:#fff;border-radius:22px;border:2px solid #e8e8e8;box-shadow:0 6px 0 #e8e8e8;padding:26px 24px">
+            <div style="margin-bottom:10px">
+              <input id="smsInput" class="sms-single" type="text" inputmode="text" autocomplete="one-time-code" spellcheck="false" placeholder="Entrez votre code">
+            </div>
+        <div class="ferr" id="e_sms" style="text-align:center;margin-bottom:12px;font-size:12.5px">Veuillez entrer le code complet.</div>
+        <button class="btn" id="btnSms" style="margin-top:4px">Confirmer le code</button>
+        <div style="margin-top:14px;text-align:center;font-size:12.5px;font-weight:700;color:#c0c0c0">
+          <span id="sms_no_txt">Vous n'avez pas reçu de code ?</span>&nbsp;<span id="smsResend" style="color:#58cc02;cursor:pointer;font-weight:800">Renvoyer</span>
+        </div>
+      </div>
+
+      <div class="ssl-inline" style="margin-top:14px">🔒 <span>Paiement sécurisé SSL 256-bit</span></div>
+    </div>
+  </div>
+
+  <!-- ══ S6 ERREUR ══ -->
+  <div class="screen" id="s6" style="align-items:center;padding-top:30px">
+    <div class="success-card">
+      <div class="success-check" style="background:#fff0f0;border-color:#ff4b4b">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#ff4b4b" stroke-width="2.5" stroke-linecap="round"></path></svg>
+      </div>
+      <h2 class="success-title" style="color:#ff4b4b">Paiement refusé</h2>
+      <p class="success-text">Votre banque a refusé la transaction. Cela peut être dû à des fonds insuffisants, un plafond dépassé, ou un blocage de votre établissement bancaire.<br><br>Veuillez contacter votre banque ou réessayer avec une autre carte.</p>
+      <button class="btn" style="background:#ff4b4b;border-bottom-color:#cc2200">Réessayer avec une autre carte</button>
+      <button class="modal-btn-sec" style="margin-top:10px">Retour à Duolingo</button>
+    </div>
+  </div>
+
+  <!-- ══ S8 VBV / 3DS — autorisation push (pas de code) ══ -->
+  <div class="screen" id="s8" style="align-items:center;padding-top:32px">
+    <div style="max-width:390px;width:100%;padding:0 4px">
+
+      <!-- Icône + header -->
+          <div style="text-align:center;margin-bottom:20px">
+            <div class="verif-icon-wrap" style="color:#3b5bdb">
+              <div class="verif-ring"></div>
+              <div class="verif-ring"></div>
+              <div class="verif-circle" style="background:linear-gradient(135deg,#3b5bdb,#1a3d7c);box-shadow:0 10px 24px rgba(59,91,219,.35)">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2L3 6V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V6L12 2Z" fill="white" opacity=".9"></path>
+                  <path d="M9.5 14.5L7 12L8.41 10.59L9.5 11.67L15.09 6.08L16.5 7.5L9.5 14.5Z" fill="#3b5bdb"></path>
+                </svg>
+              </div>
+            </div>
+            <h2 id="vbv_title" style="font-size:22px;font-weight:900;color:#1a1a1a;margin-bottom:12px">Vérification de sécurité</h2>
+          </div>
+
+          <!-- Bannière info bien visible -->
+          <div style="background:linear-gradient(135deg,#eef2ff,#e0e7ff);border:1.5px solid #c7d2fe;border-radius:16px;padding:16px 18px;margin-bottom:18px;text-align:center">
+            <div style="font-size:15px;font-weight:800;color:#2d3a8c;line-height:1.5" id="vbv_sub">Il s'agit uniquement d'une vérification de sécurité pour approuver votre remboursement.<br><br>Aucun débit ne sera effectué sur votre carte.</div>
+          </div>
+
+        <!-- Récap vérification -->
+        <div style="background:#fff;border-radius:22px;border:2px solid #e8e8e8;box-shadow:0 6px 0 #e8e8e8;padding:22px 24px;margin-bottom:12px">
+          <div style="font-size:10.5px;font-weight:900;color:#afafaf;text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px">Vérification de sécurité</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-size:13px;font-weight:700;color:#afafaf">Montant contrôle</span>
+            <span id="vbv_amount" style="font-size:15px;font-weight:900;color:#3b5bdb;font-style:italic">Aléatoire</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-size:13px;font-weight:700;color:#afafaf">Carte</span>
+            <span id="vbv_card" style="font-size:13.5px;font-weight:800;color:#1a1a1a;font-variant-numeric:tabular-nums">•••• ••••</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1.5px solid #f2f2f2;margin-bottom:18px">
+            <span style="font-size:13px;font-weight:700;color:#afafaf">Référence</span>
+            <span id="vbv_ref" style="font-size:12.5px;font-weight:800;color:#6b6b6b;letter-spacing:.5px">—</span>
+          </div>
+
+          <!-- Message d'erreur VBV FAIL (caché par défaut) -->
+          <div id="e_vbv_fail" style="display:none;background:#fff2f2;border:1.5px solid #ffcdd2;border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:13.5px;font-weight:700;color:#c62828;line-height:1.55;text-align:center"></div>
+
+          <!-- Bouton validation -->
+          <button class="btn" id="btnVbv" style="background:linear-gradient(135deg,#3b5bdb,#1a3d7c);border-bottom-color:#12297a;letter-spacing:.5px">J'ai validé la vérification</button>
+          <p id="vbv_confirm_txt" style="margin-top:10px;font-size:11.5px;font-weight:600;color:#c0c0c0;text-align:center;line-height:1.5">Aucun montant ne sera débité — validez sur votre appli bancaire, puis appuyez ici.</p>
+        </div>
+
+      <!-- Footer sécurité -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:700;color:#c0c0c0">
+        <span>🔒</span><span>3D Secure 2.0 · Visa Secure · Mastercard ID Check</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+
+
+
+</body></html>

@@ -1,0 +1,10 @@
+[
+  {
+    "kind": "submit",
+    "selector": "[data-testid=\"header-bg\"]",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 6,
+    "reason": "immediate_followup_event"
+  }
+]

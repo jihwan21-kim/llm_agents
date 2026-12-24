@@ -1,0 +1,1140 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 5,
+  "observed_transition_count": 3,
+  "html_routes": [
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/home",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"8\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_form",
+      "kind": "form",
+      "method": "GET",
+      "target_path": "/search",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/discover/",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/search/users",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"11\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"12\"]",
+      "target_path": "/search/communities",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"14\"]",
+      "target_path": "/login",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"22\"]",
+      "target_path": "/info/about-us",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"23\"]",
+      "target_path": "/info/jobs",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"24\"]",
+      "target_path": "/info/blog",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"25\"]",
+      "target_path": "/info/parents",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"26\"]",
+      "target_path": "/giftcards",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"27\"]",
+      "target_path": "/info/help",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"28\"]",
+      "target_path": "/info/terms",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"29\"]",
+      "target_path": "/info/accessibility",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"30\"]",
+      "target_path": "/info/privacy",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"31\"]",
+      "target_path": "/my/account",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/home",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"8\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_form",
+      "kind": "form",
+      "method": "GET",
+      "target_path": "/search",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/discover/",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/search/users",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"11\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"12\"]",
+      "target_path": "/search/communities",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"14\"]",
+      "target_path": "/account/signupredir",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"15\"]",
+      "target_path": "/login",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"22\"]",
+      "target_path": "/info/age-recommendations-policy",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"23\"]",
+      "target_path": "/abusereport/asset",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"25\"]",
+      "target_path": "/badges/640389321373704/You-Played",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"26\"]",
+      "target_path": "/badges/303809815388340/BUFF",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"27\"]",
+      "target_path": "/badges/1236712973409155/Killed-Training-Dummy",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"29\"]",
+      "target_path": "/info/about-us",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"30\"]",
+      "target_path": "/info/jobs",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"31\"]",
+      "target_path": "/info/blog",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"32\"]",
+      "target_path": "/info/parents",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"33\"]",
+      "target_path": "/giftcards",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"34\"]",
+      "target_path": "/info/help",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"35\"]",
+      "target_path": "/info/terms",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"36\"]",
+      "target_path": "/info/accessibility",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"37\"]",
+      "target_path": "/info/privacy",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"38\"]",
+      "target_path": "/my/account",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"8\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_form",
+      "kind": "form",
+      "method": "GET",
+      "target_path": "/search",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/discover/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"11\"]",
+      "target_path": "/search/communities",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"13\"]",
+      "target_path": "/login",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"15\"]",
+      "target_path": "/info/about-us",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"16\"]",
+      "target_path": "/info/jobs",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"17\"]",
+      "target_path": "/info/blog",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"18\"]",
+      "target_path": "/info/parents",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"19\"]",
+      "target_path": "/giftcards",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"20\"]",
+      "target_path": "/info/help",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"21\"]",
+      "target_path": "/info/terms",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"22\"]",
+      "target_path": "/info/accessibility",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"23\"]",
+      "target_path": "/info/privacy",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"24\"]",
+      "target_path": "/my/account",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"25\"]",
+      "target_path": "/sitemap",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"8\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_form",
+      "kind": "form",
+      "method": "GET",
+      "target_path": "/search",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/discover/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"11\"]",
+      "target_path": "/search/communities",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"13\"]",
+      "target_path": "/account/signupredir",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"14\"]",
+      "target_path": "/login",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"16\"]",
+      "target_path": "/CreateAccount",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"17\"]",
+      "target_path": "/info/about-us",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"18\"]",
+      "target_path": "/info/jobs",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"19\"]",
+      "target_path": "/info/blog",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"20\"]",
+      "target_path": "/info/parents",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"21\"]",
+      "target_path": "/giftcards",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"22\"]",
+      "target_path": "/info/help",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"23\"]",
+      "target_path": "/info/terms",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"24\"]",
+      "target_path": "/info/accessibility",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"25\"]",
+      "target_path": "/info/privacy",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"26\"]",
+      "target_path": "/sitemap",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/charts",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"8\"]",
+      "target_path": "/upgrades/robux",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_form",
+      "kind": "form",
+      "method": "GET",
+      "target_path": "/search",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/discover/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/catalog",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"11\"]",
+      "target_path": "/search/communities",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"13\"]",
+      "target_path": "/account/signupredir",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"14\"]",
+      "target_path": "/login",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"16\"]",
+      "target_path": "/CreateAccount",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"17\"]",
+      "target_path": "/info/about-us",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"18\"]",
+      "target_path": "/info/jobs",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"19\"]",
+      "target_path": "/info/blog",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"20\"]",
+      "target_path": "/info/parents",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"21\"]",
+      "target_path": "/giftcards",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"22\"]",
+      "target_path": "/info/help",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"23\"]",
+      "target_path": "/info/terms",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"24\"]",
+      "target_path": "/info/accessibility",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"25\"]",
+      "target_path": "/info/privacy",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"26\"]",
+      "target_path": "/sitemap",
+      "verified": false
+    }
+  ],
+  "js_route_hints": [
+    {
+      "source": "javascript_literal",
+      "target_path": "/",
+      "script_origin": "external",
+      "verified": false,
+      "trigger_unknown": true
+    },
+    {
+      "source": "javascript_literal",
+      "target_path": "/games/start",
+      "script_origin": "external",
+      "verified": false,
+      "trigger_unknown": true
+    },
+    {
+      "source": "javascript_literal",
+      "target_path": "/groups/",
+      "script_origin": "external",
+      "verified": false,
+      "trigger_unknown": true
+    },
+    {
+      "source": "javascript_literal",
+      "target_path": "/login",
+      "script_origin": "external",
+      "verified": false,
+      "trigger_unknown": true
+    },
+    {
+      "source": "javascript_literal",
+      "target_path": "/",
+      "script_origin": "first_party",
+      "verified": false,
+      "trigger_unknown": true
+    },
+    {
+      "source": "javascript_literal",
+      "target_path": "/games/start",
+      "script_origin": "first_party",
+      "verified": false,
+      "trigger_unknown": true
+    },
+    {
+      "source": "javascript_literal",
+      "target_path": "/groups/",
+      "script_origin": "first_party",
+      "verified": false,
+      "trigger_unknown": true
+    },
+    {
+      "source": "javascript_literal",
+      "target_path": "/login",
+      "script_origin": "first_party",
+      "verified": false,
+      "trigger_unknown": true
+    },
+    {
+      "source": "javascript_literal",
+      "target_path": "/upgrades/redeem",
+      "script_origin": "external",
+      "verified": false,
+      "trigger_unknown": true
+    }
+  ],
+  "html_coverage": {
+    "anchor_tags": 171,
+    "form_tags": 8,
+    "button_tags": 37,
+    "role_button_tags": 0
+  },
+  "har_coverage": {
+    "entries": 389,
+    "script_entries": 214,
+    "first_party_scripts": 8,
+    "external_scripts": 206,
+    "script_bodies_analyzed": 211,
+    "unavailable_script_bodies": 3
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      }
+    ],
+    "temporal_dom_candidates": [
+      {
+        "from": 0,
+        "to": 1,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      }
+    ],
+    "potential_reachable_states": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "potentially_unreachable_states": [
+      4
+    ],
+    "invalid_edges": 0,
+    "no_change_edge_count": 0,
+    "reachable_states": [
+      0
+    ],
+    "unreachable_states": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "html_route_count": 123,
+  "js_route_hint_count": 9
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "operation": "document_navigation",
+    "from": 0
+  },
+  {
+    "operation": "document_navigation",
+    "from": 1
+  },
+  {
+    "operation": "document_navigation",
+    "from": 2
+  },
+  {
+    "operation": "document_navigation",
+    "from": 4
+  }
+]

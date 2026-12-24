@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Binance PNL</title>
+
+    <style>[wire\:loading], [wire\:loading\.delay], [wire\:loading\.inline-block], [wire\:loading\.inline], [wire\:loading\.block], [wire\:loading\.flex], [wire\:loading\.table], [wire\:loading\.grid] {display: none;}[wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}input:-webkit-autofill, select:-webkit-autofill, textarea:-webkit-autofill {animation-duration: 50000s;animation-name: livewireautofill;}@keyframes livewireautofill { from {} }</style>
+    <style>
+        @font-face {
+            font-family: GraublauWeb;
+            font-weight: bold;
+            src: url("/fonts/Gilroy-ExtraBold.otf") format("opentype");
+        }
+        .text-gilroy {
+            font-family: GraublauWeb;
+        }
+    </style>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    
+</head>
+<body class="antialiased">
+    <div class="relative flex flex-col justify-center min-h-screen bg-gray-100 items-center px-6 sm:px-0 py-4 sm:pt-0">
+        <div class="bg-white px-14 py-10 rounded-2xl shadow-lg" style="width: 28rem;">
+            <div wire:id="4kbDcC7vmgLxvXMPHnzx" class="flex flex-col items-center">
+    <h1 class="mb-6 text-lg text-gilroy font-bold uppercase tracking-wider" style="color: #f0b90b">Binance Profit And Loss</h1>
+
+            <form wire:submit.prevent="submitKeys" class="w-full">
+            <div class="items-center flex flex-col">
+                <div class="w-full">
+                    <label for="api-key" class="block text-sm font-medium text-gray-700">API Key</label>
+                    <input wire:model.defer="api_key" type="text" name="api_key" id="api-key" class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 border rounded-md px-4 py-2">
+                </div>
+
+                <div class="mt-6 w-full">
+                    <label for="secret-key" class="block text-sm font-medium text-gray-700">Secret Key</label>
+                    <input wire:model.defer="secret_key" type="text" name="secret_key" id="secret-key" class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 border rounded-md px-4 py-2">
+                </div>
+
+                <button class="mt-6 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Submit
+                </button>
+            </div>
+        </form>
+    </div>
+        </div>
+    </div>
+
+    
+
+
+</body></html>

@@ -1,0 +1,136 @@
+{
+  "version": 2,
+  "app": "bt-108478inline-square-site",
+  "id": "workflow-20261223T195600Z",
+  "name": "workflow",
+  "startUrl": "https://bt-108478inline.square.site/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://bt-108478inline.square.site/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "e9638c92b7cb8e758fe2d5382d2e07913e33e436f1f0d5dc363558da155f42cc"
+    },
+    {
+      "index": 1,
+      "url": "https://bt-108478inline.square.site/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "browser_navigation",
+      "fingerprint": "180390b61f35a58ca69fbaa483a3a62a81941a0e2a0152e8fc4675b8e47948c8"
+    },
+    {
+      "index": 2,
+      "url": "https://bt-108478inline.square.site/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "0e4593b8ed1de4a22ba20fc969e30c237b1e746a1d8c35c21c759b5f69c290ec"
+    },
+    {
+      "index": 3,
+      "url": "https://bt-108478inline.square.site/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "change",
+      "fingerprint": "a86e5ef726f5ca06f61d5978828d0a2921e41c496303424b91965d7dd2ee98ef"
+    },
+    {
+      "index": 4,
+      "url": "https://bt-108478inline.square.site/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "e545a1d3101fd61a6649da20e21793695a33b70dd869aeeda16d9fa113f599aa"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "browser_navigation",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": "nav-1"
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div:nth-of-type(2) > main > div > div",
+      "tag": "div",
+      "from": 2,
+      "to": 2,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div:nth-of-type(2) > main > div > div",
+      "tag": "div",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > input",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "#form-button-23d5f3b0-de9a-11f1-b75c-a3d5a93b4fca",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 6
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 77,
+  "exportedAssets": 29
+}

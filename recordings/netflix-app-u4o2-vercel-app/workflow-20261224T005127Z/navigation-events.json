@@ -1,0 +1,22 @@
+[
+  {
+    "operation": "replaceState",
+    "from": -1
+  },
+  {
+    "operation": "document_navigation",
+    "from": 1
+  },
+  {
+    "operation": "pushState",
+    "from": 1
+  },
+  {
+    "operation": "document_navigation",
+    "from": 4
+  },
+  {
+    "operation": "pushState",
+    "from": 4
+  }
+]

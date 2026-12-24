@@ -1,0 +1,587 @@
+{
+  "version": 2,
+  "app": "cloud-speicher-billing-storage-googleapis-com",
+  "id": "workflow-20261223T195651Z",
+  "name": "workflow",
+  "startUrl": "https://cloud-speicher-billing.storage.googleapis.com/c7579cd0f96547.html",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://cloud-speicher-billing.storage.googleapis.com/c7579cd0f96547.html",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "512b3fda125a4a77a8d7459238b4efa09d5349535aaee2802616702598d75584"
+    },
+    {
+      "index": 1,
+      "url": "https://super-xxx8.sfo2.digitaloceanspaces.com/cloud_billing_v6z-cloudfor.html?&banner=yes&cep=j-fpIYWItl2p-NEJ6E0Tzm0hKRZYb58EiCM4_Lduncqg7w30Sh0y3oQNewNrmGCwzRViP6KYFTcqQLSoJJpkMFr8Q5PJGaX9heVr2lLbhczH6J2kS5wUg8cSHQBszboEANICyL7ptJWxqrR7pf1ZeVu53A4KmOMi5QZGnT9ZSFCv4oGx0gdPytMla-WIbw_uvHlSRBR2EM1894M4UkM2hoA6PM24jJ2ClkCI18PfSSzY0AhTpGSYXiIrSkHtrySxGcrlxqum5iNYI9BOPsUS98i8q6-mByaz3rlLt4LP7fhSq5HjWCVrLJYd8eXwatQ0NbZEmzU_V22mEKyjJUQ7HmrnS5I4YGwUIc1-I8oUwqXDnBy9j5Iy3Fj8hepJ5Bm8v8L305BDej7UoOUBk-2xC_Wl6thzpAF3k_0IjOTYYDsmPdac873ZWmyGXZ8eZwKqp9KHpWfXBz4SWDxLC-vhBTs6P44HOPqsZBuiIDbPXLEUs6byfFc8k0MDNfIbgMa6XqRBnfdJxMv5rxsXPP8fu5b3HAWoTierYv5OW-ho1Zp6COkzsBGHFB1tzfxLyir52jgpt1C3X6kohF1EMiStBFjfzQBx8MDJzbewhFMYrgv4tqRrsdt5lPUA0qkzuhhG&lptoken=17fa98360596768b1059&s1=128&s3=2700&ip=64.111.79.2&email=email&c=c&clickid=d31adebac3ea400fb4c93fb03799c4a8",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "5c2ae5528f0b9b78ac0caf8b0f4c65ad7ab2d995b7f71ea2ca3cec2226eab968"
+    },
+    {
+      "index": 2,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "ba620710860ecb6e9922a49ee61dea97d97bf1a3778ad743ad0d457bcd9b1f9f"
+    },
+    {
+      "index": 3,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "679eb059a9c684bbf11423a4cca23648710f353d120e26a32f880174be6e3365"
+    },
+    {
+      "index": 4,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "6f0d93df26047919e8889f11290cf68c5344253eba02a2627fadf55ab9362be6"
+    },
+    {
+      "index": 5,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "click",
+      "fingerprint": "b04b582b955e12cf0744c2bb07422fbee43bedfee5b217e89a397463c9fc46b0"
+    },
+    {
+      "index": 6,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "click",
+      "fingerprint": "9948464ea79883ca442c6c15b2d0a7537e839f3db2416323e19a456470185f11"
+    },
+    {
+      "index": 7,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-007.html",
+      "screenshot": "step-007.png",
+      "reason": "click",
+      "fingerprint": "167fe5520675eaeb4541062462ffa9dd93d15a6e3f9e2e997b467398ce893003"
+    },
+    {
+      "index": 8,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-008.html",
+      "screenshot": "step-008.png",
+      "reason": "click",
+      "fingerprint": "33dfd4f996b263d744ad45ca532e98668615b724f64d9f15cdde93eed69964a0"
+    },
+    {
+      "index": 9,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-009.html",
+      "screenshot": "step-009.png",
+      "reason": "click",
+      "fingerprint": "97bebd23c90b46e8e214c364fb83863ee75e50f9f78a43928d8af8efc448a831"
+    },
+    {
+      "index": 10,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-010.html",
+      "screenshot": "step-010.png",
+      "reason": "click",
+      "fingerprint": "2a445b8996ac77459e777efeb86cf034eb160158e0b09e587293bb32f1afceb9"
+    },
+    {
+      "index": 11,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-011.html",
+      "screenshot": "step-011.png",
+      "reason": "click",
+      "fingerprint": "13ca3e3eed72e72220213cd59741d490d7a4908ac9a5cdb31a3748b50c88b355"
+    },
+    {
+      "index": 12,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-012.html",
+      "screenshot": "step-012.png",
+      "reason": "dom-change",
+      "fingerprint": "b5215a191c776fdbda4ce395a4992dbc66e958e6da9a18c1f252f396f961099d"
+    },
+    {
+      "index": 13,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUYRt039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=01010000-ec8d-4318-8a00-03c36b2c2799",
+      "html": "step-013.html",
+      "screenshot": "step-013.png",
+      "reason": "dom-change",
+      "fingerprint": "622c48def5d80dd214d3b046c10d84280535bf35a4dc27ef5d7124e6e0201121"
+    },
+    {
+      "index": 14,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUdxJ039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=0d010032-9f34-4262-bc00-12376b2c281a",
+      "html": "step-014.html",
+      "screenshot": "step-014.png",
+      "reason": "click",
+      "fingerprint": "7d500d2c15c69a17c289ad94537ce1873882750c524916b02c0ae10d96af1b08"
+    },
+    {
+      "index": 15,
+      "url": "https://www.mcafee.com/consumer/en-us/ipz/checkout/2web/payment.html?irclickid=0KQyaSS4TxyZTYuR4nX%3AqxtyUkrTUdxJ039S0U0&sharedid=15065&irpid=1934383&affid=1724&csrc=ir&ccoe=direct&ccoel2=am&csrcl2=1934383&irgwc=1&afsrc=1&culture=en-us&moguid=e7eec76d-18e4-439a-a940-37ae0ac6d6ea&ccpubn=en-us%3Adirect%3Aaff%3Amaf&tgclid=0d010032-9f34-4262-bc00-12376b2c281a",
+      "html": "step-015.html",
+      "screenshot": "step-015.png",
+      "reason": "dom-change",
+      "fingerprint": "ab57975af0195ece1cfba2c97923713a3cc00312382e08f95314eba2400f4b0a"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "body",
+      "tag": "body",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div:nth-of-type(2) > strong",
+      "tag": "strong",
+      "from": 1,
+      "to": 1,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(3) > main > div:nth-of-type(4) > a > button",
+      "tag": "button",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#email",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "change",
+      "selector": "#email",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "article > div > section > div > div > div > div > div > section:nth-of-type(2) > div > div > div > div > article > div > div:nth-of-type(1) > div > h3",
+      "tag": "h3",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "#creditcard",
+      "tag": "input",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 8
+    },
+    {
+      "kind": "click",
+      "selector": "#creditcard",
+      "tag": "input",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "#creditcard",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "#creditcard",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 11
+    },
+    {
+      "kind": "change",
+      "selector": "#creditcard",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 12
+    },
+    {
+      "kind": "click",
+      "selector": "#firstname",
+      "tag": "input",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 13
+    },
+    {
+      "kind": "click",
+      "selector": "#expirydate",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 14
+    },
+    {
+      "kind": "change",
+      "selector": "#expirydate",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 15
+    },
+    {
+      "kind": "change",
+      "selector": "#cvv",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 16
+    },
+    {
+      "kind": "click",
+      "selector": "#firstname",
+      "tag": "input",
+      "from": 6,
+      "to": 7,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 17
+    },
+    {
+      "kind": "click",
+      "selector": "#firstname",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 18
+    },
+    {
+      "kind": "click",
+      "selector": "#lastname",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 19
+    },
+    {
+      "kind": "click",
+      "selector": "#zip",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 20
+    },
+    {
+      "kind": "change",
+      "selector": "#zip",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 21
+    },
+    {
+      "kind": "click",
+      "selector": "#state-option-0",
+      "tag": "a",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 22
+    },
+    {
+      "kind": "click",
+      "selector": "div:nth-of-type(2) > div > div > div > section:nth-of-type(2) > div > div > div > div > div > section > div > div > div > div > form > article > div",
+      "tag": "div",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 23
+    },
+    {
+      "kind": "click",
+      "selector": "#zip",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 24
+    },
+    {
+      "kind": "click",
+      "selector": "div > article > div > section > div > div > div > div > div > section:nth-of-type(2) > div > div > div > div > article > div > section > div",
+      "tag": "div",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 25
+    },
+    {
+      "kind": "change",
+      "selector": "#zip",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 26
+    },
+    {
+      "kind": "click",
+      "selector": "div:nth-of-type(2) > div > div > div > section:nth-of-type(2) > div > div > div > div > div > section > div > div > div > div > form > article > div",
+      "tag": "div",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 27
+    },
+    {
+      "kind": "click",
+      "selector": "#state-option-1",
+      "tag": "a",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 28
+    },
+    {
+      "kind": "change",
+      "selector": "article > div > section > div > div > div > div > div > div:nth-of-type(3) > div > article > div > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > input",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 29
+    },
+    {
+      "kind": "click",
+      "selector": "#state-option-3",
+      "tag": "a",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 30
+    },
+    {
+      "kind": "click",
+      "selector": "#zip",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 31
+    },
+    {
+      "kind": "click",
+      "selector": "form > article > div > section:nth-of-type(2) > div > div > div > div > article > div > section > div > div > div > div > div > section:nth-of-type(2) > div",
+      "tag": "div",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 32
+    },
+    {
+      "kind": "change",
+      "selector": "#zip",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 33
+    },
+    {
+      "kind": "click",
+      "selector": "div:nth-of-type(2) > div > div > div > section:nth-of-type(2) > div > div > div > div > div > section > div > div > div > div > form > article > div",
+      "tag": "div",
+      "from": 7,
+      "to": 8,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 34
+    },
+    {
+      "kind": "click",
+      "selector": "section:nth-of-type(3) > div > div > div > div > article > div > section:nth-of-type(2) > div > div > div > div > div > div > div > div > div > a",
+      "tag": "a",
+      "from": 8,
+      "to": 9,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 35
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > div > div > div > div:nth-of-type(4) > div > div > div:nth-of-type(8) > div > div > div > div > div > div > div:nth-of-type(5)",
+      "tag": "div",
+      "from": 9,
+      "to": 10,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 36
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div:nth-of-type(4) > div > div > div:nth-of-type(8) > div > div > div > div > div > div > div:nth-of-type(5) > div > div > div:nth-of-type(1) > a",
+      "tag": "a",
+      "from": 10,
+      "to": 11,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 37
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 11,
+      "to": 12,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 12,
+      "to": 13,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2) > div > div > div > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > button",
+      "tag": "button",
+      "from": 13,
+      "to": 13,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 38
+    },
+    {
+      "kind": "click",
+      "selector": "form > article > div > section:nth-of-type(2) > div > div > div > div > article > div > section > div > div > div > div > div > section:nth-of-type(2) > div",
+      "tag": "div",
+      "from": 13,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 39
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(3) > main > div:nth-of-type(4) > a > button",
+      "tag": "button",
+      "from": 1,
+      "to": 14,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 40
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 14,
+      "to": 15,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 1120,
+  "exportedAssets": 149
+}

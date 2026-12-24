@@ -1,0 +1,120 @@
+{
+  "version": 2,
+  "app": "facebook-login-page-kappa-vercel-app",
+  "id": "workflow-20261224T005313Z",
+  "name": "workflow",
+  "startUrl": "https://facebook-login-page-kappa.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://facebook-login-page-kappa.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "d2a51a644e04f29da0be133a197e9c06080759a4c2d86aeab3e6a5c9ff80eaad"
+    },
+    {
+      "index": 1,
+      "url": "https://facebook-login-page-kappa.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "a3518d9a2cadb078c2193df289e50948b8be930351e9ff0731982e197b33a7a9"
+    },
+    {
+      "index": 2,
+      "url": "https://formspree.io/f/mwpeqpwg",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "42078218423ddd697804f171dc88eba6d30a4dbeb3813108216c1b1b8b63341e"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div",
+      "tag": "div",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(2) > form > input:nth-of-type(1)",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "change",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(2) > form > input:nth-of-type(1)",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div > div:nth-of-type(2) > form > button",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > main",
+      "tag": "main",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > main",
+      "tag": "main",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > main",
+      "tag": "main",
+      "from": 2,
+      "to": 2,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 7
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 25,
+  "exportedAssets": 8
+}

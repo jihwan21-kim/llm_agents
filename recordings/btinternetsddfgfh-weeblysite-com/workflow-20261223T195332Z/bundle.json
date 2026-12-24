@@ -1,0 +1,157 @@
+{
+  "version": 2,
+  "app": "btinternetsddfgfh-weeblysite-com",
+  "id": "workflow-20261223T195332Z",
+  "name": "workflow",
+  "startUrl": "https://btinternetsddfgfh.weeblysite.com/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://btinternetsddfgfh.weeblysite.com/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "64a92f0abea73190836f7e4fd695b89ceb1f85b4793df14c82aa18f143eb380d"
+    },
+    {
+      "index": 1,
+      "url": "https://btinternetsddfgfh.weeblysite.com/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "9bbf9ee1b366b0afcdc82da549ede87598006102dfa38f3cf918f45f3eb6c3fc"
+    },
+    {
+      "index": 2,
+      "url": "https://btinternetsddfgfh.weeblysite.com/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "8b4ab262ee110d3d6aa3d076f8b14948a1713dcf72ee0109d97ba30c08bc5046"
+    },
+    {
+      "index": 3,
+      "url": "https://btinternetsddfgfh.weeblysite.com/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "2b17d5dfb2036342a8b2f25e091dd605f28c38e07057524d006d44d620b5fa14"
+    },
+    {
+      "index": 4,
+      "url": "https://btinternetsddfgfh.weeblysite.com/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "28cb293cfcbb3a550a32dd8d65302922315b974d0709e46b6dc902417844e62f"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div",
+      "tag": "div",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "#form-button-649f66f0-da90-11f1-a06c-b518ce4c4b31",
+      "tag": "button",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5
+    },
+    {
+      "kind": "change",
+      "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div > input",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "#form-button-649f66f0-da90-11f1-a06c-b518ce4c4b31",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "div:nth-of-type(2) > main > div > div > div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div > p",
+      "tag": "p",
+      "from": 4,
+      "to": 4,
+      "outcome": "no-change",
+      "observed": true,
+      "action_id": 8
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 77,
+  "exportedAssets": 30
+}

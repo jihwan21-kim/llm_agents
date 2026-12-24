@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "app": "instagramloginsignup-vercel-app",
+  "id": "workflow-20261224T005215Z",
+  "name": "workflow",
+  "startUrl": "https://instagramloginsignup.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://instagramloginsignup.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "dc33a118f3d1014dd2ce54bdc5c10b973f1977b71c31a6aa3ece088ace3121ce"
+    },
+    {
+      "index": 1,
+      "url": "https://instagramloginsignup.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "f75d3ca1804fe90091dea8e5ec6d30ded9b7b13fd35f4463c24b297f1202da54"
+    },
+    {
+      "index": 2,
+      "url": "https://api.web3forms.com/submit/success",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "575ac275fab2a2ee994b7f4cc5afb345b6d54e900221096e11e91156a8954811"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#username",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "#username",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > form > input:nth-of-type(3)",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > p",
+      "tag": "p",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 10,
+  "exportedAssets": 5
+}

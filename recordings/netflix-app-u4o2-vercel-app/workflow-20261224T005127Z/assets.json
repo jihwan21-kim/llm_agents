@@ -1,0 +1,52 @@
+[
+  {
+    "file": "assets/4e306bd6fbbb7d78c739d03b.woff",
+    "mime": "font/woff",
+    "url": "https://netflix-app-u4o2.vercel.app/_next/static/media/4473ecc91f70f139-s.p.woff"
+  },
+  {
+    "file": "assets/02e8792f5e9d1453406cc780.woff",
+    "mime": "font/woff",
+    "url": "https://netflix-app-u4o2.vercel.app/_next/static/media/463dafcda517f24f-s.p.woff"
+  },
+  {
+    "file": "assets/32dc497e6e2c0bd0f50bec02.png",
+    "mime": "image/png",
+    "url": "https://netflix-app-u4o2.vercel.app/images/logo.png"
+  },
+  {
+    "file": "assets/90ee5803b98f2a101b604465.png",
+    "mime": "image/png",
+    "url": "https://netflix-app-u4o2.vercel.app/images/default-slate.png"
+  },
+  {
+    "file": "assets/a586b3b2d13ec9f222c804b3.css",
+    "mime": "text/css",
+    "url": "https://netflix-app-u4o2.vercel.app/_next/static/css/dacb8f380beaa0b2.css"
+  },
+  {
+    "file": "assets/f52a5f50de39749068204da9.png",
+    "mime": "image/png",
+    "url": "https://netflix-app-u4o2.vercel.app/images/mek.png"
+  },
+  {
+    "file": "assets/8c1f9cac7a516c9fd6012536.jpg",
+    "mime": "image/jpeg",
+    "url": "https://netflix-app-u4o2.vercel.app/images/hero.jpg"
+  },
+  {
+    "file": "assets/32dc497e6e2c0bd0f50bec02.png",
+    "mime": "image/png",
+    "url": "https://netflix-app-u4o2.vercel.app/images/logo.png"
+  },
+  {
+    "file": "assets/90ee5803b98f2a101b604465.png",
+    "mime": "image/png",
+    "url": "https://netflix-app-u4o2.vercel.app/images/default-slate.png"
+  },
+  {
+    "file": "assets/f52a5f50de39749068204da9.png",
+    "mime": "image/png",
+    "url": "https://netflix-app-u4o2.vercel.app/images/mek.png"
+  }
+]

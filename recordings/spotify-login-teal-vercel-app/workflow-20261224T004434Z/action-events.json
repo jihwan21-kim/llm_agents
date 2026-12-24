@@ -1,0 +1,44 @@
+[
+  {
+    "action_id": 1,
+    "kind": "click",
+    "selector": "#email",
+    "from": 1,
+    "seq": 0,
+    "browser_action_id": 1,
+    "target_selector": "#email",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 2,
+    "kind": "change",
+    "selector": "#email",
+    "from": 1,
+    "seq": 1,
+    "browser_action_id": 2,
+    "target_selector": "",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 3,
+    "kind": "click",
+    "selector": "body > div > div > div > form > div:nth-of-type(3) > button",
+    "from": 1,
+    "seq": 2,
+    "browser_action_id": 3,
+    "target_selector": "body > div > div > div > form > div:nth-of-type(3) > button",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 2,
+    "observed_transition": true,
+    "blocked_write": false
+  }
+]

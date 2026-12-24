@@ -1,0 +1,32 @@
+[
+  {
+    "file": "assets/042602fdee3fe146c54b4ebc.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap"
+  },
+  {
+    "file": "assets/190f6aa143c1fa22527a4500.css",
+    "mime": "text/css",
+    "url": "https://02-facebook-login-page.vercel.app/1style.css"
+  },
+  {
+    "file": "assets/50e2a0d76adc5edf4dcb6c4e.css",
+    "mime": "text/css",
+    "url": "https://02-facebook-login-page.vercel.app/1responsive.css"
+  },
+  {
+    "file": "assets/970ec7998f12553fcfbb40ce.png",
+    "mime": "image/png",
+    "url": "https://02-facebook-login-page.vercel.app/fb-fron-page-logo/facebook_image.png"
+  },
+  {
+    "file": "assets/4aec8edca06a6ac1227462c1.jpg",
+    "mime": "image/jpeg",
+    "url": "https://02-facebook-login-page.vercel.app/fb-fron-page-logo/people_connecting.jpg"
+  },
+  {
+    "file": "assets/bd11bc7b9d2e2410c5419345.ico",
+    "mime": "image/vnd.microsoft.icon",
+    "url": "https://02-facebook-login-page.vercel.app/fb-fron-page-logo/shortcut_icon.ico"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "change",
+    "selector": "#last-name",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 4,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#card-number",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 18,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#card-holder",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 19,
+    "reason": "immediate_followup_event"
+  }
+]

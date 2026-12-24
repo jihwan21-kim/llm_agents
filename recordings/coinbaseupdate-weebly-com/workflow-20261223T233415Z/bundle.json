@@ -1,0 +1,309 @@
+{
+  "version": 2,
+  "app": "coinbaseupdate-weebly-com",
+  "id": "workflow-20261223T233415Z",
+  "name": "workflow",
+  "startUrl": "http://coinbaseupdate.weebly.com/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://coinbaseupdate.weebly.com/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "f7f8b2a00bd6de361893e583d9660c4ecd72f0ec7a9981e2ff9506be6871b4ba"
+    },
+    {
+      "index": 1,
+      "url": "https://coinbaseupdate.weebly.com/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "c8750673562938d055fc053761e423da1bfec36cf7503339a33551909dff6470"
+    },
+    {
+      "index": 2,
+      "url": "https://coinbaseupdate.weebly.com/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "dom-change",
+      "fingerprint": "540e20ae6260744d442ab43248a611c40a304557044b6dddbc92e32d4277bfee"
+    },
+    {
+      "index": 3,
+      "url": "https://coinbaseupdate.weebly.com/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "change",
+      "fingerprint": "4947a17b58010811bfb9ead853ddcd043fb2da4a9e61d840ca0ce77c45a7a885"
+    },
+    {
+      "index": 4,
+      "url": "https://coinbaseupdate.weebly.com/security.html",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "ebaaf07833454b6bc583eecfa763cbb2efcf38c39b98a1c9493e61ca06be14b2"
+    },
+    {
+      "index": 5,
+      "url": "https://coinbaseupdate.weebly.com/security.html",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "dom-change",
+      "fingerprint": "2983ca050a8b0bc7749fad7643f9c72fb6dd178981a0904b54f0c58584f76069"
+    },
+    {
+      "index": 6,
+      "url": "https://coinbaseupdate.weebly.com/security.html",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "click",
+      "fingerprint": "deac512d1fc3daa9df9611288d280ccad4d37af9131da2c1d984182355a4570a"
+    },
+    {
+      "index": 7,
+      "url": "https://coinbaseupdate.weebly.com/security.html",
+      "html": "step-007.html",
+      "screenshot": "step-007.png",
+      "reason": "click",
+      "fingerprint": "7458ecafdf9ec7fe9b2145b5c11d9138e6c4b912a245eeb9bdd94049ff72a602"
+    },
+    {
+      "index": 8,
+      "url": "https://coinbaseupdate.weebly.com/security.html",
+      "html": "step-008.html",
+      "screenshot": "step-008.png",
+      "reason": "click",
+      "fingerprint": "012351ea66c8c81c626f6835653c08375d356d693f6789f4860e325e841cf8c5"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "#field3element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+      "tag": "input",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#field3element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+      "tag": "input",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "change",
+      "selector": "#field3element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+      "tag": "input",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "change",
+      "selector": "#field2element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "#BoomForm-SubmitButton-element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#field2element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "change",
+      "selector": "#field2element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "#field3element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 8
+    },
+    {
+      "kind": "change",
+      "selector": "#field3element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1)",
+      "tag": "div",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "",
+      "tag": "html",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 11
+    },
+    {
+      "kind": "change",
+      "selector": "#field3element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 12
+    },
+    {
+      "kind": "click",
+      "selector": "#field4Melement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 13
+    },
+    {
+      "kind": "click",
+      "selector": "#field4Delement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "input",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 14
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div > div > div > div > div > div:nth-of-type(1) > form > div:nth-of-type(5)",
+      "tag": "div",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 15
+    },
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div > div > div > div > div > div:nth-of-type(1) > form > div:nth-of-type(5) > div > div",
+      "tag": "div",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 16
+    },
+    {
+      "kind": "click",
+      "selector": "#field4Yelement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "input",
+      "from": 6,
+      "to": 7,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 17
+    },
+    {
+      "kind": "change",
+      "selector": "#field4Yelement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "input",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 18
+    },
+    {
+      "kind": "click",
+      "selector": "#BoomForm-SubmitButton-element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "button",
+      "from": 7,
+      "to": 7,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 19
+    },
+    {
+      "kind": "click",
+      "selector": "#BoomForm-SubmitButton-element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+      "tag": "button",
+      "from": 7,
+      "to": 8,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 20
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 71,
+  "exportedAssets": 37
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "change",
+    "selector": "body > div > div > main > section > form > label:nth-of-type(1)",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 2,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "body > div > div > main > section > form",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 3,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#c1",
+    "trusted": true,
+    "from": 5,
+    "parent_action_id": 4,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#m1",
+    "trusted": true,
+    "from": 5,
+    "parent_action_id": 5,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#y1",
+    "trusted": true,
+    "from": 5,
+    "parent_action_id": 7,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "body > div > div > main > div > form",
+    "trusted": true,
+    "from": 5,
+    "parent_action_id": 9,
+    "reason": "immediate_followup_event"
+  }
+]

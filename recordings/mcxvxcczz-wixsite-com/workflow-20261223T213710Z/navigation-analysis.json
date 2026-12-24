@@ -1,0 +1,1304 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 5,
+  "observed_transition_count": 6,
+  "html_routes": [
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"46\"]",
+      "target_path": "/sports/nfl/article/travis-kelce-explains-what-happened-on-chiefs-failed-fourth-and-1-play-i-gotta-make-a-play-143323533.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"47\"]",
+      "target_path": "/entertainment/celebrity/live/clint-eastwood-tributes-hollywood-remembers-legendary-actor-and-director--follow-latest-074756654.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"48\"]",
+      "target_path": "/sports/mlb/article/mlb-claims-it-has-operated-at-a-loss-in-response-to-house-democrats-who-asked-league-to-release-financial-numbers-203646025.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"49\"]",
+      "target_path": "/news/world/articles/spacex-confirms-limiting-starlink-starshield-202318118.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"50\"]",
+      "target_path": "/news/us/articles/judge-pauses-trump-administrations-plan-195200085.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"63\"]",
+      "target_path": "/att/spacex-says-throttled-ukraine-drone-201034428.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"64\"]",
+      "target_path": "/att/trump-teases-2028-race-white-133602629.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"65\"]",
+      "target_path": "/att/greg-gutfeld-reflects-becoming-dad-110048993.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"66\"]",
+      "target_path": "/att/corey-lewandowski-flashed-dhs-badge-000849086.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"73\"]",
+      "target_path": "/att/toddlers-overdose-mothers-regrets-questions-110446670.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"74\"]",
+      "target_path": "/att/cowboys-wr-ceedee-lamb-says-nfl-has-fined-him-more-than-200k-this-season-if-you-dont-want-me-here-just-say-dat-183155725.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"75\"]",
+      "target_path": "/att/uae-royal-donates-stake-trump-131321941.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"76\"]",
+      "target_path": "/att/the-holidays-celebrate-family-togetherness-these-6-people-share-what-drove-them-apart-from-theirs-175120640.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"83\"]",
+      "target_path": "/att/why-mlb-pulled-plug-pride-055257914.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"84\"]",
+      "target_path": "/att/forget-the-rivalries-the-12-team-cfp-has-created-a-quarterfinal-lineup-nobody-could-have-imagined-145442925.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"85\"]",
+      "target_path": "/att/tiger-woods-to-use-career-money-list-exemption-in-2027-could-play-in-at-least-15-pga-tour-events-195224815.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"86\"]",
+      "target_path": "/att/hegseth-4-b-speech-bibles-215123091.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"93\"]",
+      "target_path": "/att/christmas-week-storm-forecast-travel-delays-day-by-day-155449677.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"94\"]",
+      "target_path": "/att/raskin-launches-probe-trump-allies-094500486.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"95\"]",
+      "target_path": "/att/live/clint-eastwood-tributes-hollywood-remembers-legendary-actor-and-director--follow-latest-074756654.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"96\"]",
+      "target_path": "/att/legal-analyst-mcdonald-wendy-denny-152056826.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"101\"]",
+      "target_path": "/att/bam-margera-wife-dannii-marie-171431351.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"102\"]",
+      "target_path": "/att/kate-middleton-could-mistaken-bond-165108327.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"103\"]",
+      "target_path": "/att/87-old-poultry-giant-shuts-043300866.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"104\"]",
+      "target_path": "/att/87-old-poultry-giant-shuts-043300866.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"109\"]",
+      "target_path": "/att/celtics-land-anthony-davis-trade-132110011.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"110\"]",
+      "target_path": "/att/prime-video-successfully-replaces-john-190019586.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"111\"]",
+      "target_path": "/att/not-test-trump-ambassador-belgium-154054970.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"112\"]",
+      "target_path": "/att/not-test-trump-ambassador-belgium-154054970.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"113\"]",
+      "target_path": "/att/david-letterman-says-feared-fatherhood-193100253.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"114\"]",
+      "target_path": "/att/david-letterman-says-feared-fatherhood-193100253.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"116\"]",
+      "target_path": "/shopping/home-garden/kitchen/article/best-knife-sharpener-213803173.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"117\"]",
+      "target_path": "/shopping/style/clothing/article/best-wireless-bras-165915356.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"118\"]",
+      "target_path": "/shopping/home-garden/bedding/article/best-pillows-171641185.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"119\"]",
+      "target_path": "/att/washington-woman-leaves-her-phone-183000567.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"120\"]",
+      "target_path": "/att/washington-woman-leaves-her-phone-183000567.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"121\"]",
+      "target_path": "/att/border-collies-hilarious-reaction-golden-203000470.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"122\"]",
+      "target_path": "/att/clint-eastwood-cause-death-revealed-193742013.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"123\"]",
+      "target_path": "/att/clint-eastwood-cause-death-revealed-193742013.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"124\"]",
+      "target_path": "/att/utah-cement-truck-driver-thought-154716238.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"125\"]",
+      "target_path": "/att/george-stephanopoulos-fans-rally-around-184031711.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"126\"]",
+      "target_path": "/att/nyc-affordable-housing-residents-face-171209109.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"127\"]",
+      "target_path": "/att/nyc-affordable-housing-residents-face-171209109.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"128\"]",
+      "target_path": "/att/toyota-taking-big-gamble-next-131500995.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"129\"]",
+      "target_path": "/att/toyota-taking-big-gamble-next-131500995.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"131\"]",
+      "target_path": "/att/nypd-restores-christmas-tree-menorah-184547905.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"132\"]",
+      "target_path": "/att/vikings-terminate-wr-contract-lions-212621703.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"46\"]",
+      "target_path": "/sports/nfl/article/travis-kelce-explains-what-happened-on-chiefs-failed-fourth-and-1-play-i-gotta-make-a-play-143323533.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"47\"]",
+      "target_path": "/entertainment/celebrity/live/clint-eastwood-tributes-hollywood-remembers-legendary-actor-and-director--follow-latest-074756654.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"48\"]",
+      "target_path": "/sports/mlb/article/mlb-claims-it-has-operated-at-a-loss-in-response-to-house-democrats-who-asked-league-to-release-financial-numbers-203646025.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"49\"]",
+      "target_path": "/news/world/articles/spacex-confirms-limiting-starlink-starshield-202318118.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"50\"]",
+      "target_path": "/news/us/articles/judge-pauses-trump-administrations-plan-195200085.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"63\"]",
+      "target_path": "/att/spacex-says-throttled-ukraine-drone-201034428.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"64\"]",
+      "target_path": "/att/trump-teases-2028-race-white-133602629.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"65\"]",
+      "target_path": "/att/greg-gutfeld-reflects-becoming-dad-110048993.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"66\"]",
+      "target_path": "/att/corey-lewandowski-flashed-dhs-badge-000849086.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"73\"]",
+      "target_path": "/att/toddlers-overdose-mothers-regrets-questions-110446670.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"74\"]",
+      "target_path": "/att/cowboys-wr-ceedee-lamb-says-nfl-has-fined-him-more-than-200k-this-season-if-you-dont-want-me-here-just-say-dat-183155725.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"75\"]",
+      "target_path": "/att/uae-royal-donates-stake-trump-131321941.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"76\"]",
+      "target_path": "/att/the-holidays-celebrate-family-togetherness-these-6-people-share-what-drove-them-apart-from-theirs-175120640.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"83\"]",
+      "target_path": "/att/why-mlb-pulled-plug-pride-055257914.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"84\"]",
+      "target_path": "/att/forget-the-rivalries-the-12-team-cfp-has-created-a-quarterfinal-lineup-nobody-could-have-imagined-145442925.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"85\"]",
+      "target_path": "/att/tiger-woods-to-use-career-money-list-exemption-in-2027-could-play-in-at-least-15-pga-tour-events-195224815.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"86\"]",
+      "target_path": "/att/hegseth-4-b-speech-bibles-215123091.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"93\"]",
+      "target_path": "/att/christmas-week-storm-forecast-travel-delays-day-by-day-155449677.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"94\"]",
+      "target_path": "/att/raskin-launches-probe-trump-allies-094500486.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"95\"]",
+      "target_path": "/att/live/clint-eastwood-tributes-hollywood-remembers-legendary-actor-and-director--follow-latest-074756654.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"96\"]",
+      "target_path": "/att/legal-analyst-mcdonald-wendy-denny-152056826.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"101\"]",
+      "target_path": "/att/bam-margera-wife-dannii-marie-171431351.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"102\"]",
+      "target_path": "/att/kate-middleton-could-mistaken-bond-165108327.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"103\"]",
+      "target_path": "/att/87-old-poultry-giant-shuts-043300866.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"104\"]",
+      "target_path": "/att/87-old-poultry-giant-shuts-043300866.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"109\"]",
+      "target_path": "/att/celtics-land-anthony-davis-trade-132110011.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"110\"]",
+      "target_path": "/att/prime-video-successfully-replaces-john-190019586.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"111\"]",
+      "target_path": "/att/not-test-trump-ambassador-belgium-154054970.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"112\"]",
+      "target_path": "/att/not-test-trump-ambassador-belgium-154054970.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"113\"]",
+      "target_path": "/att/david-letterman-says-feared-fatherhood-193100253.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"114\"]",
+      "target_path": "/att/david-letterman-says-feared-fatherhood-193100253.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"116\"]",
+      "target_path": "/shopping/home-garden/kitchen/article/best-knife-sharpener-213803173.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"117\"]",
+      "target_path": "/shopping/style/clothing/article/best-wireless-bras-165915356.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"118\"]",
+      "target_path": "/shopping/home-garden/bedding/article/best-pillows-171641185.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"119\"]",
+      "target_path": "/att/washington-woman-leaves-her-phone-183000567.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"120\"]",
+      "target_path": "/att/washington-woman-leaves-her-phone-183000567.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"121\"]",
+      "target_path": "/att/border-collies-hilarious-reaction-golden-203000470.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"122\"]",
+      "target_path": "/att/clint-eastwood-cause-death-revealed-193742013.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"123\"]",
+      "target_path": "/att/clint-eastwood-cause-death-revealed-193742013.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"124\"]",
+      "target_path": "/att/utah-cement-truck-driver-thought-154716238.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"125\"]",
+      "target_path": "/att/george-stephanopoulos-fans-rally-around-184031711.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"126\"]",
+      "target_path": "/att/nyc-affordable-housing-residents-face-171209109.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"127\"]",
+      "target_path": "/att/nyc-affordable-housing-residents-face-171209109.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"128\"]",
+      "target_path": "/att/toyota-taking-big-gamble-next-131500995.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"129\"]",
+      "target_path": "/att/toyota-taking-big-gamble-next-131500995.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"131\"]",
+      "target_path": "/att/nypd-restores-christmas-tree-menorah-184547905.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"132\"]",
+      "target_path": "/att/vikings-terminate-wr-contract-lions-212621703.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"46\"]",
+      "target_path": "/sports/nfl/article/travis-kelce-explains-what-happened-on-chiefs-failed-fourth-and-1-play-i-gotta-make-a-play-143323533.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"47\"]",
+      "target_path": "/entertainment/celebrity/live/clint-eastwood-tributes-hollywood-remembers-legendary-actor-and-director--follow-latest-074756654.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"48\"]",
+      "target_path": "/sports/mlb/article/mlb-claims-it-has-operated-at-a-loss-in-response-to-house-democrats-who-asked-league-to-release-financial-numbers-203646025.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"49\"]",
+      "target_path": "/news/world/articles/spacex-confirms-limiting-starlink-starshield-202318118.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"50\"]",
+      "target_path": "/news/us/articles/judge-pauses-trump-administrations-plan-195200085.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"63\"]",
+      "target_path": "/att/spacex-says-throttled-ukraine-drone-201034428.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"64\"]",
+      "target_path": "/att/trump-teases-2028-race-white-133602629.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"65\"]",
+      "target_path": "/att/greg-gutfeld-reflects-becoming-dad-110048993.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"66\"]",
+      "target_path": "/att/corey-lewandowski-flashed-dhs-badge-000849086.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"73\"]",
+      "target_path": "/att/toddlers-overdose-mothers-regrets-questions-110446670.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"74\"]",
+      "target_path": "/att/cowboys-wr-ceedee-lamb-says-nfl-has-fined-him-more-than-200k-this-season-if-you-dont-want-me-here-just-say-dat-183155725.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"75\"]",
+      "target_path": "/att/uae-royal-donates-stake-trump-131321941.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"76\"]",
+      "target_path": "/att/the-holidays-celebrate-family-togetherness-these-6-people-share-what-drove-them-apart-from-theirs-175120640.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"83\"]",
+      "target_path": "/att/why-mlb-pulled-plug-pride-055257914.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"84\"]",
+      "target_path": "/att/forget-the-rivalries-the-12-team-cfp-has-created-a-quarterfinal-lineup-nobody-could-have-imagined-145442925.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"85\"]",
+      "target_path": "/att/tiger-woods-to-use-career-money-list-exemption-in-2027-could-play-in-at-least-15-pga-tour-events-195224815.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"86\"]",
+      "target_path": "/att/hegseth-4-b-speech-bibles-215123091.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"93\"]",
+      "target_path": "/att/christmas-week-storm-forecast-travel-delays-day-by-day-155449677.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"94\"]",
+      "target_path": "/att/raskin-launches-probe-trump-allies-094500486.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"95\"]",
+      "target_path": "/att/live/clint-eastwood-tributes-hollywood-remembers-legendary-actor-and-director--follow-latest-074756654.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"96\"]",
+      "target_path": "/att/legal-analyst-mcdonald-wendy-denny-152056826.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"101\"]",
+      "target_path": "/att/bam-margera-wife-dannii-marie-171431351.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"102\"]",
+      "target_path": "/att/kate-middleton-could-mistaken-bond-165108327.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"103\"]",
+      "target_path": "/att/87-old-poultry-giant-shuts-043300866.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"104\"]",
+      "target_path": "/att/87-old-poultry-giant-shuts-043300866.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"109\"]",
+      "target_path": "/att/celtics-land-anthony-davis-trade-132110011.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"110\"]",
+      "target_path": "/att/prime-video-successfully-replaces-john-190019586.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"111\"]",
+      "target_path": "/att/not-test-trump-ambassador-belgium-154054970.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"112\"]",
+      "target_path": "/att/not-test-trump-ambassador-belgium-154054970.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"113\"]",
+      "target_path": "/att/david-letterman-says-feared-fatherhood-193100253.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"114\"]",
+      "target_path": "/att/david-letterman-says-feared-fatherhood-193100253.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"116\"]",
+      "target_path": "/shopping/home-garden/kitchen/article/best-knife-sharpener-213803173.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"117\"]",
+      "target_path": "/shopping/style/clothing/article/best-wireless-bras-165915356.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"118\"]",
+      "target_path": "/shopping/home-garden/bedding/article/best-pillows-171641185.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"119\"]",
+      "target_path": "/att/washington-woman-leaves-her-phone-183000567.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"120\"]",
+      "target_path": "/att/washington-woman-leaves-her-phone-183000567.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"121\"]",
+      "target_path": "/att/border-collies-hilarious-reaction-golden-203000470.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"122\"]",
+      "target_path": "/att/clint-eastwood-cause-death-revealed-193742013.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"123\"]",
+      "target_path": "/att/clint-eastwood-cause-death-revealed-193742013.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"124\"]",
+      "target_path": "/att/utah-cement-truck-driver-thought-154716238.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"125\"]",
+      "target_path": "/att/george-stephanopoulos-fans-rally-around-184031711.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"126\"]",
+      "target_path": "/att/nyc-affordable-housing-residents-face-171209109.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"127\"]",
+      "target_path": "/att/nyc-affordable-housing-residents-face-171209109.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"128\"]",
+      "target_path": "/att/toyota-taking-big-gamble-next-131500995.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"129\"]",
+      "target_path": "/att/toyota-taking-big-gamble-next-131500995.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"131\"]",
+      "target_path": "/att/nypd-restores-christmas-tree-menorah-184547905.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"132\"]",
+      "target_path": "/att/vikings-terminate-wr-contract-lions-212621703.html",
+      "verified": false
+    }
+  ],
+  "js_route_hints": [],
+  "html_coverage": {
+    "anchor_tags": 485,
+    "form_tags": 5,
+    "button_tags": 92,
+    "role_button_tags": 0
+  },
+  "har_coverage": {
+    "entries": 2767,
+    "script_entries": 468,
+    "first_party_scripts": 1,
+    "external_scripts": 467,
+    "script_bodies_analyzed": 458,
+    "unavailable_script_bodies": 10
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "kind": "browser_navigation",
+        "outcome": "changed",
+        "observed": true
+      }
+    ],
+    "temporal_dom_candidates": [
+      {
+        "from": 0,
+        "to": 1,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      }
+    ],
+    "potential_reachable_states": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "potentially_unreachable_states": [
+      4
+    ],
+    "invalid_edges": 0,
+    "no_change_edge_count": 3,
+    "reachable_states": [
+      0
+    ],
+    "unreachable_states": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "html_route_count": 150,
+  "js_route_hint_count": 0
+}

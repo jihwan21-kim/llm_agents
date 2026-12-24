@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=866c11f8-44ae-449a-9f9b-6d7bed3bbcb5
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Se requiere código de seguridad OTP</title>
+ <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #black, #black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: #black;
+            width: 90vw;
+            max-width: 700px;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: black;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 15px;
+            text-align: center;
+            overflow: auto;
+        }
+
+        .logo {
+            margin-top: 10px;
+            width: 10%;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                background: none;
+            }
+            .container {
+                width: 100%;
+                height: 100vh; /* Full viewport height on mobile */
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 10px;
+                overflow-y: auto; /* Ensure content is scrollable if needed */
+            }
+            .logo {
+                margin-top: 30px;
+                width: 20%;
+            }
+            .input-container input {
+             font-size: 1.2em;}
+        }
+
+        .title {
+            color: black;
+            margin: 20px 0;
+        }
+
+        .otp-info {
+            font-size: 16px;
+            margin: 10px 0 20px 0;
+            font-size: 0.9em;
+        }
+
+        .divider {
+            width: 80%;
+            border-top: 1px solid gray;
+            margin: 20px 0;
+        }
+
+        .input-field {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .input-container {
+            position: relative;
+            width: 80%;
+            margin: 0 5px;
+        }
+
+        .input-container input {
+            width: 100%;
+            padding: 10px;
+            background: #black;
+            border: 1px solid gray;
+            color: #black;
+            box-sizing: border-box;
+        }
+
+        .input-container input:focus {
+            color: black;
+        }
+
+        .error-text {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            text-align: left;
+            width: 100%;
+            padding-left: 10px;
+            box-sizing: border-box;
+            display: none;
+        }
+
+        .login-button {
+            background-color: #2f2e80;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 10px;
+            width: 50%;
+            cursor: pointer;
+            margin: 20px 0;
+            font-size: 16px;
+            margin-top: 5%;
+        }
+
+        .resend-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .resend-text {
+            font-size: 14px;
+            color: black;
+            margin-left: 10px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .countdown {
+            font-size: 14px;
+            color: white;
+        }
+
+        @media (max-width: 640px) {
+            .input-field {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .input-container {
+                width: 100%;
+                margin: 0;
+            }
+            .input-container label {
+                margin-left: 0;
+            }
+            .login-button {
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+
+        /* Spinner styles */
+        .spinner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px; /* Default size */
+            height: 40px; /* Default size */
+            border: 4px solid rgba(0, 0, 0, 0.1); /* Light gray border */
+            border-left: 4px solid #FFFFF; /* Spinner color */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            z-index: 1000; /* Ensure it appears on top of other content */
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Adjustments for small screens */
+        @media (max-width: 640px) {
+            .spinner {
+                width: 30px; /* Smaller size for mobile */
+                height: 30px; /* Smaller size for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://img.magnific.com/premium-vector/two-factor-authentication-mobile-phone_1313054-11290.jpg" alt="Logo" class="logo">
+        <h1 class="title" data-translate="title">Se requiere código de seguridad OTP</h1>
+        <div class="divider"></div>
+        <p class="otp-info" data-translate="otpInfo">Le hemos enviado un mensaje de texto.</p>
+
+        <!-- OTP Security Code Section -->
+        <div class="input-field">
+            <div class="input-container">
+                <label for="otp-code" data-translate="pinLabel">Código de seguridad OTP</label>
+                <input type="text" id="otp-code" name="otp-code" placeholder="OTP Security Code" inputmode="numeric" maxlength="16" style="">
+                <p class="error-text" id="otp-code-error" data-translate="pinError">Le hemos enviado un mensaje de texto.</p>
+            </div>
+        </div>
+
+        <button class="login-button" id="submit-button" data-translate="submitButton">continuación</button>
+        <div class="resend-container">
+            <span class="countdown" id="countdown" data-translate="countdown" style="display: block;">Resend OTP in 58 seconds</span>
+            <span class="resend-text" id="resend-text" data-translate="resendText" style="display: none;">Reenviar OTP</span>
+        </div>
+    </div>
+
+    <!-- Spinner -->
+    <div id="spinner" class="spinner" style="display: none;"></div>
+
+
+
+
+
+</body></html>

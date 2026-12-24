@@ -1,0 +1,202 @@
+{
+  "version": 2,
+  "app": "palacioduhau-8817s-projects-agent-vercel-app",
+  "id": "workflow-20261223T212949Z",
+  "name": "workflow",
+  "startUrl": "https://palacioduhau-8817s-projects-agent.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://palacioduhau-8817s-projects-agent.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "9b1cfc303154ed9579e19d08aebd7b82ad32181454fb36a3f3079e418544677f"
+    },
+    {
+      "index": 1,
+      "url": "https://palacioduhau-8817s-projects-agent.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "0a200f3a9788d29f21472a089c71faad1532aa91b5497157b38e5f51cc0fe4ce"
+    },
+    {
+      "index": 2,
+      "url": "https://palacioduhau-8817s-projects-agent.vercel.app/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "97b45f07e2e38ba859dc67457a0b015862b605684a177ac98d97644412f39c47"
+    },
+    {
+      "index": 3,
+      "url": "https://palacioduhau-8817s-projects-agent.vercel.app/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "1d55d081b2c80169a865903a7b92dbd51a7262d280fc08c8e4f4d25243bb5e83"
+    },
+    {
+      "index": 4,
+      "url": "https://palacioduhau-8817s-projects-agent.vercel.app/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "55cf918a3631da6e596a49205dffaecee03d964f5566e5c5061cba81ed7bf7e6"
+    },
+    {
+      "index": 5,
+      "url": "https://palacioduhau-8817s-projects-agent.vercel.app/",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "dom-change",
+      "fingerprint": "05928b3da2a9a9df053a2c31b6ae582a372b9ab09c303c7d59b3c03fbc88e4e8"
+    },
+    {
+      "index": 6,
+      "url": "https://palacioduhau-8817s-projects-agent.vercel.app/",
+      "html": "step-006.html",
+      "screenshot": "step-006.png",
+      "reason": "click",
+      "fingerprint": "66e323fb8e1bdcd3a3424c4c165b7514f3be2f67734dae46cdd756469db43583"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "body > main > section:nth-of-type(1) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(5) > button",
+      "tag": "button",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > section > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(36)",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > section > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)",
+      "tag": "button",
+      "from": 2,
+      "to": 2,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > section > div:nth-of-type(3) > div:nth-of-type(2) > button:nth-of-type(3)",
+      "tag": "button",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > aside > button",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > div > div > label:nth-of-type(1)",
+      "tag": "label",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 6
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > div > div > label:nth-of-type(2)",
+      "tag": "label",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 7
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > div > div > label:nth-of-type(3)",
+      "tag": "label",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 8
+    },
+    {
+      "kind": "change",
+      "selector": "body > main > div > form > div > div > label:nth-of-type(3)",
+      "tag": "input",
+      "from": 5,
+      "to": 5,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 9
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > div > div > button",
+      "tag": "button",
+      "from": 5,
+      "to": 6,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 10
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > div > div > button",
+      "tag": "button",
+      "from": 6,
+      "to": 6,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 11
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > form > div > div > div:nth-of-type(2) > img",
+      "tag": "img",
+      "from": 6,
+      "to": 6,
+      "outcome": "unfinished",
+      "observed": false,
+      "action_id": 12
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 30,
+  "exportedAssets": 16
+}

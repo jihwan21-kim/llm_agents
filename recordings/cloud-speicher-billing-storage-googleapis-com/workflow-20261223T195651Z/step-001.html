@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud — Payment Required</title>
+
+<style>
+:root{
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#475569;
+  --border:#e5e7eb;
+  --danger:#ef4444;
+  --warn:#f59e0b;
+  --info:#0ea5e9;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--text);background:var(--bg);line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:18px}
+header{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:26px;background:linear-gradient(180deg,#60a5fa,#38bdf8);border-radius:8px;position:relative}
+.logo:before{content:"";position:absolute;inset:8px 8px 6px 8px;background:#fff;border-radius:12px}
+.brand h1{margin:0;font-size:1.15rem}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.banner{border-radius:12px;padding:12px 14px;margin:10px 0;display:flex;gap:10px}
+.b-warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+.b-danger{background:#fee2e2;border:1px solid #fecaca;color:#991b1b;justify-content:center;font-weight:900}
+.b-info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a}
+.icon{width:20px;height:20px;display:grid;place-items:center;font-weight:900}
+.details{background:#fff;border:1px dashed var(--border);border-radius:12px;padding:12px;margin:12px 0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.final{border-radius:12px;padding:12px;margin:12px 0;background:#fff7ed;border:1px solid #fed7aa}
+.final .big{color:#b91c1c;font-weight:900}
+.cta{display:flex;justify-content:center;margin:16px 0}
+.btn{border:none;border-radius:10px;padding:14px 22px;font-weight:900;background:#E01724;color:#fff;cursor:pointer}
+@media(max-width:560px){.kv{grid-template-columns:1fr}.btn{width:100%}}
+</style>
+
+ <!-- EXIT + BACK BUTTON FILE LOSS WARNING -->
+<style>
+  #exitOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  }
+
+  #exitBox {
+    background: #ffffff;
+    max-width: 520px;
+    width: 92%;
+    padding: 28px 24px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  }
+
+  #exitBox h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: #b91c1c;
+  }
+
+  #exitBox p {
+    font-size: 16px;
+    line-height: 1.45;
+    color: #111827;
+    margin-bottom: 22px;
+  }
+
+  .exit-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 14px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(180deg,#ef4444,#b91c1c);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .exit-btn:hover {
+    opacity: .95;
+  }
+
+  .exit-note {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 10px;
+  }
+</style>
+
+</head><body><div aria-hidden="true" style="display: block !important; position: static !important; flex: 0 0 auto !important; min-height: 0px !important; margin: 0px !important; padding: 0px !important; border: 0px !important; pointer-events: none !important; height: 78px !important;"></div><div id="exitOverlay">
+  <div id="exitBox">
+    <h2>⚠️ Critical Warning</h2>
+    <p>
+      Leaving now may result in the permanent loss of your
+      <strong>photos, videos, and important files</strong>.
+      Your protection is about to expire.
+    </p>
+
+    <a href="https://safe.cloudforstorage.com/click" class="exit-btn">
+      Renew Protection Now
+    </a>
+
+    <div class="exit-note">
+      Recommended to prevent data loss
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo"></div>
+    <h1 data-i18n="brand">클라우드</h1>
+  </div>
+</header>
+
+<main class="card">
+
+<div class="banner b-warn">
+  <div class="icon">⚠️</div>
+  <div>
+    <strong data-i18n="payment_expired">결제 수단이 만료되었습니다</strong>
+    <div data-i18n="update_payment">서비스를 유지하려면 결제 정보를 업데이트하세요.</div>
+  </div>
+</div>
+
+<div class="banner b-danger">
+  <div>✖</div>
+  <div><strong data-i18n="storage_disabled">클라우드 저장소가 비활성화되었습니다</strong></div>
+</div>
+
+<div class="banner b-info">
+  <div>ℹ️</div>
+  <div>
+    <strong data-i18n="unable_renew">클라우드 저장소를 갱신할 수 없습니다</strong>
+    <div data-i18n="data_loss">공간이 없으면 데이터가 손실될 수 있습니다.</div>
+  </div>
+</div>
+
+<section class="details">
+  <h3 data-i18n="order_details">주문 세부 정보</h3>
+  <div class="kv">
+    <div data-i18n="plan">구독</div><div><strong>250GB</strong></div>
+    <div data-i18n="product">제품</div><div>Cloud Storage</div>
+    <div data-i18n="expires_label">만료일</div><div id="expires">2026-12-26</div>
+  </div>
+</section>
+
+<section class="final">
+  <div><strong data-i18n="final_notice">최종 알림:</strong></div>
+  <div class="big" data-i18n="blocked">계정이 차단되었습니다. 모든 사진과 동영상이 오늘 삭제됩니다!</div>
+</section>
+
+<div class="cta">
+  <a href="https://safe.cloudforstorage.com/click"><button class="btn" data-i18n="renew">지금 갱신</button></a>
+</div>
+
+</main>
+</div>
+
+
+
+
+
+<!--
+UNIVERSAL HOLIDAY / SALE BANNER
+Install: paste this entire block before </body>, replacing the old banner script.
+ONLY ACTIVATION FLAG: ?banner=yes  (or &banner=yes after other parameters).
+Both the key and value are lowercase. No other holiday URL flags are needed.
+
+Selection: custom scheduled campaign > automatic holiday / retail event >
+optional seasonal campaign > WEEKEND SALE (Sat/Sun) or TODAY'S SALE.
+The date is checked in the configured time zone and refreshed every minute.
+No external scripts, calendar requests, cookies, or tracking parameters are added.
+
+EDIT SETTINGS, THEMES, and PRESETS below. All campaign keys are listed in PRESETS.
+Examples inside SETTINGS show how to add your own dated sale or change one banner.
+Calendar notes: Gregorian holidays and Easter are calculated yearly. Hebrew,
+Chinese, and Islamic civil dates use the browser's Intl calendars. Religious
+observances can vary by community; use dateOverrides or calendarAdjustments.
+Diwali's editable date table covers 2026-2031; add later dates when available.
+Calendar references: https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+https://www.baps.org/Calendar/2027/FestivalList.aspx
+https://www.drikpanchang.com/calendars/hindu/hinducalendar.html
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="bf-sitewide-banner" style="color-scheme: initial !important; forced-color-adjust: initial !important; math-depth: initial !important; position-anchor: initial !important; text-size-adjust: initial !important; accent-color: initial !important; appearance: initial !important; color: initial !important; font: initial !important; font-palette: initial !important; font-synthesis: initial !important; position-area: initial !important; text-orientation: initial !important; text-rendering: initial !important; text-spacing-trim: initial !important; -webkit-font-smoothing: initial !important; -webkit-locale: initial !important; -webkit-text-orientation: initial !important; -webkit-writing-mode: initial !important; writing-mode: initial !important; zoom: initial !important; place-content: initial !important; place-items: initial !important; place-self: initial !important; alignment-baseline: initial !important; anchor-name: initial !important; anchor-scope: initial !important; animation-composition: initial !important; animation: initial !important; animation-trigger: initial !important; app-region: initial !important; aspect-ratio: initial !important; backdrop-filter: initial !important; backface-visibility: initial !important; background: initial !important; background-blend-mode: initial !important; baseline-shift: initial !important; baseline-source: initial !important; block-size: initial !important; border-block: initial !important; border: initial !important; border-radius: initial !important; border-collapse: initial !important; border-end-end-radius: initial !important; border-end-start-radius: initial !important; border-inline: initial !important; border-shape: initial !important; border-start-end-radius: initial !important; border-start-start-radius: initial !important; bottom: initial !important; box-decoration-break: initial !important; box-shadow: initial !important; box-sizing: initial !important; break-after: initial !important; break-before: initial !important; break-inside: initial !important; buffered-rendering: initial !important; caption-side: initial !important; caret-animation: initial !important; caret-color: initial !important; caret-shape: initial !important; clear: initial !important; clip: initial !important; clip-path: initial !important; clip-rule: initial !important; color-interpolation: initial !important; color-interpolation-filters: initial !important; color-rendering: initial !important; columns: initial !important; column-fill: initial !important; gap: initial !important; rule-break: initial !important; rule: initial !important; rule-inset: initial !important; rule-visibility-items: initial !important; column-span: initial !important; contain: initial !important; contain-intrinsic-block-size: initial !important; contain-intrinsic-size: initial !important; contain-intrinsic-inline-size: initial !important; container: initial !important; content: initial !important; content-visibility: initial !important; corner-shape: initial !important; corner-block-end-shape: initial !important; corner-block-start-shape: initial !important; counter-increment: initial !important; counter-reset: initial !important; counter-set: initial !important; cursor: initial !important; cx: initial !important; cy: initial !important; d: initial !important; dominant-baseline: initial !important; dynamic-range-limit: initial !important; empty-cells: initial !important; field-sizing: initial !important; fill: initial !important; fill-opacity: initial !important; fill-rule: initial !important; filter: initial !important; flex: initial !important; flex-flow: initial !important; flex-line-count: initial !important; float: initial !important; flood-color: initial !important; flood-opacity: initial !important; frame-sizing: initial !important; grid: initial !important; grid-area: initial !important; height: initial !important; hyphenate-character: initial !important; hyphenate-limit-chars: initial !important; hyphens: initial !important; image-orientation: initial !important; image-rendering: initial !important; initial-letter: initial !important; inline-size: initial !important; inset-block: initial !important; inset-inline: initial !important; interactivity: initial !important; interest-delay: initial !important; interpolate-size: initial !important; isolation: initial !important; letter-spacing: initial !important; lighting-color: initial !important; line-break: initial !important; list-style: initial !important; margin-block: initial !important; margin: initial !important; margin-inline: initial !important; margin-trim: initial !important; marker: initial !important; mask: initial !important; mask-type: initial !important; math-shift: initial !important; math-style: initial !important; max-block-size: initial !important; max-height: initial !important; max-inline-size: initial !important; max-width: initial !important; min-block-size: initial !important; min-height: initial !important; min-inline-size: initial !important; min-width: initial !important; mix-blend-mode: initial !important; object-fit: initial !important; object-position: initial !important; object-view-box: initial !important; offset: initial !important; opacity: initial !important; order: initial !important; orphans: initial !important; outline: initial !important; outline-offset: initial !important; overflow-anchor: initial !important; overflow-block: initial !important; overflow-clip-margin: initial !important; overflow-inline: initial !important; overflow-wrap: initial !important; overflow: initial !important; overlay: initial !important; overscroll-behavior-block: initial !important; overscroll-behavior-inline: initial !important; overscroll-behavior: initial !important; padding-block: initial !important; padding: initial !important; padding-inline: initial !important; page: initial !important; page-margin-safety: initial !important; page-orientation: initial !important; paint-order: initial !important; perspective: initial !important; perspective-origin: initial !important; pointer-events: initial !important; position-try: initial !important; position-visibility: initial !important; print-color-adjust: initial !important; quotes: initial !important; r: initial !important; reading-flow: initial !important; reading-order: initial !important; resize: initial !important; rotate: initial !important; ruby-align: initial !important; ruby-overhang: initial !important; ruby-position: initial !important; rule-overlap: initial !important; rx: initial !important; ry: initial !important; scale: initial !important; scroll-axis-lock: initial !important; scroll-behavior: initial !important; scroll-initial-target: initial !important; scroll-margin-block: initial !important; scroll-margin: initial !important; scroll-margin-inline: initial !important; scroll-marker-group: initial !important; scroll-padding-block: initial !important; scroll-padding: initial !important; scroll-padding-inline: initial !important; scroll-snap-align: initial !important; scroll-snap-stop: initial !important; scroll-snap-type: initial !important; scroll-target-group: initial !important; scroll-timeline: initial !important; scrollbar-color: initial !important; scrollbar-gutter: initial !important; scrollbar-width: initial !important; shape-image-threshold: initial !important; shape-margin: initial !important; shape-outside: initial !important; shape-rendering: initial !important; size: initial !important; speak: initial !important; stop-color: initial !important; stop-opacity: initial !important; stroke: initial !important; stroke-dasharray: initial !important; stroke-dashoffset: initial !important; stroke-linecap: initial !important; stroke-linejoin: initial !important; stroke-miterlimit: initial !important; stroke-opacity: initial !important; stroke-width: initial !important; tab-size: initial !important; table-layout: initial !important; text-align: initial !important; text-align-last: initial !important; text-anchor: initial !important; text-autospace: initial !important; text-box: initial !important; text-combine-upright: initial !important; text-decoration: initial !important; text-decoration-inset: initial !important; text-decoration-skip-ink: initial !important; text-emphasis: initial !important; text-emphasis-position: initial !important; text-fit: initial !important; text-indent: initial !important; text-justify: initial !important; text-overflow: initial !important; text-shadow: initial !important; text-transform: initial !important; text-underline-offset: initial !important; text-underline-position: initial !important; text-wrap: initial !important; timeline-scope: initial !important; timeline-trigger: initial !important; touch-action: initial !important; transform: initial !important; transform-box: initial !important; transform-origin: initial !important; transform-style: initial !important; transition: initial !important; translate: initial !important; trigger-scope: initial !important; user-select: initial !important; vector-effect: initial !important; vertical-align: initial !important; view-timeline: initial !important; view-transition-class: initial !important; view-transition-group: initial !important; view-transition-name: initial !important; view-transition-scope: initial !important; visibility: initial !important; border-spacing: initial !important; -webkit-box-align: initial !important; -webkit-box-decoration-break: initial !important; -webkit-box-direction: initial !important; -webkit-box-flex: initial !important; -webkit-box-ordinal-group: initial !important; -webkit-box-orient: initial !important; -webkit-box-pack: initial !important; -webkit-box-reflect: initial !important; -webkit-line-break: initial !important; -webkit-line-clamp: initial !important; -webkit-mask-box-image: initial !important; -webkit-rtl-ordering: initial !important; -webkit-ruby-position: initial !important; -webkit-tap-highlight-color: initial !important; -webkit-text-combine: initial !important; -webkit-text-decorations-in-effect: initial !important; -webkit-text-fill-color: initial !important; -webkit-text-security: initial !important; -webkit-text-stroke: initial !important; -webkit-user-drag: initial !important; white-space-collapse: initial !important; widows: initial !important; width: initial !important; will-change: initial !important; window-drag: initial !important; word-break: initial !important; word-spacing: initial !important; x: initial !important; y: initial !important; display: block !important; position: fixed !important; top: 0px !important; left: 0px !important; right: 0px !important; z-index: 2147483647 !important;" data-sale-event="christmas"></div></body></html>

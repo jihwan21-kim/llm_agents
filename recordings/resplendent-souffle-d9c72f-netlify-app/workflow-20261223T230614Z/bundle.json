@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "app": "resplendent-souffle-d9c72f-netlify-app",
+  "id": "workflow-20261223T230614Z",
+  "name": "workflow",
+  "startUrl": "https://resplendent-souffle-d9c72f.netlify.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://resplendent-souffle-d9c72f.netlify.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "61e59b9c505c0cd9de733072666c9e50415ebc901d566013e962b03359bd1fd8"
+    },
+    {
+      "index": 1,
+      "url": "https://resplendent-souffle-d9c72f.netlify.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "dom-change",
+      "fingerprint": "122d04fbd720244084282aa5a11e12d23a9a35cf61719d7c5aee7a801aeac8ce"
+    },
+    {
+      "index": 2,
+      "url": "chrome-error://chromewebdata/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "2e57f6479d277e6d187b81856abb0bbfb776f0a523894d5da940f27e76f42460"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "#username",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "change",
+      "selector": "#username",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "#loginTrigger",
+      "tag": "button",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 4,
+  "exportedAssets": 2
+}

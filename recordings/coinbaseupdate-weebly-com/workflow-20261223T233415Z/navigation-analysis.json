@@ -1,0 +1,616 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 9,
+  "observed_transition_count": 22,
+  "html_routes": [
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/password_resets/new",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/signup",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/legal/privacy",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/password_resets/new",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/signup",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/legal/privacy",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/password_resets/new",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/signup",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/legal/privacy",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/password_resets/new",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/signup",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/legal/privacy",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/security.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/security.html",
+      "verified": false
+    }
+  ],
+  "js_route_hints": [],
+  "html_coverage": {
+    "anchor_tags": 74,
+    "form_tags": 9,
+    "button_tags": 10,
+    "role_button_tags": 0
+  },
+  "har_coverage": {
+    "entries": 71,
+    "script_entries": 29,
+    "first_party_scripts": 4,
+    "external_scripts": 25,
+    "script_bodies_analyzed": 24,
+    "unavailable_script_bodies": 5
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "kind": "change",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      }
+    ],
+    "temporal_dom_candidates": [
+      {
+        "from": 1,
+        "to": 2,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      }
+    ],
+    "potential_reachable_states": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "potentially_unreachable_states": [],
+    "invalid_edges": 0,
+    "no_change_edge_count": 14,
+    "reachable_states": [
+      0,
+      1
+    ],
+    "unreachable_states": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "html_route_count": 48,
+  "js_route_hint_count": 0
+}

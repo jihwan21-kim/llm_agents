@@ -1,0 +1,116 @@
+{
+  "version": 2,
+  "app": "instagramsupporte-vercel-app",
+  "id": "workflow-20261224T004051Z",
+  "name": "workflow",
+  "startUrl": "https://instagramsupporte.vercel.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://instagramsupporte.vercel.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "30e43b0f91fb08421dcdac409adc7e5d5c5ab82b230ebd2d7eaad70bd6a114bc"
+    },
+    {
+      "index": 1,
+      "url": "https://instagramsupporte.vercel.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "87ad7a8e76117692d16dc7da37ecd3f1afc3df4f5c19a581863d9ceefdc5cf0b"
+    },
+    {
+      "index": 2,
+      "url": "https://instagramsupporte.vercel.app/",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "change",
+      "fingerprint": "3b1e4a45d954d06584dff2a695fdb3fc8c82821c28e1f4cf80369b018f2702fa"
+    },
+    {
+      "index": 3,
+      "url": "https://www.instagram.com/",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "click",
+      "fingerprint": "bf99abbb801b0543bcd4d8a261630e299e35ff31a48e23bb111c7cb9f074fe3e"
+    },
+    {
+      "index": 4,
+      "url": "https://www.instagram.com/",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "dom-change",
+      "fingerprint": "91a7e3326b6d9fcdaf5694dfeafe0b50c459b138a8d89952fc2383e69ff2304b"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "body > div:nth-of-type(2)",
+      "tag": "div",
+      "from": 0,
+      "to": 0,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > main > div > form > input:nth-of-type(1)",
+      "tag": "input",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > main > div > form > input:nth-of-type(1)",
+      "tag": "input",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 3
+    },
+    {
+      "kind": "change",
+      "selector": "body > div > div > main > div > form > input:nth-of-type(1)",
+      "tag": "input",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div > main > div > form > button",
+      "tag": "button",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 45,
+  "exportedAssets": 15
+}

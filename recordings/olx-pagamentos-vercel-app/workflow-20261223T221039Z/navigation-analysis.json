@@ -1,0 +1,6568 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 5,
+  "observed_transition_count": 22,
+  "html_routes": [
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"3\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/eletronicos-e-celulares",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"8\"]",
+      "target_path": "/cupons",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"11\"]",
+      "target_path": "/eletronicos-e-celulares",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"13\"]",
+      "target_path": "/cupons",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"14\"]",
+      "target_path": "/servicos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"15\"]",
+      "target_path": "/vagas-de-emprego",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"16\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"17\"]",
+      "target_path": "/imoveis/comercio-e-industria",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"18\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"19\"]",
+      "target_path": "/autos-e-pecas/caminhoes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"20\"]",
+      "target_path": "/autos-e-pecas/onibus",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"21\"]",
+      "target_path": "/autos-e-pecas/barcos-e-aeronaves",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"22\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"23\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/barcos-e-aeronaves",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"24\"]",
+      "target_path": "/eletronicos-e-celulares",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"25\"]",
+      "target_path": "/eletronicos-e-celulares/acessorios-de-celular",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"26\"]",
+      "target_path": "/eletronicos-e-celulares/pecas-de-celular",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"27\"]",
+      "target_path": "/eletronicos-e-celulares/acessorios-para-smartwatch",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"28\"]",
+      "target_path": "/eletronicos-e-celulares/telefonia-fixa-e-sem-fio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"29\"]",
+      "target_path": "/para-a-sua-casa",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"30\"]",
+      "target_path": "/para-a-sua-casa/cama-mesa-e-banho",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"31\"]",
+      "target_path": "/para-a-sua-casa/decoracoes-para-casa",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"32\"]",
+      "target_path": "/para-a-sua-casa/casa-inteligente",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"33\"]",
+      "target_path": "/para-a-sua-casa/utensilios-para-cozinha",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"34\"]",
+      "target_path": "/para-a-sua-casa/utensilios-para-banheiro-e-limpeza",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"35\"]",
+      "target_path": "/para-a-sua-casa/iluminacao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"36\"]",
+      "target_path": "/para-a-sua-casa/seguranca-residencial",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"37\"]",
+      "target_path": "/para-a-sua-casa/jardinagem-e-plantas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"38\"]",
+      "target_path": "/para-a-sua-casa/area-externa",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"39\"]",
+      "target_path": "/moveis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"40\"]",
+      "target_path": "/moveis/sofas-e-poltronas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"41\"]",
+      "target_path": "/moveis/armarios-e-guarda-roupas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"42\"]",
+      "target_path": "/moveis/camas-e-colchoes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"43\"]",
+      "target_path": "/moveis/mesas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"44\"]",
+      "target_path": "/moveis/bancos-e-cadeiras",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"45\"]",
+      "target_path": "/moveis/escrivaninhas-e-penteadeiras",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"46\"]",
+      "target_path": "/moveis/racks-e-paineis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"47\"]",
+      "target_path": "/moveis/moveis-para-organizacao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"48\"]",
+      "target_path": "/eletro",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"49\"]",
+      "target_path": "/eletro/geladeiras-e-freezers",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"50\"]",
+      "target_path": "/eletro/maquinas-de-lavar-e-secadoras",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"51\"]",
+      "target_path": "/eletro/ar-condicionados",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"52\"]",
+      "target_path": "/eletro/fogoes-e-fornos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"53\"]",
+      "target_path": "/eletro/ventiladores-e-climatizadores",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"54\"]",
+      "target_path": "/eletro/eletroportateis-para-cozinha-e-limpeza",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"55\"]",
+      "target_path": "/eletro/eletroportateis-para-cuidados-pessoais",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"56\"]",
+      "target_path": "/games",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"57\"]",
+      "target_path": "/games/jogos-de-video-game",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"58\"]",
+      "target_path": "/games/acessorios-de-video-game",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"59\"]",
+      "target_path": "/tvs-e-video",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"60\"]",
+      "target_path": "/tvs-e-video/tvs",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"61\"]",
+      "target_path": "/tvs-e-video/dispositivos-de-streaming",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"62\"]",
+      "target_path": "/tvs-e-video/projetores-e-telas-de-projecao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"63\"]",
+      "target_path": "/tvs-e-video/acessorios-para-tv",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"64\"]",
+      "target_path": "/tvs-e-video/dvd-blu-ray-video-cassete",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"65\"]",
+      "target_path": "/materiais-de-construcao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"66\"]",
+      "target_path": "/materiais-de-construcao/fundacao-e-estrutura",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"67\"]",
+      "target_path": "/materiais-de-construcao/alvenaria",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"68\"]",
+      "target_path": "/materiais-de-construcao/pisos-e-revestimentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"69\"]",
+      "target_path": "/materiais-de-construcao/portas-e-janelas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"70\"]",
+      "target_path": "/materiais-de-construcao/cubas-e-pias",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"71\"]",
+      "target_path": "/materiais-de-construcao/torneiras-duchas-e-vasos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"72\"]",
+      "target_path": "/materiais-de-construcao/instalacoes-eletricas-e-hidraulicas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"73\"]",
+      "target_path": "/materiais-de-construcao/ferramentas-de-construcao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"74\"]",
+      "target_path": "/materiais-de-construcao/ferramentas-de-pintura",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"75\"]",
+      "target_path": "/informatica",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"76\"]",
+      "target_path": "/informatica/computadores-e-desktops",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"77\"]",
+      "target_path": "/informatica/notebooks",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"78\"]",
+      "target_path": "/informatica/monitores",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"79\"]",
+      "target_path": "/informatica/perifericos-e-acessorios-de-computador",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"80\"]",
+      "target_path": "/informatica/pecas-de-hardware",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"81\"]",
+      "target_path": "/informatica/armazenamento",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"82\"]",
+      "target_path": "/informatica/memoria-ram",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"83\"]",
+      "target_path": "/informatica/processadores",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"84\"]",
+      "target_path": "/informatica/placas-de-video",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"85\"]",
+      "target_path": "/informatica/conectividade-e-dispositivos-de-rede",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"86\"]",
+      "target_path": "/informatica/tablets-e-readers",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"87\"]",
+      "target_path": "/audio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"88\"]",
+      "target_path": "/audio/fones-de-ouvido",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"89\"]",
+      "target_path": "/audio/aparelhos-de-som",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"90\"]",
+      "target_path": "/audio/microfones-e-gravadores",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"91\"]",
+      "target_path": "/audio/equipamentos-e-acessorios-de-som",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"92\"]",
+      "target_path": "/cameras-e-drones",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"93\"]",
+      "target_path": "/cameras-e-filmadoras",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"94\"]",
+      "target_path": "/acessorios-para-cameras-e-filmadoras",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"95\"]",
+      "target_path": "/drones",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"96\"]",
+      "target_path": "/comercio-e-escritorio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"97\"]",
+      "target_path": "/comercio-e-escritorio/trailers-e-carrinhos-comerciais",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"98\"]",
+      "target_path": "/comercio-e-escritorio/equipamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"99\"]",
+      "target_path": "/comercio-e-escritorio/gastronomia",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"100\"]",
+      "target_path": "/comercio-e-escritorio/equipamento-medico",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"101\"]",
+      "target_path": "/comercio-e-escritorio/uniformes-epis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"102\"]",
+      "target_path": "/moda-e-beleza",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"103\"]",
+      "target_path": "/beleza-e-saude",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"104\"]",
+      "target_path": "/roupas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"105\"]",
+      "target_path": "/calcados",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"106\"]",
+      "target_path": "/bolsas-malas-e-mochilas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"107\"]",
+      "target_path": "/bijouteria-relogios-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"108\"]",
+      "target_path": "/escritorio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"109\"]",
+      "target_path": "/escritorio/itens-para-escritorio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"110\"]",
+      "target_path": "/escritorio/cadeiras-de-escritorio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"111\"]",
+      "target_path": "/escritorio/moveis-de-escritorio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"112\"]",
+      "target_path": "/escritorio/papelaria",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"113\"]",
+      "target_path": "/musica-e-hobbies",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"114\"]",
+      "target_path": "/instrumentos-musicais",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"115\"]",
+      "target_path": "/cds-dvds",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"116\"]",
+      "target_path": "/livros-e-revistas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"117\"]",
+      "target_path": "/antiguidades",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"118\"]",
+      "target_path": "/hobbies-e-colecoes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"119\"]",
+      "target_path": "/esportes-e-lazer",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"120\"]",
+      "target_path": "/ciclismo",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"121\"]",
+      "target_path": "/esportes-e-lazer/academia-e-exercicios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"122\"]",
+      "target_path": "/esportes-e-lazer/acampamento",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"123\"]",
+      "target_path": "/esportes-e-lazer/esportes-sobre-rodas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"124\"]",
+      "target_path": "/esportes-e-lazer/quadra-e-ao-ar-livre",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"125\"]",
+      "target_path": "/esportes-e-lazer/esportes-aquaticos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"126\"]",
+      "target_path": "/esportes-e-lazer/roupas-esportivas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"127\"]",
+      "target_path": "/esportes-e-lazer/calcados-esportivos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"128\"]",
+      "target_path": "/esportes-e-lazer/acessorios-de-ciclismo",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"129\"]",
+      "target_path": "/artigos-infantis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"130\"]",
+      "target_path": "/artigos-infantis/roupas-infantis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"131\"]",
+      "target_path": "/artigos-infantis/brinquedos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"132\"]",
+      "target_path": "/artigos-infantis/maternidade-e-bebes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"133\"]",
+      "target_path": "/artigos-infantis/calcados-infantis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"134\"]",
+      "target_path": "/artigos-infantis/roupas-para-bebes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"135\"]",
+      "target_path": "/artigos-infantis/calcados-para-bebes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"136\"]",
+      "target_path": "/artigos-infantis/moveis-infantis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"137\"]",
+      "target_path": "/animais-de-estimacao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"138\"]",
+      "target_path": "/animais-de-estimacao/cachorros",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"139\"]",
+      "target_path": "/animais-de-estimacao/gatos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"140\"]",
+      "target_path": "/animais-de-estimacao/acessorios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"141\"]",
+      "target_path": "/animais-de-estimacao/roedores",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"142\"]",
+      "target_path": "/animais-de-estimacao/outros-animais",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"143\"]",
+      "target_path": "/agro-e-industria",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"144\"]",
+      "target_path": "/agro-e-industria/tratores-e-maquinas-agricolas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"145\"]",
+      "target_path": "/agro-e-industria/pecas-para-tratores-e-maquinas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"146\"]",
+      "target_path": "/agro-e-industria/animais-para-agropecuaria",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"147\"]",
+      "target_path": "/agro-e-industria/maquinas-pesadas-para-construcao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"148\"]",
+      "target_path": "/agro-e-industria/maquinas-para-producao-industrial",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"149\"]",
+      "target_path": "/agro-e-industria/outros-itens-para-agro-e-industria",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"150\"]",
+      "target_path": "/agro-e-industria/producao-rural",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"151\"]",
+      "target_path": "/festas-e-casamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"152\"]",
+      "target_path": "/festas-e-casamentos/convites-e-papelaria",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"153\"]",
+      "target_path": "/festas-e-casamentos/decoracao-e-cenografia",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"154\"]",
+      "target_path": "/festas-e-casamentos/baloes-e-inflaveis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"155\"]",
+      "target_path": "/festas-e-casamentos/topos-de-bolo-e-velas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"156\"]",
+      "target_path": "/festas-e-casamentos/lembrancinhas-e-brindes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"157\"]",
+      "target_path": "/festas-e-casamentos/acessorios-para-noivas-e-noivos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"158\"]",
+      "target_path": "/festas-e-casamentos/outros-itens-de-festa",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"159\"]",
+      "target_path": "/imoveis/aluguel",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"160\"]",
+      "target_path": "/imoveis/aluguel/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"161\"]",
+      "target_path": "/imoveis/aluguel/casas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"162\"]",
+      "target_path": "/imoveis/aluguel/kitnet",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"163\"]",
+      "target_path": "/imoveis/aluguel/aluguel-de-quartos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"164\"]",
+      "target_path": "/imoveis/temporada",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"165\"]",
+      "target_path": "/imoveis/comercio-e-industria/aluguel",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"166\"]",
+      "target_path": "/imoveis/terrenos/aluguel",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"167\"]",
+      "target_path": "/imoveis/aluguel/casas-de-condominio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"168\"]",
+      "target_path": "/imoveis/aluguel/casas-de-vila",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"169\"]",
+      "target_path": "/imoveis/aluguel/cobertura",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"170\"]",
+      "target_path": "/imoveis/aluguel/loft",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"171\"]",
+      "target_path": "/imoveis/venda",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"172\"]",
+      "target_path": "/imoveis/venda/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"173\"]",
+      "target_path": "/imoveis/venda/casas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"174\"]",
+      "target_path": "/imoveis/venda/casas-de-condominio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"175\"]",
+      "target_path": "/imoveis/venda/kitnet",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"176\"]",
+      "target_path": "/imoveis/venda/cobertura",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"177\"]",
+      "target_path": "/imoveis/venda/casas-de-vila",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"178\"]",
+      "target_path": "/imoveis/venda/loft",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"179\"]",
+      "target_path": "/imoveis/terrenos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"180\"]",
+      "target_path": "/imoveis/terrenos/compra",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"181\"]",
+      "target_path": "/imoveis/terrenos/lotes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"182\"]",
+      "target_path": "/imoveis/terrenos/sitios-e-chacaras",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"183\"]",
+      "target_path": "/imoveis/terrenos/fazendas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"184\"]",
+      "target_path": "/imoveis/lancamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"185\"]",
+      "target_path": "/imoveis/lancamentos/apartamentos/na-planta",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"186\"]",
+      "target_path": "/imoveis/lancamentos/casas/na-planta",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"187\"]",
+      "target_path": "/imoveis/lancamentos/na-planta",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"188\"]",
+      "target_path": "/imoveis/lancamentos/em-construcao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"189\"]",
+      "target_path": "/imoveis/lancamentos/pronto-para-morar",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"190\"]",
+      "target_path": "/imoveis/temporada",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"191\"]",
+      "target_path": "/imoveis/temporada/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"192\"]",
+      "target_path": "/imoveis/temporada/casas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"193\"]",
+      "target_path": "/imoveis/temporada/quartos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"194\"]",
+      "target_path": "/imoveis/temporada/quartos-compartilhados",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"195\"]",
+      "target_path": "/imoveis/temporada/hotel-hostel-e-pousadas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"196\"]",
+      "target_path": "/imoveis/temporada",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"197\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"198\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"199\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"200\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/honda",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"201\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"202\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/toyota",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"203\"]",
+      "target_path": "/autos-e-pecas/motos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"204\"]",
+      "target_path": "/autos-e-pecas/motos/honda",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"205\"]",
+      "target_path": "/autos-e-pecas/motos/yamaha",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"206\"]",
+      "target_path": "/autos-e-pecas/motos/kawasaki",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"207\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"208\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes/pecas-automotivas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"209\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes/pneus",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"210\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes/rodas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"211\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes/acessorios-para-exterior",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"212\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"213\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios/pecas-automotivas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"214\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios/pneus",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"215\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios/rodas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"216\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios/som-e-multimidia",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"217\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"218\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos/alarmes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"219\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos/capacetes",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"220\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos/pecas-de-motos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"221\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos/pneus",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"222\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"223\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus/pecas-automotivas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"224\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus/pneus",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"225\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus/rodas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"226\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus/acessorios-para-exterior",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"227\"]",
+      "target_path": "/celulares",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"228\"]",
+      "target_path": "/celulares/apple",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"229\"]",
+      "target_path": "/celulares/samsung",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"230\"]",
+      "target_path": "/celulares/xiaomi",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"231\"]",
+      "target_path": "/eletronicos-e-celulares/smartwatches",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"232\"]",
+      "target_path": "/eletronicos-e-celulares/smartwatches/smartwatch-apple",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"233\"]",
+      "target_path": "/eletronicos-e-celulares/smartwatches/smartwatch-garmin",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"234\"]",
+      "target_path": "/eletronicos-e-celulares/smartwatches/smartwatch-samsung",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"235\"]",
+      "target_path": "/games/consoles-de-video-game",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"236\"]",
+      "target_path": "/games/consoles-de-video-game/microsoft/xbox-series-s",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"237\"]",
+      "target_path": "/games/consoles-de-video-game/nintendo/nintendo-3ds",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"238\"]",
+      "target_path": "/games/consoles-de-video-game/nintendo/nintendo-switch-lite",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"239\"]",
+      "target_path": "/games/consoles-de-video-game/sony/ps-vita",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"252\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"253\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"256\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"257\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"258\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"259\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"261\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"262\"]",
+      "target_path": "/vi/1553785099",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"263\"]",
+      "target_path": "/vi/1528827264",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"264\"]",
+      "target_path": "/vi/1468739523",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"265\"]",
+      "target_path": "/vi/1563444607",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"266\"]",
+      "target_path": "/vi/1563433247",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"267\"]",
+      "target_path": "/vi/1563446219",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"268\"]",
+      "target_path": "/vi/1513840028",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"269\"]",
+      "target_path": "/vi/1555403864",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"270\"]",
+      "target_path": "/vi/1563434242",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"271\"]",
+      "target_path": "/vi/1546290181",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"273\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"274\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"275\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"276\"]",
+      "target_path": "/eletronicos-e-celulares",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"277\"]",
+      "target_path": "/para-a-sua-casa",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"278\"]",
+      "target_path": "/moveis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"279\"]",
+      "target_path": "/eletro",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"280\"]",
+      "target_path": "/materiais-de-construcao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"281\"]",
+      "target_path": "/informatica",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"282\"]",
+      "target_path": "/games",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"283\"]",
+      "target_path": "/tvs-e-video",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"284\"]",
+      "target_path": "/audio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"285\"]",
+      "target_path": "/cameras-e-drones",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"286\"]",
+      "target_path": "/moda-e-beleza",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"287\"]",
+      "target_path": "/comercio-e-escritorio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"288\"]",
+      "target_path": "/escritorio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"289\"]",
+      "target_path": "/musica-e-hobbies",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"290\"]",
+      "target_path": "/esportes-e-lazer",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"291\"]",
+      "target_path": "/artigos-infantis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"292\"]",
+      "target_path": "/animais-de-estimacao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"293\"]",
+      "target_path": "/agro-e-industria",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"294\"]",
+      "target_path": "/servicos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"295\"]",
+      "target_path": "/vagas-de-emprego",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"296\"]",
+      "target_path": "/festas-e-casamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"298\"]",
+      "target_path": "/loja-oficial/localiza-seminovos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"299\"]",
+      "target_path": "/tabela-fipe/carros",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/celulares/apple",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/celulares/samsung",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/games/consoles-de-video-game/nintendo",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/games/consoles-de-video-game/microsoft/xbox",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/games/consoles-de-video-game/sony/playstation-5",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/celulares/xiaomi",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/byd",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"308\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/honda",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"309\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/hyundai",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"310\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"311\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"312\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/toyota",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"313\"]",
+      "target_path": "/roupas/nike",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"314\"]",
+      "target_path": "/roupas/adidas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"315\"]",
+      "target_path": "/informatica/computadores-e-desktops/pc-lenovo",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"316\"]",
+      "target_path": "/informatica/computadores-e-desktops/pc-dell",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"317\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"320\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"322\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/honda/civic",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"323\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/hyundai/hb20",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"324\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen/gol",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"325\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen/polo",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"326\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat/palio",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"327\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/celta",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"328\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/honda/fit",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"329\"]",
+      "target_path": "/autos-e-pecas/motos/honda/pcx",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"330\"]",
+      "target_path": "/autos-e-pecas/motos/yamaha/mt-03",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"331\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/onix",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"332\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/peugeot/208",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"333\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen/t-cross",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"334\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/jeep/commander",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"335\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/land-rover/range-rover",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"336\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/prisma",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"337\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/toyota/corolla",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"338\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/nissan/kicks",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"339\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat/mobi",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"340\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/cruze",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"341\"]",
+      "target_path": "/celulares/apple",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"342\"]",
+      "target_path": "/celulares/samsung",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"343\"]",
+      "target_path": "/eletro/eletroportateis-para-cozinha-e-limpeza/fritadeiras-eletricas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"344\"]",
+      "target_path": "/games/consoles-de-video-game/sony/playstation-5",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"345\"]",
+      "target_path": "/audio/aparelhos-de-som",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"346\"]",
+      "target_path": "/informatica/notebooks/notebook",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"347\"]",
+      "target_path": "/eletro/fogoes-e-fornos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"348\"]",
+      "target_path": "/audio/fones-de-ouvido",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"349\"]",
+      "target_path": "/games/consoles-de-video-game/microsoft/xbox-series-s",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"350\"]",
+      "target_path": "/ciclismo",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"351\"]",
+      "target_path": "/games/consoles-de-video-game/nintendo/nintendo-switch",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"352\"]",
+      "target_path": "/celulares/xiaomi",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"353\"]",
+      "target_path": "/informatica/tablets-e-readers/tablet-amazon",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"354\"]",
+      "target_path": "/eletro/geladeiras-e-freezers",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"355\"]",
+      "target_path": "/informatica/notebooks/notebook-apple",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"356\"]",
+      "target_path": "/imoveis/venda/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"357\"]",
+      "target_path": "/imoveis/aluguel/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"358\"]",
+      "target_path": "/imoveis/venda/casas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"359\"]",
+      "target_path": "/imoveis/aluguel/casas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"360\"]",
+      "target_path": "/imoveis/terrenos/compra",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"363\"]",
+      "target_path": "/celulares",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"364\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"365\"]",
+      "target_path": "/autos-e-pecas/motos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"366\"]",
+      "target_path": "/computadores-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"367\"]",
+      "target_path": "/imoveis/venda/casas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"368\"]",
+      "target_path": "/moveis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"369\"]",
+      "target_path": "/eletrodomesticos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"370\"]",
+      "target_path": "/videogames",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"371\"]",
+      "target_path": "/audio-tv-video-e-fotografia",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"372\"]",
+      "target_path": "/animais-de-estimacao/cachorros",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"373\"]",
+      "target_path": "/imoveis/venda/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"374\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"375\"]",
+      "target_path": "/vagas-de-emprego",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"376\"]",
+      "target_path": "/servicos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"377\"]",
+      "target_path": "/materiais-de-construcao-e-jardim",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"378\"]",
+      "target_path": "/artigos-infantis",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"379\"]",
+      "target_path": "/imoveis/terrenos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"380\"]",
+      "target_path": "/roupas-e-calcados",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"381\"]",
+      "target_path": "/esportes-e-ginastica",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"382\"]",
+      "target_path": "/beleza-e-saude",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"383\"]",
+      "target_path": "/bijouteria-relogios-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"384\"]",
+      "target_path": "/utilidades-domesticas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"385\"]",
+      "target_path": "/instrumentos-musicais",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"386\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"387\"]",
+      "target_path": "/objetos-de-decoracao",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"388\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/onix",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"389\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/peugeot/208",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"390\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen/t-cross",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"391\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/jeep/commander",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"392\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/land-rover/range-rover",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"393\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/prisma",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"394\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/toyota/corolla",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"395\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/nissan/kicks",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"396\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat/mobi",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"397\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/cruze",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"398\"]",
+      "target_path": "/celulares/apple",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"399\"]",
+      "target_path": "/celulares/samsung",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"400\"]",
+      "target_path": "/eletro/eletroportateis-para-cozinha-e-limpeza/fritadeiras-eletricas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"401\"]",
+      "target_path": "/games/consoles-de-video-game/playstation-5",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"402\"]",
+      "target_path": "/audio/aparelhos-de-som",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"403\"]",
+      "target_path": "/informatica/notebooks",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"404\"]",
+      "target_path": "/eletro/fogoes-e-fornos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"405\"]",
+      "target_path": "/audio/fones-de-ouvido",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"406\"]",
+      "target_path": "/games/consoles-de-video-game/xbox-series-s",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"407\"]",
+      "target_path": "/ciclismo",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"408\"]",
+      "target_path": "/imoveis/venda/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"409\"]",
+      "target_path": "/imoveis/aluguel/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"410\"]",
+      "target_path": "/imoveis/venda/casas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"411\"]",
+      "target_path": "/imoveis/aluguel/casas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"412\"]",
+      "target_path": "/imoveis/terrenos/compra",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"425\"]",
+      "target_path": "/tabela-fipe/carros",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"426\"]",
+      "target_path": "/tabela-fipe/motos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"429\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"430\"]",
+      "target_path": "/mapa-do-site",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"431\"]",
+      "target_path": "/vender",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"433\"]",
+      "target_path": "/mapa-do-site/autos-e-pecas/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"434\"]",
+      "target_path": "/mapa-do-site/autos-e-pecas/motos",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"435\"]",
+      "target_path": "/mapa-do-site/autos-e-pecas/carros-vans-e-utilitarios/marcas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"436\"]",
+      "target_path": "/mapa-do-site/autos-e-pecas/motos/marcas",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"437\"]",
+      "target_path": "/faq.htm",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"439\"]",
+      "target_path": "/copyright.htm",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"442\"]",
+      "target_path": "/mapa-do-site",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"3\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/eletronicos-e-celulares",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"8\"]",
+      "target_path": "/cupons",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"11\"]",
+      "target_path": "/eletronicos-e-celulares",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"13\"]",
+      "target_path": "/cupons",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"14\"]",
+      "target_path": "/servicos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"15\"]",
+      "target_path": "/vagas-de-emprego",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"16\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"17\"]",
+      "target_path": "/imoveis/comercio-e-industria",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"18\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"19\"]",
+      "target_path": "/autos-e-pecas/caminhoes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"20\"]",
+      "target_path": "/autos-e-pecas/onibus",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"21\"]",
+      "target_path": "/autos-e-pecas/barcos-e-aeronaves",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"22\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"23\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/barcos-e-aeronaves",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"24\"]",
+      "target_path": "/eletronicos-e-celulares",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"25\"]",
+      "target_path": "/eletronicos-e-celulares/acessorios-de-celular",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"26\"]",
+      "target_path": "/eletronicos-e-celulares/pecas-de-celular",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"27\"]",
+      "target_path": "/eletronicos-e-celulares/acessorios-para-smartwatch",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"28\"]",
+      "target_path": "/eletronicos-e-celulares/telefonia-fixa-e-sem-fio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"29\"]",
+      "target_path": "/para-a-sua-casa",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"30\"]",
+      "target_path": "/para-a-sua-casa/cama-mesa-e-banho",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"31\"]",
+      "target_path": "/para-a-sua-casa/decoracoes-para-casa",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"32\"]",
+      "target_path": "/para-a-sua-casa/casa-inteligente",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"33\"]",
+      "target_path": "/para-a-sua-casa/utensilios-para-cozinha",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"34\"]",
+      "target_path": "/para-a-sua-casa/utensilios-para-banheiro-e-limpeza",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"35\"]",
+      "target_path": "/para-a-sua-casa/iluminacao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"36\"]",
+      "target_path": "/para-a-sua-casa/seguranca-residencial",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"37\"]",
+      "target_path": "/para-a-sua-casa/jardinagem-e-plantas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"38\"]",
+      "target_path": "/para-a-sua-casa/area-externa",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"39\"]",
+      "target_path": "/moveis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"40\"]",
+      "target_path": "/moveis/sofas-e-poltronas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"41\"]",
+      "target_path": "/moveis/armarios-e-guarda-roupas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"42\"]",
+      "target_path": "/moveis/camas-e-colchoes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"43\"]",
+      "target_path": "/moveis/mesas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"44\"]",
+      "target_path": "/moveis/bancos-e-cadeiras",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"45\"]",
+      "target_path": "/moveis/escrivaninhas-e-penteadeiras",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"46\"]",
+      "target_path": "/moveis/racks-e-paineis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"47\"]",
+      "target_path": "/moveis/moveis-para-organizacao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"48\"]",
+      "target_path": "/eletro",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"49\"]",
+      "target_path": "/eletro/geladeiras-e-freezers",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"50\"]",
+      "target_path": "/eletro/maquinas-de-lavar-e-secadoras",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"51\"]",
+      "target_path": "/eletro/ar-condicionados",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"52\"]",
+      "target_path": "/eletro/fogoes-e-fornos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"53\"]",
+      "target_path": "/eletro/ventiladores-e-climatizadores",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"54\"]",
+      "target_path": "/eletro/eletroportateis-para-cozinha-e-limpeza",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"55\"]",
+      "target_path": "/eletro/eletroportateis-para-cuidados-pessoais",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"56\"]",
+      "target_path": "/games",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"57\"]",
+      "target_path": "/games/jogos-de-video-game",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"58\"]",
+      "target_path": "/games/acessorios-de-video-game",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"59\"]",
+      "target_path": "/tvs-e-video",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"60\"]",
+      "target_path": "/tvs-e-video/tvs",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"61\"]",
+      "target_path": "/tvs-e-video/dispositivos-de-streaming",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"62\"]",
+      "target_path": "/tvs-e-video/projetores-e-telas-de-projecao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"63\"]",
+      "target_path": "/tvs-e-video/acessorios-para-tv",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"64\"]",
+      "target_path": "/tvs-e-video/dvd-blu-ray-video-cassete",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"65\"]",
+      "target_path": "/materiais-de-construcao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"66\"]",
+      "target_path": "/materiais-de-construcao/fundacao-e-estrutura",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"67\"]",
+      "target_path": "/materiais-de-construcao/alvenaria",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"68\"]",
+      "target_path": "/materiais-de-construcao/pisos-e-revestimentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"69\"]",
+      "target_path": "/materiais-de-construcao/portas-e-janelas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"70\"]",
+      "target_path": "/materiais-de-construcao/cubas-e-pias",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"71\"]",
+      "target_path": "/materiais-de-construcao/torneiras-duchas-e-vasos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"72\"]",
+      "target_path": "/materiais-de-construcao/instalacoes-eletricas-e-hidraulicas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"73\"]",
+      "target_path": "/materiais-de-construcao/ferramentas-de-construcao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"74\"]",
+      "target_path": "/materiais-de-construcao/ferramentas-de-pintura",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"75\"]",
+      "target_path": "/informatica",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"76\"]",
+      "target_path": "/informatica/computadores-e-desktops",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"77\"]",
+      "target_path": "/informatica/notebooks",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"78\"]",
+      "target_path": "/informatica/monitores",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"79\"]",
+      "target_path": "/informatica/perifericos-e-acessorios-de-computador",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"80\"]",
+      "target_path": "/informatica/pecas-de-hardware",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"81\"]",
+      "target_path": "/informatica/armazenamento",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"82\"]",
+      "target_path": "/informatica/memoria-ram",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"83\"]",
+      "target_path": "/informatica/processadores",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"84\"]",
+      "target_path": "/informatica/placas-de-video",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"85\"]",
+      "target_path": "/informatica/conectividade-e-dispositivos-de-rede",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"86\"]",
+      "target_path": "/informatica/tablets-e-readers",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"87\"]",
+      "target_path": "/audio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"88\"]",
+      "target_path": "/audio/fones-de-ouvido",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"89\"]",
+      "target_path": "/audio/aparelhos-de-som",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"90\"]",
+      "target_path": "/audio/microfones-e-gravadores",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"91\"]",
+      "target_path": "/audio/equipamentos-e-acessorios-de-som",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"92\"]",
+      "target_path": "/cameras-e-drones",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"93\"]",
+      "target_path": "/cameras-e-filmadoras",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"94\"]",
+      "target_path": "/acessorios-para-cameras-e-filmadoras",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"95\"]",
+      "target_path": "/drones",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"96\"]",
+      "target_path": "/comercio-e-escritorio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"97\"]",
+      "target_path": "/comercio-e-escritorio/trailers-e-carrinhos-comerciais",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"98\"]",
+      "target_path": "/comercio-e-escritorio/equipamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"99\"]",
+      "target_path": "/comercio-e-escritorio/gastronomia",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"100\"]",
+      "target_path": "/comercio-e-escritorio/equipamento-medico",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"101\"]",
+      "target_path": "/comercio-e-escritorio/uniformes-epis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"102\"]",
+      "target_path": "/moda-e-beleza",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"103\"]",
+      "target_path": "/beleza-e-saude",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"104\"]",
+      "target_path": "/roupas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"105\"]",
+      "target_path": "/calcados",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"106\"]",
+      "target_path": "/bolsas-malas-e-mochilas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"107\"]",
+      "target_path": "/bijouteria-relogios-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"108\"]",
+      "target_path": "/escritorio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"109\"]",
+      "target_path": "/escritorio/itens-para-escritorio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"110\"]",
+      "target_path": "/escritorio/cadeiras-de-escritorio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"111\"]",
+      "target_path": "/escritorio/moveis-de-escritorio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"112\"]",
+      "target_path": "/escritorio/papelaria",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"113\"]",
+      "target_path": "/musica-e-hobbies",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"114\"]",
+      "target_path": "/instrumentos-musicais",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"115\"]",
+      "target_path": "/cds-dvds",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"116\"]",
+      "target_path": "/livros-e-revistas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"117\"]",
+      "target_path": "/antiguidades",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"118\"]",
+      "target_path": "/hobbies-e-colecoes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"119\"]",
+      "target_path": "/esportes-e-lazer",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"120\"]",
+      "target_path": "/ciclismo",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"121\"]",
+      "target_path": "/esportes-e-lazer/academia-e-exercicios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"122\"]",
+      "target_path": "/esportes-e-lazer/acampamento",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"123\"]",
+      "target_path": "/esportes-e-lazer/esportes-sobre-rodas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"124\"]",
+      "target_path": "/esportes-e-lazer/quadra-e-ao-ar-livre",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"125\"]",
+      "target_path": "/esportes-e-lazer/esportes-aquaticos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"126\"]",
+      "target_path": "/esportes-e-lazer/roupas-esportivas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"127\"]",
+      "target_path": "/esportes-e-lazer/calcados-esportivos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"128\"]",
+      "target_path": "/esportes-e-lazer/acessorios-de-ciclismo",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"129\"]",
+      "target_path": "/artigos-infantis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"130\"]",
+      "target_path": "/artigos-infantis/roupas-infantis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"131\"]",
+      "target_path": "/artigos-infantis/brinquedos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"132\"]",
+      "target_path": "/artigos-infantis/maternidade-e-bebes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"133\"]",
+      "target_path": "/artigos-infantis/calcados-infantis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"134\"]",
+      "target_path": "/artigos-infantis/roupas-para-bebes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"135\"]",
+      "target_path": "/artigos-infantis/calcados-para-bebes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"136\"]",
+      "target_path": "/artigos-infantis/moveis-infantis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"137\"]",
+      "target_path": "/animais-de-estimacao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"138\"]",
+      "target_path": "/animais-de-estimacao/cachorros",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"139\"]",
+      "target_path": "/animais-de-estimacao/gatos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"140\"]",
+      "target_path": "/animais-de-estimacao/acessorios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"141\"]",
+      "target_path": "/animais-de-estimacao/roedores",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"142\"]",
+      "target_path": "/animais-de-estimacao/outros-animais",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"143\"]",
+      "target_path": "/agro-e-industria",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"144\"]",
+      "target_path": "/agro-e-industria/tratores-e-maquinas-agricolas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"145\"]",
+      "target_path": "/agro-e-industria/pecas-para-tratores-e-maquinas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"146\"]",
+      "target_path": "/agro-e-industria/animais-para-agropecuaria",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"147\"]",
+      "target_path": "/agro-e-industria/maquinas-pesadas-para-construcao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"148\"]",
+      "target_path": "/agro-e-industria/maquinas-para-producao-industrial",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"149\"]",
+      "target_path": "/agro-e-industria/outros-itens-para-agro-e-industria",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"150\"]",
+      "target_path": "/agro-e-industria/producao-rural",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"151\"]",
+      "target_path": "/festas-e-casamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"152\"]",
+      "target_path": "/festas-e-casamentos/convites-e-papelaria",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"153\"]",
+      "target_path": "/festas-e-casamentos/decoracao-e-cenografia",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"154\"]",
+      "target_path": "/festas-e-casamentos/baloes-e-inflaveis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"155\"]",
+      "target_path": "/festas-e-casamentos/topos-de-bolo-e-velas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"156\"]",
+      "target_path": "/festas-e-casamentos/lembrancinhas-e-brindes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"157\"]",
+      "target_path": "/festas-e-casamentos/acessorios-para-noivas-e-noivos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"158\"]",
+      "target_path": "/festas-e-casamentos/outros-itens-de-festa",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"159\"]",
+      "target_path": "/imoveis/aluguel",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"160\"]",
+      "target_path": "/imoveis/aluguel/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"161\"]",
+      "target_path": "/imoveis/aluguel/casas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"162\"]",
+      "target_path": "/imoveis/aluguel/kitnet",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"163\"]",
+      "target_path": "/imoveis/aluguel/aluguel-de-quartos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"164\"]",
+      "target_path": "/imoveis/temporada",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"165\"]",
+      "target_path": "/imoveis/comercio-e-industria/aluguel",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"166\"]",
+      "target_path": "/imoveis/terrenos/aluguel",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"167\"]",
+      "target_path": "/imoveis/aluguel/casas-de-condominio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"168\"]",
+      "target_path": "/imoveis/aluguel/casas-de-vila",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"169\"]",
+      "target_path": "/imoveis/aluguel/cobertura",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"170\"]",
+      "target_path": "/imoveis/aluguel/loft",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"171\"]",
+      "target_path": "/imoveis/venda",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"172\"]",
+      "target_path": "/imoveis/venda/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"173\"]",
+      "target_path": "/imoveis/venda/casas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"174\"]",
+      "target_path": "/imoveis/venda/casas-de-condominio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"175\"]",
+      "target_path": "/imoveis/venda/kitnet",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"176\"]",
+      "target_path": "/imoveis/venda/cobertura",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"177\"]",
+      "target_path": "/imoveis/venda/casas-de-vila",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"178\"]",
+      "target_path": "/imoveis/venda/loft",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"179\"]",
+      "target_path": "/imoveis/terrenos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"180\"]",
+      "target_path": "/imoveis/terrenos/compra",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"181\"]",
+      "target_path": "/imoveis/terrenos/lotes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"182\"]",
+      "target_path": "/imoveis/terrenos/sitios-e-chacaras",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"183\"]",
+      "target_path": "/imoveis/terrenos/fazendas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"184\"]",
+      "target_path": "/imoveis/lancamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"185\"]",
+      "target_path": "/imoveis/lancamentos/apartamentos/na-planta",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"186\"]",
+      "target_path": "/imoveis/lancamentos/casas/na-planta",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"187\"]",
+      "target_path": "/imoveis/lancamentos/na-planta",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"188\"]",
+      "target_path": "/imoveis/lancamentos/em-construcao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"189\"]",
+      "target_path": "/imoveis/lancamentos/pronto-para-morar",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"190\"]",
+      "target_path": "/imoveis/temporada",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"191\"]",
+      "target_path": "/imoveis/temporada/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"192\"]",
+      "target_path": "/imoveis/temporada/casas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"193\"]",
+      "target_path": "/imoveis/temporada/quartos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"194\"]",
+      "target_path": "/imoveis/temporada/quartos-compartilhados",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"195\"]",
+      "target_path": "/imoveis/temporada/hotel-hostel-e-pousadas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"196\"]",
+      "target_path": "/imoveis/temporada",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"197\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"198\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"199\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"200\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/honda",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"201\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"202\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/toyota",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"203\"]",
+      "target_path": "/autos-e-pecas/motos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"204\"]",
+      "target_path": "/autos-e-pecas/motos/honda",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"205\"]",
+      "target_path": "/autos-e-pecas/motos/yamaha",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"206\"]",
+      "target_path": "/autos-e-pecas/motos/kawasaki",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"207\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"208\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes/pecas-automotivas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"209\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes/pneus",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"210\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes/rodas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"211\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/caminhoes/acessorios-para-exterior",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"212\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"213\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios/pecas-automotivas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"214\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios/pneus",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"215\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios/rodas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"216\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/carros-vans-e-utilitarios/som-e-multimidia",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"217\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"218\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos/alarmes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"219\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos/capacetes",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"220\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos/pecas-de-motos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"221\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos/pneus",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"222\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"223\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus/pecas-automotivas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"224\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus/pneus",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"225\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus/rodas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"226\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/onibus/acessorios-para-exterior",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"227\"]",
+      "target_path": "/celulares",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"228\"]",
+      "target_path": "/celulares/apple",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"229\"]",
+      "target_path": "/celulares/samsung",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"230\"]",
+      "target_path": "/celulares/xiaomi",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"231\"]",
+      "target_path": "/eletronicos-e-celulares/smartwatches",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"232\"]",
+      "target_path": "/eletronicos-e-celulares/smartwatches/smartwatch-apple",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"233\"]",
+      "target_path": "/eletronicos-e-celulares/smartwatches/smartwatch-garmin",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"234\"]",
+      "target_path": "/eletronicos-e-celulares/smartwatches/smartwatch-samsung",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"235\"]",
+      "target_path": "/games/consoles-de-video-game",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"236\"]",
+      "target_path": "/games/consoles-de-video-game/microsoft/xbox-series-s",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"237\"]",
+      "target_path": "/games/consoles-de-video-game/nintendo/nintendo-3ds",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"238\"]",
+      "target_path": "/games/consoles-de-video-game/nintendo/nintendo-switch-lite",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"239\"]",
+      "target_path": "/games/consoles-de-video-game/sony/ps-vita",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"252\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"253\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"256\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"257\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"258\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"259\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"261\"]",
+      "target_path": "/",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"262\"]",
+      "target_path": "/vi/1553785099",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"263\"]",
+      "target_path": "/vi/1528827264",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"264\"]",
+      "target_path": "/vi/1468739523",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"265\"]",
+      "target_path": "/vi/1563444607",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"266\"]",
+      "target_path": "/vi/1563433247",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"267\"]",
+      "target_path": "/vi/1563446219",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"268\"]",
+      "target_path": "/vi/1513840028",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"269\"]",
+      "target_path": "/vi/1555403864",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"270\"]",
+      "target_path": "/vi/1563434242",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"271\"]",
+      "target_path": "/vi/1546290181",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"273\"]",
+      "target_path": "/imoveis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"274\"]",
+      "target_path": "/autos-e-pecas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"275\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"276\"]",
+      "target_path": "/eletronicos-e-celulares",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"277\"]",
+      "target_path": "/para-a-sua-casa",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"278\"]",
+      "target_path": "/moveis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"279\"]",
+      "target_path": "/eletro",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"280\"]",
+      "target_path": "/materiais-de-construcao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"281\"]",
+      "target_path": "/informatica",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"282\"]",
+      "target_path": "/games",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"283\"]",
+      "target_path": "/tvs-e-video",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"284\"]",
+      "target_path": "/audio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"285\"]",
+      "target_path": "/cameras-e-drones",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"286\"]",
+      "target_path": "/moda-e-beleza",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"287\"]",
+      "target_path": "/comercio-e-escritorio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"288\"]",
+      "target_path": "/escritorio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"289\"]",
+      "target_path": "/musica-e-hobbies",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"290\"]",
+      "target_path": "/esportes-e-lazer",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"291\"]",
+      "target_path": "/artigos-infantis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"292\"]",
+      "target_path": "/animais-de-estimacao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"293\"]",
+      "target_path": "/agro-e-industria",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"294\"]",
+      "target_path": "/servicos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"295\"]",
+      "target_path": "/vagas-de-emprego",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"296\"]",
+      "target_path": "/festas-e-casamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"298\"]",
+      "target_path": "/loja-oficial/localiza-seminovos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"299\"]",
+      "target_path": "/tabela-fipe/carros",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/celulares/apple",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/celulares/samsung",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/games/consoles-de-video-game/nintendo",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/games/consoles-de-video-game/microsoft/xbox",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/games/consoles-de-video-game/sony/playstation-5",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/celulares/xiaomi",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/byd",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"308\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/honda",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"309\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/hyundai",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"310\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"311\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"312\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/toyota",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"313\"]",
+      "target_path": "/roupas/nike",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"314\"]",
+      "target_path": "/roupas/adidas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"315\"]",
+      "target_path": "/informatica/computadores-e-desktops/pc-lenovo",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"316\"]",
+      "target_path": "/informatica/computadores-e-desktops/pc-dell",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"317\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"320\"]",
+      "target_path": "/brasil",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"322\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/honda/civic",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"323\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/hyundai/hb20",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"324\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen/gol",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"325\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen/polo",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"326\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat/palio",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"327\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/celta",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"328\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/honda/fit",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"329\"]",
+      "target_path": "/autos-e-pecas/motos/honda/pcx",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"330\"]",
+      "target_path": "/autos-e-pecas/motos/yamaha/mt-03",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"331\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/onix",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"332\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/peugeot/208",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"333\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen/t-cross",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"334\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/jeep/commander",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"335\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/land-rover/range-rover",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"336\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/prisma",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"337\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/toyota/corolla",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"338\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/nissan/kicks",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"339\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat/mobi",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"340\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/cruze",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"341\"]",
+      "target_path": "/celulares/apple",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"342\"]",
+      "target_path": "/celulares/samsung",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"343\"]",
+      "target_path": "/eletro/eletroportateis-para-cozinha-e-limpeza/fritadeiras-eletricas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"344\"]",
+      "target_path": "/games/consoles-de-video-game/sony/playstation-5",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"345\"]",
+      "target_path": "/audio/aparelhos-de-som",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"346\"]",
+      "target_path": "/informatica/notebooks/notebook",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"347\"]",
+      "target_path": "/eletro/fogoes-e-fornos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"348\"]",
+      "target_path": "/audio/fones-de-ouvido",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"349\"]",
+      "target_path": "/games/consoles-de-video-game/microsoft/xbox-series-s",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"350\"]",
+      "target_path": "/ciclismo",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"351\"]",
+      "target_path": "/games/consoles-de-video-game/nintendo/nintendo-switch",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"352\"]",
+      "target_path": "/celulares/xiaomi",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"353\"]",
+      "target_path": "/informatica/tablets-e-readers/tablet-amazon",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"354\"]",
+      "target_path": "/eletro/geladeiras-e-freezers",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"355\"]",
+      "target_path": "/informatica/notebooks/notebook-apple",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"356\"]",
+      "target_path": "/imoveis/venda/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"357\"]",
+      "target_path": "/imoveis/aluguel/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"358\"]",
+      "target_path": "/imoveis/venda/casas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"359\"]",
+      "target_path": "/imoveis/aluguel/casas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"360\"]",
+      "target_path": "/imoveis/terrenos/compra",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"363\"]",
+      "target_path": "/celulares",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"364\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"365\"]",
+      "target_path": "/autos-e-pecas/motos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"366\"]",
+      "target_path": "/computadores-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"367\"]",
+      "target_path": "/imoveis/venda/casas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"368\"]",
+      "target_path": "/moveis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"369\"]",
+      "target_path": "/eletrodomesticos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"370\"]",
+      "target_path": "/videogames",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"371\"]",
+      "target_path": "/audio-tv-video-e-fotografia",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"372\"]",
+      "target_path": "/animais-de-estimacao/cachorros",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"373\"]",
+      "target_path": "/imoveis/venda/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"374\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"375\"]",
+      "target_path": "/vagas-de-emprego",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"376\"]",
+      "target_path": "/servicos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"377\"]",
+      "target_path": "/materiais-de-construcao-e-jardim",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"378\"]",
+      "target_path": "/artigos-infantis",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"379\"]",
+      "target_path": "/imoveis/terrenos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"380\"]",
+      "target_path": "/roupas-e-calcados",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"381\"]",
+      "target_path": "/esportes-e-ginastica",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"382\"]",
+      "target_path": "/beleza-e-saude",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"383\"]",
+      "target_path": "/bijouteria-relogios-e-acessorios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"384\"]",
+      "target_path": "/utilidades-domesticas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"385\"]",
+      "target_path": "/instrumentos-musicais",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"386\"]",
+      "target_path": "/autos-e-pecas/pecas-e-acessorios/motos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"387\"]",
+      "target_path": "/objetos-de-decoracao",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"388\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/onix",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"389\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/peugeot/208",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"390\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/vw-volkswagen/t-cross",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"391\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/jeep/commander",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"392\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/land-rover/range-rover",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"393\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/prisma",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"394\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/toyota/corolla",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"395\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/nissan/kicks",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"396\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/fiat/mobi",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"397\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios/gm-chevrolet/cruze",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"398\"]",
+      "target_path": "/celulares/apple",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"399\"]",
+      "target_path": "/celulares/samsung",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"400\"]",
+      "target_path": "/eletro/eletroportateis-para-cozinha-e-limpeza/fritadeiras-eletricas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"401\"]",
+      "target_path": "/games/consoles-de-video-game/playstation-5",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"402\"]",
+      "target_path": "/audio/aparelhos-de-som",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"403\"]",
+      "target_path": "/informatica/notebooks",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"404\"]",
+      "target_path": "/eletro/fogoes-e-fornos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"405\"]",
+      "target_path": "/audio/fones-de-ouvido",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"406\"]",
+      "target_path": "/games/consoles-de-video-game/xbox-series-s",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"407\"]",
+      "target_path": "/ciclismo",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"408\"]",
+      "target_path": "/imoveis/venda/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"409\"]",
+      "target_path": "/imoveis/aluguel/apartamentos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"410\"]",
+      "target_path": "/imoveis/venda/casas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"411\"]",
+      "target_path": "/imoveis/aluguel/casas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"412\"]",
+      "target_path": "/imoveis/terrenos/compra",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"425\"]",
+      "target_path": "/tabela-fipe/carros",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"426\"]",
+      "target_path": "/tabela-fipe/motos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"429\"]",
+      "target_path": "/autos-e-pecas/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"430\"]",
+      "target_path": "/mapa-do-site",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"431\"]",
+      "target_path": "/vender",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"433\"]",
+      "target_path": "/mapa-do-site/autos-e-pecas/carros-vans-e-utilitarios",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"434\"]",
+      "target_path": "/mapa-do-site/autos-e-pecas/motos",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"435\"]",
+      "target_path": "/mapa-do-site/autos-e-pecas/carros-vans-e-utilitarios/marcas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"436\"]",
+      "target_path": "/mapa-do-site/autos-e-pecas/motos/marcas",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"437\"]",
+      "target_path": "/faq.htm",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"439\"]",
+      "target_path": "/copyright.htm",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"442\"]",
+      "target_path": "/mapa-do-site",
+      "verified": false
+    }
+  ],
+  "js_route_hints": [],
+  "html_coverage": {
+    "anchor_tags": 927,
+    "form_tags": 5,
+    "button_tags": 172,
+    "role_button_tags": 2
+  },
+  "har_coverage": {
+    "entries": 115,
+    "script_entries": 48,
+    "first_party_scripts": 0,
+    "external_scripts": 48,
+    "script_bodies_analyzed": 47,
+    "unavailable_script_bodies": 1
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      }
+    ],
+    "temporal_dom_candidates": [
+      {
+        "from": 0,
+        "to": 1,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      }
+    ],
+    "potential_reachable_states": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "potentially_unreachable_states": [
+      4
+    ],
+    "invalid_edges": 0,
+    "no_change_edge_count": 19,
+    "reachable_states": [
+      0
+    ],
+    "unreachable_states": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "html_route_count": 794,
+  "js_route_hint_count": 0
+}

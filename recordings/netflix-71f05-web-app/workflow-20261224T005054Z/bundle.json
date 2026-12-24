@@ -1,0 +1,145 @@
+{
+  "version": 2,
+  "app": "netflix-71f05-web-app",
+  "id": "workflow-20261224T005054Z",
+  "name": "workflow",
+  "startUrl": "https://netflix-71f05.web.app/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://netflix-71f05.web.app/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "fbf0c76717c494d1c4ef8a0fef4085f17cb14c3a02724b01b042564ad0e456ea"
+    },
+    {
+      "index": 1,
+      "url": "https://netflix-71f05.web.app/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "35e2bdc9b684838fb0b88154f93f0fe6f0a9e10c094c68e0261c660d653add51"
+    },
+    {
+      "index": 2,
+      "url": "https://netflix-71f05.web.app/signin",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "038d127c5ef03bbfc324137c2ab632dcee3d8522d30685c978af83c9e160ad0f"
+    },
+    {
+      "index": 3,
+      "url": "https://netflix-71f05.web.app/signin",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "4663224821c803509dc94e5e83f02910f1479fb51b2abf5ef1caa9ea523b9ce6"
+    },
+    {
+      "index": 4,
+      "url": "https://netflix-71f05.web.app/signin",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "change",
+      "fingerprint": "f362200f1898fca96c0b64479d18b451848d62d0627555b2d3f025c73c8126ee"
+    },
+    {
+      "index": 5,
+      "url": "https://netflix-71f05.web.app/signin",
+      "html": "step-005.html",
+      "screenshot": "step-005.png",
+      "reason": "dom-change",
+      "fingerprint": "cdac711c41ab6381e5bbde06285c675013201b88c0f8dfe3e05e4ccf5a8d7f79"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "[class*=\"header__ButtonLink\"]",
+      "tag": "div",
+      "from": 0,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > div > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+      "tag": "a",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "[class*=\"header__ButtonLink\"]",
+      "tag": "div",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "[data-testid=\"header-bg\"]",
+      "tag": "div",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "change",
+      "selector": "[data-testid=\"header-bg\"]",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 5
+    },
+    {
+      "kind": "click",
+      "selector": "[data-testid=\"sign-in\"]",
+      "tag": "button",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 6
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 4,
+      "to": 5,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 11,
+  "exportedAssets": 8
+}

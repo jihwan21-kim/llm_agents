@@ -1,0 +1,404 @@
+[
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 0,
+    "to": 1,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "#email",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 1
+  },
+  {
+    "kind": "change",
+    "selector": "#email",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 2
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > form > button:nth-of-type(1)",
+    "tag": "button",
+    "from": 1,
+    "to": 2,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 3
+  },
+  {
+    "kind": "click",
+    "selector": "#email",
+    "tag": "input",
+    "from": 2,
+    "to": 2,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 4
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > form > button:nth-of-type(1)",
+    "tag": "button",
+    "from": 2,
+    "to": 2,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 5
+  },
+  {
+    "kind": "click",
+    "selector": "#email",
+    "tag": "input",
+    "from": 2,
+    "to": 2,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 6
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > form > button:nth-of-type(1)",
+    "tag": "button",
+    "from": 2,
+    "to": 2,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 7
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > form > button:nth-of-type(2)",
+    "tag": "button",
+    "from": 2,
+    "to": 3,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 8
+  },
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 3,
+    "to": 4,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "#cnpj",
+    "tag": "input",
+    "from": 4,
+    "to": 4,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 9
+  },
+  {
+    "kind": "change",
+    "selector": "#cnpj",
+    "tag": "input",
+    "from": 4,
+    "to": 4,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 10
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2)",
+    "tag": "div",
+    "from": 4,
+    "to": 5,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 11
+  },
+  {
+    "kind": "click",
+    "selector": "#email",
+    "tag": "input",
+    "from": 5,
+    "to": 6,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 12
+  },
+  {
+    "kind": "change",
+    "selector": "#email",
+    "tag": "input",
+    "from": 6,
+    "to": 5,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 13
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 5,
+    "to": 5,
+    "outcome": "no-change",
+    "observed": true,
+    "action_id": 14
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 5,
+    "to": 5,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 15
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 5,
+    "to": 5,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 16
+  },
+  {
+    "kind": "click",
+    "selector": "#cnpj",
+    "tag": "input",
+    "from": 5,
+    "to": 5,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 17
+  },
+  {
+    "kind": "change",
+    "selector": "#cnpj",
+    "tag": "input",
+    "from": 5,
+    "to": 5,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 18
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 5,
+    "to": 7,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 19
+  },
+  {
+    "kind": "change",
+    "selector": "#cnpj",
+    "tag": "input",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 20
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 21
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 22
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 23
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 24
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 25
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 26
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 27
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 8,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 28
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2)",
+    "tag": "div",
+    "from": 8,
+    "to": 8,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 29
+  },
+  {
+    "kind": "click",
+    "selector": "#cnpj",
+    "tag": "input",
+    "from": 8,
+    "to": 7,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 30
+  },
+  {
+    "kind": "click",
+    "selector": "#cnpj",
+    "tag": "input",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 31
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 32
+  },
+  {
+    "kind": "click",
+    "selector": "#cnpj",
+    "tag": "input",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 33
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 34
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 35
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 36
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 37
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div:nth-of-type(2)",
+    "tag": "div",
+    "from": 7,
+    "to": 8,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 38
+  }
+]

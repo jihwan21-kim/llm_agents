@@ -1,0 +1,42 @@
+[
+  {
+    "file": "assets/046f8b1bd5b9e2552a39d80c.woff2",
+    "mime": "font/woff2",
+    "url": "https://facebook-login-page-kappa.vercel.app/_next/static/media/a34f9d1faa5f3315-s.p.woff2"
+  },
+  {
+    "file": "assets/436264bfb42549724a2d983c.css",
+    "mime": "text/css",
+    "url": "https://facebook-login-page-kappa.vercel.app/_next/static/css/28dcd1261cbe96f2.css"
+  },
+  {
+    "file": "assets/9f20f8c477f71a4e56f1d7d5.svg",
+    "mime": "image/svg+xml",
+    "url": "https://facebook-login-page-kappa.vercel.app/_next/static/media/facebook-logo.fabd116d.svg"
+  },
+  {
+    "file": "assets/9b7f8be36343a76133c7069f.css",
+    "mime": "text/css",
+    "url": "https://formspree.io/static/assets/twmain-B9FfceBj.css"
+  },
+  {
+    "file": "assets/9c1d0f27d95d15ece0196174.svg",
+    "mime": "image/svg+xml",
+    "url": "https://formspree.io/static/assets/formspree-new-CTAt8APz.svg"
+  },
+  {
+    "file": "assets/4358eab61651198670692bda.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css?family=Inter:400,500,600,700&display=swap"
+  },
+  {
+    "file": "assets/010f46198d868500181867be.css",
+    "mime": "text/css",
+    "url": "https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700&display=swap"
+  },
+  {
+    "file": "assets/a5c409e23032048704461fb6.woff2",
+    "mime": "font/woff2",
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+  }
+]

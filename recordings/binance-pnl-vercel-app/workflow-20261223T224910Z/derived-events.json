@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "submit",
+    "selector": "body > div > div > div > form",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 5,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#type",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 7,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#type",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 9,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#type",
+    "trusted": true,
+    "from": 2,
+    "parent_action_id": 11,
+    "reason": "immediate_followup_event"
+  }
+]

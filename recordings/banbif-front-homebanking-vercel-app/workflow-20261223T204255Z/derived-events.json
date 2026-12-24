@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "change",
+    "selector": "#tarjeta",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 2,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#tarjeta",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 6,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "body > div > div > div > form",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 9,
+    "reason": "immediate_followup_event"
+  }
+]

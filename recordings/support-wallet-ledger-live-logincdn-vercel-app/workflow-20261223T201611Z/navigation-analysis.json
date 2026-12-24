@@ -1,0 +1,840 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 5,
+  "observed_transition_count": 45,
+  "html_routes": [
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"3\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"5\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"6\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"7\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"8\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"9\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"10\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"11\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"12\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"13\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"14\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"15\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"16\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"17\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"18\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"19\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"20\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"21\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"22\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"23\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"24\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"25\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"26\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"27\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"28\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"29\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"30\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"31\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"32\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"33\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"34\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"35\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"36\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"37\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"38\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"39\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"40\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"41\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"42\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"43\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"44\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"45\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"46\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"47\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"48\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"49\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"50\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 0,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"51\"]",
+      "target_path": "/ledger form/index.html",
+      "verified": false
+    },
+    {
+      "from": 1,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/ledger%20form/device.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"0\"]",
+      "target_path": "/ledger%20form/index.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"1\"]",
+      "target_path": "/ledger%20form/verify.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"2\"]",
+      "target_path": "/ledger%20form/verify.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"3\"]",
+      "target_path": "/ledger%20form/verify.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"4\"]",
+      "target_path": "/ledger%20form/verify.html",
+      "verified": false
+    }
+  ],
+  "js_route_hints": [],
+  "html_coverage": {
+    "anchor_tags": 59,
+    "form_tags": 3,
+    "button_tags": 15,
+    "role_button_tags": 5
+  },
+  "har_coverage": {
+    "entries": 78,
+    "script_entries": 15,
+    "first_party_scripts": 0,
+    "external_scripts": 15,
+    "script_bodies_analyzed": 15,
+    "unavailable_script_bodies": 0
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 4,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 4,
+        "to": 2,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      }
+    ],
+    "temporal_dom_candidates": [
+      {
+        "from": 3,
+        "to": 4,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      }
+    ],
+    "potential_reachable_states": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "potentially_unreachable_states": [],
+    "invalid_edges": 0,
+    "no_change_edge_count": 40,
+    "reachable_states": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "unreachable_states": [
+      4
+    ]
+  },
+  "html_route_count": 58,
+  "js_route_hint_count": 0
+}

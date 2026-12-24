@@ -1,0 +1,58 @@
+[
+  {
+    "action_id": 1,
+    "kind": "click",
+    "selector": "#l-e",
+    "from": 1,
+    "seq": 0,
+    "browser_action_id": 1,
+    "target_selector": "#l-e",
+    "trusted": true,
+    "outcome": "no-change",
+    "to": 1,
+    "observed_transition": true,
+    "blocked_write": false
+  },
+  {
+    "action_id": 2,
+    "kind": "change",
+    "selector": "#l-e",
+    "from": 1,
+    "seq": 1,
+    "browser_action_id": 2,
+    "target_selector": "",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 3,
+    "kind": "click",
+    "selector": "body > main > form > button",
+    "from": 1,
+    "seq": 2,
+    "browser_action_id": 3,
+    "target_selector": "body > main > form > button",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 2,
+    "observed_transition": true,
+    "blocked_write": false
+  },
+  {
+    "action_id": 4,
+    "kind": "click",
+    "selector": "body",
+    "from": 2,
+    "seq": 3,
+    "browser_action_id": 5,
+    "target_selector": "body",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 3,
+    "observed_transition": true,
+    "blocked_write": false
+  }
+]

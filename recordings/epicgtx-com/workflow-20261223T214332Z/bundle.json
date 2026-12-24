@@ -1,0 +1,116 @@
+{
+  "version": 2,
+  "app": "epicgtx-com",
+  "id": "workflow-20261223T214332Z",
+  "name": "workflow",
+  "startUrl": "http://epicgtx.com/plala-cgipage/jpn/sso.login/",
+  "steps": [
+    {
+      "index": 0,
+      "url": "http://epicgtx.com/plala-cgipage/jpn/sso.login/",
+      "html": "step-000.html",
+      "screenshot": "step-000.png",
+      "reason": "initial",
+      "fingerprint": "1ae981a551d3d11141706ba5937d363c8d08894c8e22e60695f9b508b53b111d"
+    },
+    {
+      "index": 1,
+      "url": "http://epicgtx.com/plala-cgipage/jpn/sso.login/",
+      "html": "step-001.html",
+      "screenshot": "step-001.png",
+      "reason": "click",
+      "fingerprint": "68729efe683b7fb0dd11241b8e434a516f365603e3b372ebc0217f2afd830e39"
+    },
+    {
+      "index": 2,
+      "url": "http://epicgtx.com/plala-cgipage/jpn/sso.login/login2.php",
+      "html": "step-002.html",
+      "screenshot": "step-002.png",
+      "reason": "click",
+      "fingerprint": "da3558d657e3343f5d227c11f671d6793d3e5c25f8576c2669038c19a4017e8e"
+    },
+    {
+      "index": 3,
+      "url": "http://epicgtx.com/plala-cgipage/jpn/sso.login/login2.php",
+      "html": "step-003.html",
+      "screenshot": "step-003.png",
+      "reason": "dom-change",
+      "fingerprint": "49cf81612886008c6c092e795f559616d61aea8d417914ff7001b4e0179d548e"
+    },
+    {
+      "index": 4,
+      "url": "https://web1.plala.or.jp/cgi-bin/mypage/main/agent.cgi",
+      "html": "step-004.html",
+      "screenshot": "step-004.png",
+      "reason": "click",
+      "fingerprint": "bc9d34041f66a769f114614e8c88eaccb63897e058571436b093348e171e999e"
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "click",
+      "selector": "body > main > div > div:nth-of-type(2)",
+      "tag": "div",
+      "from": 0,
+      "to": 1,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 1
+    },
+    {
+      "kind": "click",
+      "selector": "body > main > div > div:nth-of-type(2) > p:nth-of-type(9) > a > button",
+      "tag": "button",
+      "from": 1,
+      "to": 1,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 2
+    },
+    {
+      "kind": "click",
+      "selector": "tbody > tr:nth-of-type(2) > td > div > table > tbody > tr > td > table > tbody > tr:nth-of-type(2) > td > table > tbody > tr:nth-of-type(1) > td > form > table:nth-of-type(2)",
+      "tag": "table",
+      "from": 1,
+      "to": 2,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 3
+    },
+    {
+      "kind": "dom_settle",
+      "selector": "",
+      "tag": "",
+      "from": 2,
+      "to": 3,
+      "outcome": "changed",
+      "observed": false,
+      "temporal_observation": true,
+      "replayable": false
+    },
+    {
+      "kind": "click",
+      "selector": "table > tbody > tr > td > table > tbody > tr:nth-of-type(2) > td > table > tbody > tr:nth-of-type(1) > td > form > table:nth-of-type(2) > tbody > tr:nth-of-type(3) > td:nth-of-type(3) > input",
+      "tag": "input",
+      "from": 3,
+      "to": 3,
+      "outcome": "interrupted",
+      "observed": false,
+      "action_id": 4
+    },
+    {
+      "kind": "click",
+      "selector": "tbody > tr > td > table > tbody > tr:nth-of-type(2) > td > table > tbody > tr:nth-of-type(1) > td > form > table:nth-of-type(3) > tbody > tr > td > p > input",
+      "tag": "input",
+      "from": 3,
+      "to": 4,
+      "outcome": "changed",
+      "observed": true,
+      "action_id": 5
+    }
+  ],
+  "livePostAllowed": true,
+  "harFile": "trace.har",
+  "harGetEntries": 70,
+  "exportedAssets": 15
+}

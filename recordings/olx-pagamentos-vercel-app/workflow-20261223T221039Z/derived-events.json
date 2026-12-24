@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "change",
+    "selector": "#cpf",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 6,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "change",
+    "selector": "#banco",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 16,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "#payment-form",
+    "trusted": true,
+    "from": 1,
+    "parent_action_id": 20,
+    "reason": "immediate_followup_event"
+  }
+]

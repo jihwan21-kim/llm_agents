@@ -1,0 +1,58 @@
+[
+  {
+    "action_id": 1,
+    "kind": "click",
+    "selector": "#username",
+    "from": 1,
+    "seq": 0,
+    "browser_action_id": 1,
+    "target_selector": "#username",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 2,
+    "kind": "change",
+    "selector": "#username",
+    "from": 1,
+    "seq": 1,
+    "browser_action_id": 2,
+    "target_selector": "",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 3,
+    "kind": "click",
+    "selector": "body > div > form > input:nth-of-type(3)",
+    "from": 1,
+    "seq": 2,
+    "browser_action_id": 3,
+    "target_selector": "body > div > form > input:nth-of-type(3)",
+    "trusted": true,
+    "outcome": "interrupted",
+    "to": 1,
+    "observed_transition": false,
+    "blocked_write": false
+  },
+  {
+    "action_id": 4,
+    "kind": "click",
+    "selector": "body > div:nth-of-type(1) > p",
+    "from": 1,
+    "seq": 3,
+    "browser_action_id": 1,
+    "target_selector": "body > div:nth-of-type(1) > p",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 2,
+    "observed_transition": true,
+    "blocked_write": false
+  }
+]

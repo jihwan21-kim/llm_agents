@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "change",
+    "selector": "table > tbody > tr > td > table > tbody > tr:nth-of-type(2) > td > table > tbody > tr:nth-of-type(1) > td > form > table:nth-of-type(2) > tbody > tr:nth-of-type(3) > td:nth-of-type(3) > input",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 4,
+    "reason": "immediate_followup_event"
+  },
+  {
+    "kind": "submit",
+    "selector": "table > tbody > tr:nth-of-type(2) > td > div > table > tbody > tr > td > table > tbody > tr:nth-of-type(2) > td > table > tbody > tr:nth-of-type(1) > td > form",
+    "trusted": true,
+    "from": 3,
+    "parent_action_id": 5,
+    "reason": "immediate_followup_event"
+  }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "kind": "click",
+    "selector": "#field3element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+    "tag": "input",
+    "from": 0,
+    "to": 1,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 1
+  },
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 1,
+    "to": 2,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "#field3element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+    "tag": "input",
+    "from": 2,
+    "to": 2,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 2
+  },
+  {
+    "kind": "change",
+    "selector": "#field3element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+    "tag": "input",
+    "from": 2,
+    "to": 3,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 3
+  },
+  {
+    "kind": "change",
+    "selector": "#field2element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+    "tag": "input",
+    "from": 3,
+    "to": 3,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 4
+  },
+  {
+    "kind": "click",
+    "selector": "#BoomForm-SubmitButton-element-28c7ef2d-fb0c-456d-92fc-39e3d45d546c",
+    "tag": "button",
+    "from": 3,
+    "to": 4,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 5
+  },
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 4,
+    "to": 5,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "#field2element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "input",
+    "from": 5,
+    "to": 5,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 6
+  },
+  {
+    "kind": "change",
+    "selector": "#field2element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "input",
+    "from": 5,
+    "to": 5,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 7
+  },
+  {
+    "kind": "click",
+    "selector": "#field3element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "input",
+    "from": 5,
+    "to": 5,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 8
+  },
+  {
+    "kind": "change",
+    "selector": "#field3element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "input",
+    "from": 5,
+    "to": 5,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 9
+  },
+  {
+    "kind": "click",
+    "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1)",
+    "tag": "div",
+    "from": 5,
+    "to": 5,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 10
+  },
+  {
+    "kind": "click",
+    "selector": "",
+    "tag": "html",
+    "from": 5,
+    "to": 6,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 11
+  },
+  {
+    "kind": "change",
+    "selector": "#field3element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "input",
+    "from": 6,
+    "to": 6,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 12
+  },
+  {
+    "kind": "click",
+    "selector": "#field4Melement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "input",
+    "from": 6,
+    "to": 6,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 13
+  },
+  {
+    "kind": "click",
+    "selector": "#field4Delement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "input",
+    "from": 6,
+    "to": 6,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 14
+  },
+  {
+    "kind": "click",
+    "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div > div > div > div > div > div:nth-of-type(1) > form > div:nth-of-type(5)",
+    "tag": "div",
+    "from": 6,
+    "to": 6,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 15
+  },
+  {
+    "kind": "click",
+    "selector": "body > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div > div > div > div > div > div:nth-of-type(1) > form > div:nth-of-type(5) > div > div",
+    "tag": "div",
+    "from": 6,
+    "to": 6,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 16
+  },
+  {
+    "kind": "click",
+    "selector": "#field4Yelement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "input",
+    "from": 6,
+    "to": 7,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 17
+  },
+  {
+    "kind": "change",
+    "selector": "#field4Yelement-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "input",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 18
+  },
+  {
+    "kind": "click",
+    "selector": "#BoomForm-SubmitButton-element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "button",
+    "from": 7,
+    "to": 7,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 19
+  },
+  {
+    "kind": "click",
+    "selector": "#BoomForm-SubmitButton-element-4df81c03-bcd9-4f54-879b-d9008cfa3857",
+    "tag": "button",
+    "from": 7,
+    "to": 8,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 20
+  }
+]

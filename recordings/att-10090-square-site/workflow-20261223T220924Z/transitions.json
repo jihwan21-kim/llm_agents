@@ -1,0 +1,54 @@
+[
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 0,
+    "to": 1,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 1,
+    "to": 2,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  },
+  {
+    "kind": "click",
+    "selector": "div > div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div",
+    "tag": "div",
+    "from": 2,
+    "to": 2,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 1
+  },
+  {
+    "kind": "click",
+    "selector": "div > div > div > div > div > div > div > div > div > div > div:nth-of-type(2) > form > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > input",
+    "tag": "input",
+    "from": 2,
+    "to": 2,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 2
+  },
+  {
+    "kind": "click",
+    "selector": "#form-button-bf601aa0-4019-11ed-9bc3-c5ded10fcf50",
+    "tag": "button",
+    "from": 2,
+    "to": 3,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 3
+  }
+]

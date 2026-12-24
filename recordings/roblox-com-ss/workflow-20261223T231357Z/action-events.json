@@ -1,0 +1,16 @@
+[
+  {
+    "action_id": 1,
+    "kind": "click",
+    "selector": "[data-testid=\"play-button\"]",
+    "from": 1,
+    "seq": 0,
+    "browser_action_id": 1,
+    "target_selector": "[data-testid=\"play-button\"]",
+    "trusted": true,
+    "outcome": "changed",
+    "to": 2,
+    "observed_transition": true,
+    "blocked_write": false
+  }
+]

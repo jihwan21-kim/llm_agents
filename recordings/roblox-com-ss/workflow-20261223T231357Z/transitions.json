@@ -1,0 +1,11 @@
+[
+  {
+    "from": 0,
+    "to": 1,
+    "kind": "click",
+    "selector": "button[type=\"submit\"]:not([aria-label])",
+    "tag": "button",
+    "outcome": "changed",
+    "observed": true
+  }
+]

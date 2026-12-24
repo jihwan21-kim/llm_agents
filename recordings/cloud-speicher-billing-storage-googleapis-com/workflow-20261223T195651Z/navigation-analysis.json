@@ -1,0 +1,1762 @@
+{
+  "version": 1,
+  "analysis_only": true,
+  "caution": "HTML href and JavaScript literals are hypotheses, not observed transitions.",
+  "recorded_states": 16,
+  "observed_transition_count": 44,
+  "html_routes": [
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"293\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"295\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"300\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"311\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 2,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"321\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"293\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"295\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"300\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"311\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 3,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"321\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"293\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"295\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"300\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"311\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 4,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"321\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"293\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"295\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"300\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"311\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 5,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"321\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"293\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"295\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"300\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"311\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 6,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"321\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"293\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"295\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"300\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"311\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 7,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"321\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"235\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"237\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"242\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"243\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"244\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"245\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"246\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"247\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"248\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"249\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"253\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 8,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"263\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"235\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"237\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"242\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"243\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"244\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"245\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"246\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"247\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"248\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"249\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"253\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 9,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"267\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"235\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"237\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"242\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"243\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"244\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"245\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"246\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"247\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"248\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"249\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"253\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 10,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"267\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"235\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"237\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"242\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"243\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"244\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"245\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"246\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"247\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"248\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"249\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"253\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 11,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"263\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"235\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"237\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"242\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"243\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"244\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"245\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"246\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"247\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"248\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"249\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"253\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 12,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"263\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"235\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"237\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"242\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"243\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"244\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"245\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"246\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"247\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"248\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"249\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"253\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 13,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"263\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"294\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"296\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"308\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"312\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 14,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"322\"]",
+      "target_path": "/support",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"294\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"296\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"301\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"302\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"303\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"304\"]",
+      "target_path": "/consumer/en-us/microsite/identity-protection/mcafee-identity-theft-protection-essentials.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"305\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"306\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"307\"]",
+      "target_path": "/en-us/consumer-support/help/system-requirement.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"308\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"312\"]",
+      "target_path": "/en-us/consumer-support/policy/legal.html",
+      "verified": false
+    },
+    {
+      "from": 15,
+      "source": "html_href",
+      "kind": "anchor",
+      "selector": "a[data-mock-link-index=\"322\"]",
+      "target_path": "/support",
+      "verified": false
+    }
+  ],
+  "js_route_hints": [],
+  "html_coverage": {
+    "anchor_tags": 4216,
+    "form_tags": 70,
+    "button_tags": 113,
+    "role_button_tags": 14
+  },
+  "har_coverage": {
+    "entries": 1120,
+    "script_entries": 284,
+    "first_party_scripts": 0,
+    "external_scripts": 284,
+    "script_bodies_analyzed": 280,
+    "unavailable_script_bodies": 4
+  },
+  "graph": {
+    "entry_state_candidate": 0,
+    "observed_edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "no-change",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 1,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 5,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 6,
+        "to": 6,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 7,
+        "kind": "change",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      },
+      {
+        "from": 13,
+        "to": 13,
+        "kind": "click",
+        "outcome": "interrupted",
+        "observed": false
+      },
+      {
+        "from": 13,
+        "to": 1,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 1,
+        "to": 14,
+        "kind": "click",
+        "outcome": "changed",
+        "observed": true
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "kind": "dom_settle",
+        "outcome": "changed",
+        "observed": false
+      }
+    ],
+    "temporal_dom_candidates": [
+      {
+        "from": 2,
+        "to": 3,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "source": "recorded_dom_settle",
+        "kind": "dom_settle_candidate",
+        "observed_action": false,
+        "replayable": false,
+        "reason": "DOM state change recorded without attributable user action"
+      }
+    ],
+    "potential_reachable_states": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "potentially_unreachable_states": [],
+    "invalid_edges": 0,
+    "no_change_edge_count": 28,
+    "reachable_states": [
+      0,
+      1,
+      2,
+      14
+    ],
+    "unreachable_states": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15
+    ]
+  },
+  "html_route_count": 168,
+  "js_route_hint_count": 0
+}

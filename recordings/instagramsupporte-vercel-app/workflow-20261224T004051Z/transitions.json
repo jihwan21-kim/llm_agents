@@ -1,0 +1,63 @@
+[
+  {
+    "kind": "click",
+    "selector": "body > div:nth-of-type(2)",
+    "tag": "div",
+    "from": 0,
+    "to": 0,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 1
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div > main > div > form > input:nth-of-type(1)",
+    "tag": "input",
+    "from": 0,
+    "to": 1,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 2
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div > main > div > form > input:nth-of-type(1)",
+    "tag": "input",
+    "from": 1,
+    "to": 1,
+    "outcome": "interrupted",
+    "observed": false,
+    "action_id": 3
+  },
+  {
+    "kind": "change",
+    "selector": "body > div > div > main > div > form > input:nth-of-type(1)",
+    "tag": "input",
+    "from": 1,
+    "to": 2,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 4
+  },
+  {
+    "kind": "click",
+    "selector": "body > div > div > main > div > form > button",
+    "tag": "button",
+    "from": 2,
+    "to": 3,
+    "outcome": "changed",
+    "observed": true,
+    "action_id": 5
+  },
+  {
+    "kind": "dom_settle",
+    "selector": "",
+    "tag": "",
+    "from": 3,
+    "to": 4,
+    "outcome": "changed",
+    "observed": false,
+    "temporal_observation": true,
+    "replayable": false
+  }
+]

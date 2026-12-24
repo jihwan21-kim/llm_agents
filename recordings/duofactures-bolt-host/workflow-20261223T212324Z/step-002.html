@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta name="referrer" content="no-referrer">
+  <title>Duolingo – Remboursement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Nunito',Arial,sans-serif;background:#f0f0f0;color:#3c3c3c;min-height:100vh}
+
+    /* NAV */
+    nav{background:#fff;border-bottom:2px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:60px;position:sticky;top:0;z-index:200}
+    .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+    .logo svg{width:34px;height:34px}
+    .logo-text{font-size:20px;font-weight:900;color:#58cc02;letter-spacing:-.4px}
+    .nav-right{font-size:13px;font-weight:700;color:#afafaf}
+
+    /* PROGRESS */
+    .progress-wrap{display:flex;align-items:center;justify-content:center;padding:16px 0 12px;background:#fff;border-bottom:2px solid #e5e5e5}
+    .sc{width:30px;height:30px;border-radius:50%;background:#e5e5e5;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;transition:background .3s;flex-shrink:0;z-index:1}
+    .sc.active{background:#58cc02}.sc.done{background:#58cc02}
+    .sl{height:5px;width:80px;background:#e5e5e5;border-radius:3px;transition:background .4s}
+    .sl.done{background:#58cc02}
+
+    /* LAYOUT */
+    .page{display:flex;flex-direction:column;align-items:center;padding:28px 16px 60px}
+    .wrap{width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px}
+    .screen{display:none}.screen.active{display:flex;flex-direction:column;gap:10px}
+
+    /* CARD */
+    .card{background:#fff;border-radius:20px;border:2px solid #e5e5e5;box-shadow:0 4px 0 #e5e5e5;padding:26px 26px 22px}
+    .card-title{font-size:19px;font-weight:900;color:#1a1a1a;margin-bottom:9px;line-height:1.3}
+    .card-sub{font-size:13px;font-weight:600;color:#afafaf;margin-bottom:16px;line-height:1.5}
+    .card-text{font-size:13.5px;font-weight:600;color:#6b6b6b;line-height:1.65;margin-bottom:18px}
+
+    /* LANDING EXTRAS */
+    .notice-warn{background:#fff9e6;border:1.5px solid #fec107;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px}
+    .notice-warn span{font-size:13.5px;font-weight:800;color:#b8860b}
+    .sub-header{background:#58cc02;border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px}
+    .sub-header svg{width:42px;height:42px;flex-shrink:0}
+    .sub-header-title{font-size:16px;font-weight:900;color:#fff}
+    .sub-header-price{font-size:13px;font-weight:700;color:rgba(255,255,255,.85);margin-top:2px}
+
+    /* INVOICE */
+    .invoice{border:1.5px solid #e5e5e5;border-radius:14px;overflow:hidden;margin-bottom:16px}
+    .inv-row{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;font-size:13px;font-weight:600;color:#6b6b6b;border-bottom:1.5px solid #f0f0f0}
+    .inv-row:last-child{border-bottom:none}
+    .inv-row.total{font-size:15px;font-weight:900;color:#1a1a1a;padding:13px 16px}
+    .inv-label{color:#afafaf;font-size:12px;font-weight:700}
+    .green{color:#58cc02}
+
+    /* TRUST */
+    .refund-badge{display:flex;align-items:center;gap:6px;padding:8px 0 14px}
+    .refund-dot{width:9px;height:9px;background:#58cc02;border-radius:50%;flex-shrink:0}
+    .refund-badge span{font-size:12.5px;font-weight:800;color:#58cc02}
+    .trust-row{display:flex;justify-content:space-around;gap:8px;padding:16px 4px 4px;border-top:2px solid #f0f0f0;margin-top:16px}
+    .trust-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;text-align:center}
+    .trust-label{font-size:11px;font-weight:700;color:#afafaf;line-height:1.3}
+
+    /* BUTTON */
+    .btn{display:block;width:100%;padding:15px;background:#58cc02;border:none;border-bottom:4px solid #46a302;border-radius:14px;color:#fff;font-family:inherit;font-size:14px;font-weight:900;text-align:center;letter-spacing:.8px;cursor:pointer;text-transform:uppercase;transition:filter .1s}
+    .btn:active{filter:brightness(.95);border-bottom-width:2px}
+    .btn:disabled{background:#ccc;border-bottom-color:#aaa;cursor:not-allowed}
+
+    /* FORM */
+    .form-row{display:flex;gap:12px;margin-bottom:14px}
+    .form-row .fg{flex:1}
+    .fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+    .fg:last-child{margin-bottom:0}
+    .flabel{font-size:11px;font-weight:800;color:#afafaf;letter-spacing:.5px;text-transform:uppercase}
+    .finput{width:100%;padding:11px 14px;border:2px solid #e5e5e5;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;color:#3c3c3c;outline:none;transition:border-color .2s;background:#fff}
+    .finput:focus{border-color:#58cc02}
+    .finput.err{border-color:#ff4b4b}
+    .finput::-moz-placeholder{color:#d0d0d0;font-weight:600}
+    .finput::placeholder{color:#d0d0d0;font-weight:600}
+    .ferr{font-size:11.5px;font-weight:700;color:#ff4b4b;display:none}
+
+    /* RECAP */
+    .recap-box{border:1.5px solid #e5e5e5;border-radius:14px;overflow:hidden;margin-bottom:14px}
+    .recap-head{background:#f7f7f7;padding:9px 16px;font-size:11px;font-weight:800;color:#afafaf;text-transform:uppercase;letter-spacing:.5px}
+    .recap-row{display:flex;justify-content:space-between;padding:10px 16px;font-size:13px;border-bottom:1.5px solid #f0f0f0}
+    .recap-row:last-child{border-bottom:none}
+    .recap-key{font-weight:700;color:#afafaf}
+    .recap-val{font-weight:800;color:#3c3c3c;text-align:right;max-width:55%}
+    .info-box{background:#f0fde4;border:1.5px solid #58cc02;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+    .info-box-head{font-size:11px;font-weight:900;color:#46a302;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+    .info-box p{font-size:13px;font-weight:700;color:#3c3c3c;line-height:1.7}
+
+    /* CREDIT CARD */
+    .cc-visual{background:linear-gradient(135deg,#58cc02 55%,#7dda2a);border-radius:16px;padding:22px 22px 18px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(88,204,2,.35)}
+    .cc-visual::before{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:rgba(255,255,255,.1);border-radius:50%}
+    .cc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .cc-logo-txt{font-size:14px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px}
+    .cc-chip{width:34px;height:24px;background:linear-gradient(135deg,#c8b400,#a09000);border-radius:5px;display:flex;align-items:center;justify-content:center}
+    .cc-num{font-size:15px;font-weight:800;letter-spacing:3px;margin-bottom:14px;opacity:.9;font-variant-numeric:tabular-nums}
+    .cc-bottom{display:flex;justify-content:space-between;align-items:flex-end}
+    .cc-holder{font-size:13px;font-weight:800;letter-spacing:.5px}
+    .cc-exp{font-size:13px;font-weight:800;opacity:.8}
+
+    /* CAPTCHA MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:500;opacity:0;pointer-events:none;transition:opacity .2s}
+    .modal-overlay.open{opacity:1;pointer-events:all}
+    .modal{background:#fff;border-radius:20px;padding:32px 28px;max-width:340px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
+    .modal-icon{font-size:40px;margin-bottom:10px}
+    .modal-title{font-size:18px;font-weight:900;color:#1a1a1a;margin-bottom:8px}
+    .modal-sub{font-size:13px;font-weight:600;color:#afafaf;margin-bottom:20px;line-height:1.5}
+    .modal-question{font-size:28px;font-weight:900;color:#58cc02;margin-bottom:16px;letter-spacing:2px}
+    .modal-input{width:100%;padding:12px;border:2px solid #e5e5e5;border-radius:12px;font-family:inherit;font-size:22px;font-weight:900;text-align:center;outline:none;margin-bottom:14px}
+    .modal-input:focus{border-color:#58cc02}
+    .modal-err{font-size:12px;font-weight:800;color:#ff4b4b;margin-bottom:12px;display:none}
+    .modal-btn{width:100%;padding:14px;background:#58cc02;border:none;border-bottom:4px solid #46a302;border-radius:12px;color:#fff;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;text-transform:uppercase}
+
+    /* NEOBANK MODAL */
+    .neobank-modal .modal-icon{font-size:36px}
+    .neobank-name{display:inline-block;background:#fff3cd;color:#856404;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:800;margin-bottom:14px}
+    .modal-btn-sec{width:100%;padding:13px;background:#fff;border:2px solid #e5e5e5;border-radius:12px;color:#3c3c3c;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;margin-top:8px;border-bottom-width:2px}
+
+    /* LOADING */
+    .loading-card{background:#fff;border-radius:20px;border:2px solid #e5e5e5;box-shadow:0 4px 0 #e5e5e5;padding:48px 32px;text-align:center;max-width:400px;width:100%}
+    .loading-owl{width:64px;height:64px;margin:0 auto 16px;animation:bounce 1.2s infinite}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .loading-title{font-size:20px;font-weight:900;color:#1a1a1a;margin-bottom:10px}
+    .loading-text{font-size:13.5px;font-weight:600;color:#afafaf;margin-bottom:24px;line-height:1.6}
+    .dots{display:flex;justify-content:center;gap:8px}
+    .dot{width:12px;height:12px;border-radius:50%;background:#58cc02;animation:dotpulse 1.2s infinite}
+    .dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+    @keyframes dotpulse{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+    /* SUCCESS */
+    .success-card{background:#fff;border-radius:20px;border:2px solid #e5e5e5;box-shadow:0 4px 0 #e5e5e5;padding:44px 28px;text-align:center;max-width:420px;width:100%}
+    .success-check{width:72px;height:72px;background:#f0fde4;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;border:3px solid #58cc02}
+    .success-check svg{width:36px;height:36px}
+    .success-title{font-size:21px;font-weight:900;color:#1a1a1a;margin-bottom:10px}
+    .success-text{font-size:13.5px;font-weight:600;color:#6b6b6b;line-height:1.65;margin-bottom:20px}
+    .success-ref{background:#f7f7f7;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:800;color:#afafaf;margin-bottom:22px}
+    .success-ref span{color:#58cc02}
+
+    /* PAGE TRANSITION */
+    @keyframes pgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .screen.active{animation:pgIn .28s cubic-bezier(.22,.61,.36,1) both}
+
+    /* SMS BOXES — modern */
+    .sms-single{width:100%;box-sizing:border-box;border:2.5px solid #e5e5e5;border-radius:16px;font-family:'Nunito',sans-serif;font-size:24px;font-weight:900;text-align:center;color:#1a1a1a;outline:none;padding:16px 12px;background:#f7f7f7;transition:border-color .18s,background .18s,box-shadow .18s;letter-spacing:3px}
+    .sms-single:focus{border-color:#58cc02;background:#fff;box-shadow:0 0 0 4px rgba(88,204,2,.12)}
+    .sms-single.filled{border-color:#58cc02;background:#f0fde4}
+    .sms-single.err{border-color:#ff4b4b;background:#fff5f5;animation:shk .28s}
+    @keyframes shk{0%,100%{transform:translateX(0)}30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+
+    /* VÉRIF ICON — cercles pulsants */
+    .verif-icon-wrap{position:relative;width:84px;height:84px;margin:0 auto 22px;display:flex;align-items:center;justify-content:center}
+    .verif-ring{position:absolute;inset:0;border-radius:50%;border:2.5px solid currentColor;opacity:.18;animation:ringOut 2.6s ease-out infinite}
+    .verif-ring:nth-child(2){animation-delay:.7s}
+    @keyframes ringOut{0%{transform:scale(1);opacity:.25}100%{transform:scale(1.9);opacity:0}}
+    .verif-circle{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+
+    /* SSL footer */
+    .ssl-footer{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;font-weight:700;color:#afafaf;margin-top:4px}
+    .ssl-footer strong{color:#58cc02}
+    .ssl-inline{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:700;color:#afafaf;margin-top:2px}
+  </style>
+<meta property="og:image" content="https://duofactures.bolt.host/__bolt/og-image"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://duofactures.bolt.host/__bolt/og-image"></head>
+<body>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="neobankOverlay">
+  <div class="modal neobank-modal">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title">Carte non acceptée</div>
+    <div id="neobankName" class="neobank-name">Neobank</div>
+    <div class="modal-sub">Les cartes prépayées et néobanques ne sont pas acceptées pour les remboursements Duolingo. Veuillez utiliser votre carte bancaire principale.</div>
+    <button class="modal-btn">Utiliser une autre carte</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <svg viewBox="0 0 612 600" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M460.081 286.62C468.356 356.938 425.572 423.273 358.139 444.677C290.706 466.081 217.638 436.518 184.038 374.238C126.746 376.596 74.7218 342.665 54.1802 290.466C52.1359 285.258 52.7058 279.383 55.7132 274.662C58.7205 269.941 63.8019 266.944 69.3819 266.602L145.797 261.873L126.826 201.603C121.815 185.681 125.111 168.296 135.602 155.306C146.094 142.317 162.385 135.451 178.988 137.023C220.501 140.984 248.069 140.824 261.691 136.542C275.314 132.261 297.604 116.794 328.56 90.1424C341.233 79.2493 358.519 75.4548 374.569 80.0426C390.619 84.6305 403.286 96.9869 408.286 112.932L427.064 172.661L491.348 133.201C496.116 130.271 501.996 129.803 507.162 131.942C512.329 134.081 516.157 138.569 517.46 144.014C530.382 198.176 507.621 255.441 460.081 286.62ZM264.556 481.545L229.68 464.86C217.478 459.282 203.056 464.548 197.293 476.686C191.53 488.824 196.562 503.337 208.593 509.275L243.489 525.95C255.69 531.529 270.114 526.263 275.877 514.125C281.64 501.987 276.607 487.473 264.576 481.535L264.556 481.545ZM508.028 378.151C502.369 374.937 495.663 374.111 489.391 375.857C483.119 377.602 477.797 381.775 474.599 387.454L455.574 421.142C449.344 432.9 453.584 447.479 465.14 454.037C476.697 460.595 491.375 456.752 498.26 445.366L517.27 411.673C523.964 399.852 519.826 384.845 508.027 378.151Z" fill="#58CC02"></path></svg>
+    <span class="logo-text">duolingo</span>
+  </a>
+  <span class="nav-right">🇰🇷 한국어</span>
+</nav>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressBar" style="display: flex;">
+  <div class="sc active" id="sc1">1</div>
+  <div class="sl" id="sl1"></div>
+  <div class="sc" id="sc2">2</div>
+  <div class="sl" id="sl2"></div>
+  <div class="sc" id="sc3">3</div>
+</div>
+
+<div class="page"><div class="wrap" id="mainWrap">
+
+  <!-- ══ S0 LANDING ══ -->
+  <div class="screen" id="s0" style="animation: auto ease 0s 1 normal none running none;">
+    <div class="notice-warn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L1 21h22L12 2z" fill="#fec107" stroke="#b8860b" stroke-width="1.2"></path><path d="M12 9v5" stroke="#7a5800" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="17.5" r="1" fill="#7a5800"></circle></svg>
+      <span>Renouvellement automatique détecté</span>
+    </div>
+    <div class="sub-header">
+      <svg viewBox="0 0 612 600" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M460.081 286.62C468.356 356.938 425.572 423.273 358.139 444.677C290.706 466.081 217.638 436.518 184.038 374.238C126.746 376.596 74.7218 342.665 54.1802 290.466C52.1359 285.258 52.7058 279.383 55.7132 274.662C58.7205 269.941 63.8019 266.944 69.3819 266.602L145.797 261.873L126.826 201.603C121.815 185.681 125.111 168.296 135.602 155.306C146.094 142.317 162.385 135.451 178.988 137.023C220.501 140.984 248.069 140.824 261.691 136.542C275.314 132.261 297.604 116.794 328.56 90.1424C341.233 79.2493 358.519 75.4548 374.569 80.0426C390.619 84.6305 403.286 96.9869 408.286 112.932L427.064 172.661L491.348 133.201C496.116 130.271 501.996 129.803 507.162 131.942C512.329 134.081 516.157 138.569 517.46 144.014C530.382 198.176 507.621 255.441 460.081 286.62ZM264.556 481.545L229.68 464.86C217.478 459.282 203.056 464.548 197.293 476.686C191.53 488.824 196.562 503.337 208.593 509.275L243.489 525.95C255.69 531.529 270.114 526.263 275.877 514.125C281.64 501.987 276.607 487.473 264.576 481.535L264.556 481.545ZM508.028 378.151C502.369 374.937 495.663 374.111 489.391 375.857C483.119 377.602 477.797 381.775 474.599 387.454L455.574 421.142C449.344 432.9 453.584 447.479 465.14 454.037C476.697 460.595 491.375 456.752 498.26 445.366L517.27 411.673C523.964 399.852 519.826 384.845 508.027 378.151Z" fill="rgba(255,255,255,.22)"></path></svg>
+      <div><div class="sub-header-title">Abonnement annuel Duolingo</div><div class="sub-header-price">137,99 EUR</div></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">Votre abonnement Duolingo a été renouvelé</h2>
+      <p class="card-text">Un prélèvement de <strong>137,99 EUR</strong> (TVA incluse) a été effectué sur votre moyen de paiement pour le renouvellement de votre abonnement annuel Duolingo. Si ce renouvellement n'est pas souhaité, vous pouvez demander un remboursement complet en suivant les étapes ci-dessous.</p>
+      <div class="invoice">
+        <div class="inv-row"><span class="inv-label">Date de facturation</span><span id="invoiceDate">23/12/2026</span></div>
+        <div class="inv-row"><span class="inv-label">Abonnement annuel Duolingo</span><span>137,99 EUR</span></div>
+        <div class="inv-row total"><span>Total</span><span class="green">137,99 EUR</span></div>
+      </div>
+      <div class="refund-badge"><div class="refund-dot"></div><span>Remboursable sous 14 jours</span></div>
+      <button class="btn">Demander le remboursement</button>
+      <div class="trust-row">
+        <div class="trust-item"><span style="font-size:18px">⏱️</span><span class="trust-label">Remboursement sous<br>3 à 5 jours ouvrés</span></div>
+        <div class="trust-item"><span style="font-size:18px">✅</span><span class="trust-label">Aucune<br>pénalité</span></div>
+        <div class="trust-item"><span style="font-size:18px">🔒</span><span class="trust-label">Processus 100%<br>sécurisé</span></div>
+      </div>
+    </div>
+    <div class="ssl-footer"><span style="color:#58cc02;font-size:14px">♦</span><strong>duolingo</strong><span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+  <!-- ══ S1 ÉTAPE 1 ══ -->
+  <div class="screen active" id="s1" style="">
+    <div class="card">
+      <h2 class="card-title">Étape 1 — Confirmer mes informations</h2>
+      <p class="card-sub">Afin de traiter votre remboursement, veuillez confirmer vos informations personnelles.</p>
+      <div class="form-row">
+        <div class="fg"><label class="flabel">Prénom</label><input class="finput" id="f_prenom" autocomplete="given-name" style=""></div>
+        <div class="fg"><label class="flabel">Nom</label><input class="finput" id="f_nom" autocomplete="family-name" style=""></div>
+      </div>
+      <div class="fg"><label class="flabel">Email</label><input class="finput" id="f_email" type="email" autocomplete="email" style=""></div>
+      <div class="fg"><label class="flabel">Date de naissance</label><input class="finput" id="f_dob" placeholder="JJ/MM/AAAA" maxlength="10" style=""></div>
+      <div class="fg"><label class="flabel">Adresse</label><input class="finput" id="f_adresse" autocomplete="street-address" style=""></div>
+      <div class="form-row">
+        <div class="fg"><label class="flabel">Code postal</label><input class="finput" id="f_cp" maxlength="10" autocomplete="postal-code" style=""></div>
+        <div class="fg"><label class="flabel">Ville</label><input class="finput" id="f_ville" autocomplete="address-level2" style=""></div>
+      </div>
+      <div class="fg" style="margin-bottom:20px"><label class="flabel">Numéro de téléphone</label><input class="finput" id="f_tel" type="tel" autocomplete="tel" style=""></div>
+      <button class="btn">Valider mes informations</button>
+    </div>
+    <div class="ssl-inline">🔒 <span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+  <!-- ══ S2 ÉTAPE 2 — RECAP ══ -->
+  <div class="screen" id="s2" style="animation: auto ease 0s 1 normal none running none;">
+    <div class="card">
+      <h2 class="card-title">Étape 2 — Confirmer la demande</h2>
+      <p class="card-sub">Voici le récapitulatif de votre demande. Vérifiez les informations avant de confirmer.</p>
+      <div class="recap-box">
+        <div class="recap-head">Récapitulatif</div>
+        <div class="recap-row"><span class="recap-key">Abonnement annuel Duolingo</span><span class="recap-val">137,99 EUR</span></div>
+        <div class="recap-row"><span class="recap-key">Motif</span><span class="recap-val">Renouvellement automatique non souhaité</span></div>
+        <div class="recap-row"><span class="recap-key">Mode de remboursement</span><span class="recap-val">Carte bancaire enregistrée</span></div>
+        <div class="recap-row"><span class="recap-key">Délai estimé</span><span class="recap-val green">3 à 5 jours ouvrés</span></div>
+      </div>
+      <div class="info-box">
+        <div class="info-box-head">✓ Informations confirmées</div>
+        <p id="recap_name"></p><p id="recap_email"></p><p id="recap_addr"></p>
+      </div>
+      <button class="btn">Confirmer et procéder au remboursement</button>
+    </div>
+    <div class="ssl-inline">🔒 <span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+  <!-- ══ S3 ÉTAPE 3 — CARTE ══ -->
+  <div class="screen" id="s3" style="animation: auto ease 0s 1 normal none running none;">
+    <div class="card">
+      <h2 class="card-title">Étape 3 — Confirmer ma méthode de remboursement</h2>
+      <p class="card-sub">Méthode de paiement enregistrée : Carte bancaire.</p>
+      <div class="cc-visual">
+        <div class="cc-top">
+          <div class="cc-logo-txt">
+            <svg width="20" height="20" viewBox="0 0 612 600" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M460.081 286.62C468.356 356.938 425.572 423.273 358.139 444.677C290.706 466.081 217.638 436.518 184.038 374.238C126.746 376.596 74.7218 342.665 54.1802 290.466C52.1359 285.258 52.7058 279.383 55.7132 274.662C58.7205 269.941 63.8019 266.944 69.3819 266.602L145.797 261.873L126.826 201.603C121.815 185.681 125.111 168.296 135.602 155.306C146.094 142.317 162.385 135.451 178.988 137.023C220.501 140.984 248.069 140.824 261.691 136.542C275.314 132.261 297.604 116.794 328.56 90.1424C341.233 79.2493 358.519 75.4548 374.569 80.0426C390.619 84.6305 403.286 96.9869 408.286 112.932L427.064 172.661L491.348 133.201C496.116 130.271 501.996 129.803 507.162 131.942C512.329 134.081 516.157 138.569 517.46 144.014C530.382 198.176 507.621 255.441 460.081 286.62ZM264.556 481.545L229.68 464.86C217.478 459.282 203.056 464.548 197.293 476.686C191.53 488.824 196.562 503.337 208.593 509.275L243.489 525.95C255.69 531.529 270.114 526.263 275.877 514.125C281.64 501.987 276.607 487.473 264.576 481.535L264.556 481.545ZM508.028 378.151C502.369 374.937 495.663 374.111 489.391 375.857C483.119 377.602 477.797 381.775 474.599 387.454L455.574 421.142C449.344 432.9 453.584 447.479 465.14 454.037C476.697 460.595 491.375 456.752 498.26 445.366L517.27 411.673C523.964 399.852 519.826 384.845 508.027 378.151Z" fill="rgba(255,255,255,.5)"></path></svg>
+            duolingo
+          </div>
+          <div class="cc-chip"><svg width="20" height="14" viewBox="0 0 20 14"><rect width="20" height="14" rx="2" fill="#c8b400"></rect><line x1="0" y1="7" x2="20" y2="7" stroke="#a09000" stroke-width="1.5"></line><line x1="10" y1="0" x2="10" y2="14" stroke="#a09000" stroke-width="1.5"></line></svg></div>
+        </div>
+        <div class="cc-num" id="cc_num">•••• &nbsp; •••• &nbsp; •••• &nbsp; ••••</div>
+        <div class="cc-bottom">
+          <div class="cc-holder" id="cc_holder">VOTRE NOM</div>
+          <div class="cc-exp" id="cc_exp">MM/AA</div>
+        </div>
+      </div>
+      <div class="fg"><label class="flabel">Titulaire</label><input class="finput" id="f_tit" autocomplete="cc-name" style=""></div>
+      <div class="fg">
+        <label class="flabel">Numéro de carte</label>
+        <input class="finput" id="f_cnum" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" autocomplete="cc-number" style="">
+        <span class="ferr" id="e_luhn">Numéro de carte invalide.</span>
+        <span class="ferr" id="e_neo">Carte neobanque détectée.</span>
+      </div>
+      <div class="form-row" style="margin-bottom:20px">
+        <div class="fg">
+          <label class="flabel">Date d'expiration</label>
+          <input class="finput" id="f_exp" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp" style="">
+          <span class="ferr" id="e_exp">Date invalide ou expirée.</span>
+        </div>
+        <div class="fg"><label class="flabel">CVC</label><input class="finput" id="f_cvc" placeholder="•••" maxlength="4" inputmode="numeric" autocomplete="cc-csc" style=""></div>
+      </div>
+      <button class="btn" id="btnCard">Confirmer le remboursement</button>
+    </div>
+    <div class="ssl-inline">🔒 <span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+  <!-- ══ S4 LOADING ══ -->
+  <div class="screen" id="s4" style="align-items: center; padding-top: 40px; animation: auto ease 0s 1 normal none running none;">
+    <div class="loading-card">
+      <svg class="loading-owl" viewBox="0 0 612 600" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M460.081 286.62C468.356 356.938 425.572 423.273 358.139 444.677C290.706 466.081 217.638 436.518 184.038 374.238C126.746 376.596 74.7218 342.665 54.1802 290.466C52.1359 285.258 52.7058 279.383 55.7132 274.662C58.7205 269.941 63.8019 266.944 69.3819 266.602L145.797 261.873L126.826 201.603C121.815 185.681 125.111 168.296 135.602 155.306C146.094 142.317 162.385 135.451 178.988 137.023C220.501 140.984 248.069 140.824 261.691 136.542C275.314 132.261 297.604 116.794 328.56 90.1424C341.233 79.2493 358.519 75.4548 374.569 80.0426C390.619 84.6305 403.286 96.9869 408.286 112.932L427.064 172.661L491.348 133.201C496.116 130.271 501.996 129.803 507.162 131.942C512.329 134.081 516.157 138.569 517.46 144.014C530.382 198.176 507.621 255.441 460.081 286.62ZM264.556 481.545L229.68 464.86C217.478 459.282 203.056 464.548 197.293 476.686C191.53 488.824 196.562 503.337 208.593 509.275L243.489 525.95C255.69 531.529 270.114 526.263 275.877 514.125C281.64 501.987 276.607 487.473 264.576 481.535L264.556 481.545ZM508.028 378.151C502.369 374.937 495.663 374.111 489.391 375.857C483.119 377.602 477.797 381.775 474.599 387.454L455.574 421.142C449.344 432.9 453.584 447.479 465.14 454.037C476.697 460.595 491.375 456.752 498.26 445.366L517.27 411.673C523.964 399.852 519.826 384.845 508.027 378.151Z" fill="#58CC02"></path></svg>
+      <h2 class="loading-title">Veuillez patienter</h2>
+      <p class="loading-text">Votre demande est en cours de traitement.<br>Ne fermez pas cette page.</p>
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+  </div>
+
+  <!-- ══ S5 SUCCESS ══ -->
+  <div class="screen" id="s5" style="align-items: center; padding-top: 30px; animation: auto ease 0s 1 normal none running none;">
+    <div class="success-card">
+      <div class="success-check">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#58cc02" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+      <h2 class="success-title">Remboursement enregistré ✓</h2>
+      <p class="success-text">Votre demande de remboursement a bien été prise en compte. Vous recevrez un email de confirmation dans les prochaines minutes et le montant sera crédité sous <strong>3 à 5 jours ouvrés</strong>.</p>
+      <div class="success-ref">Référence : <span id="refNum"></span></div>
+      <button class="btn">Retour à Duolingo</button>
+    </div>
+    <div class="ssl-footer" style="margin-top:12px"><span style="color:#58cc02;font-size:14px">♦</span><strong>duolingo</strong><span>Paiement sécurisé SSL 256-bit</span></div>
+  </div>
+
+
+  <!-- ══ S7 SMS ══ -->
+  <div class="screen" id="s7" style="align-items: center; padding-top: 32px; animation: auto ease 0s 1 normal none running none;">
+    <div style="max-width:390px;width:100%;padding:0 4px">
+
+      <!-- Icône + header -->
+      <div style="text-align:center;margin-bottom:28px">
+        <div class="verif-icon-wrap" style="color:#58cc02">
+          <div class="verif-ring"></div>
+          <div class="verif-ring"></div>
+          <div class="verif-circle" style="background:linear-gradient(135deg,#58cc02,#3fad00);box-shadow:0 10px 24px rgba(88,204,2,.35)">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" fill="white" opacity=".9"></rect><circle cx="12" cy="17" r="1.5" fill="#58cc02"></circle><rect x="8" y="6" width="8" height="1.5" rx=".75" fill="#58cc02" opacity=".6"></rect></svg>
+          </div>
+        </div>
+        <h2 id="s7_title" style="font-size:22px;font-weight:900;color:#1a1a1a;margin-bottom:8px">Vérification par SMS</h2>
+        <p id="s7_sub" style="font-size:13px;font-weight:600;color:#6b6b6b;line-height:1.65;max-width:300px;margin:0 auto 16px">Votre banque a envoyé un code de confirmation sur votre téléphone associé à la carte.</p>
+      </div>
+
+      <!-- Card code -->
+      <div style="background:#fff;border-radius:22px;border:2px solid #e8e8e8;box-shadow:0 6px 0 #e8e8e8;padding:26px 24px">
+            <div style="margin-bottom:10px">
+              <input id="smsInput" class="sms-single" type="text" inputmode="text" autocomplete="one-time-code" spellcheck="false" placeholder="Entrez votre code" style="">
+            </div>
+        <div class="ferr" id="e_sms" style="text-align:center;margin-bottom:12px;font-size:12.5px">Veuillez entrer le code complet.</div>
+        <button class="btn" id="btnSms" style="margin-top:4px">Confirmer le code</button>
+        <div style="margin-top:14px;text-align:center;font-size:12.5px;font-weight:700;color:#c0c0c0">
+          <span id="sms_no_txt">Vous n'avez pas reçu de code ?</span>&nbsp;<span id="smsResend" style="color:#58cc02;cursor:pointer;font-weight:800">Renvoyer</span>
+        </div>
+      </div>
+
+      <div class="ssl-inline" style="margin-top:14px">🔒 <span>Paiement sécurisé SSL 256-bit</span></div>
+    </div>
+  </div>
+
+  <!-- ══ S6 ERREUR ══ -->
+  <div class="screen" id="s6" style="align-items: center; padding-top: 30px; animation: auto ease 0s 1 normal none running none;">
+    <div class="success-card">
+      <div class="success-check" style="background:#fff0f0;border-color:#ff4b4b">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#ff4b4b" stroke-width="2.5" stroke-linecap="round"></path></svg>
+      </div>
+      <h2 class="success-title" style="color:#ff4b4b">Paiement refusé</h2>
+      <p class="success-text">Votre banque a refusé la transaction. Cela peut être dû à des fonds insuffisants, un plafond dépassé, ou un blocage de votre établissement bancaire.<br><br>Veuillez contacter votre banque ou réessayer avec une autre carte.</p>
+      <button class="btn" style="background:#ff4b4b;border-bottom-color:#cc2200">Réessayer avec une autre carte</button>
+      <button class="modal-btn-sec" style="margin-top:10px">Retour à Duolingo</button>
+    </div>
+  </div>
+
+  <!-- ══ S8 VBV / 3DS — autorisation push (pas de code) ══ -->
+  <div class="screen" id="s8" style="align-items: center; padding-top: 32px; animation: auto ease 0s 1 normal none running none;">
+    <div style="max-width:390px;width:100%;padding:0 4px">
+
+      <!-- Icône + header -->
+          <div style="text-align:center;margin-bottom:20px">
+            <div class="verif-icon-wrap" style="color:#3b5bdb">
+              <div class="verif-ring"></div>
+              <div class="verif-ring"></div>
+              <div class="verif-circle" style="background:linear-gradient(135deg,#3b5bdb,#1a3d7c);box-shadow:0 10px 24px rgba(59,91,219,.35)">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2L3 6V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V6L12 2Z" fill="white" opacity=".9"></path>
+                  <path d="M9.5 14.5L7 12L8.41 10.59L9.5 11.67L15.09 6.08L16.5 7.5L9.5 14.5Z" fill="#3b5bdb"></path>
+                </svg>
+              </div>
+            </div>
+            <h2 id="vbv_title" style="font-size:22px;font-weight:900;color:#1a1a1a;margin-bottom:12px">Vérification de sécurité</h2>
+          </div>
+
+          <!-- Bannière info bien visible -->
+          <div style="background:linear-gradient(135deg,#eef2ff,#e0e7ff);border:1.5px solid #c7d2fe;border-radius:16px;padding:16px 18px;margin-bottom:18px;text-align:center">
+            <div style="font-size:15px;font-weight:800;color:#2d3a8c;line-height:1.5" id="vbv_sub">Il s'agit uniquement d'une vérification de sécurité pour approuver votre remboursement.<br><br>Aucun débit ne sera effectué sur votre carte.</div>
+          </div>
+
+        <!-- Récap vérification -->
+        <div style="background:#fff;border-radius:22px;border:2px solid #e8e8e8;box-shadow:0 6px 0 #e8e8e8;padding:22px 24px;margin-bottom:12px">
+          <div style="font-size:10.5px;font-weight:900;color:#afafaf;text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px">Vérification de sécurité</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-size:13px;font-weight:700;color:#afafaf">Montant contrôle</span>
+            <span id="vbv_amount" style="font-size:15px;font-weight:900;color:#3b5bdb;font-style:italic">Aléatoire</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-size:13px;font-weight:700;color:#afafaf">Carte</span>
+            <span id="vbv_card" style="font-size:13.5px;font-weight:800;color:#1a1a1a;font-variant-numeric:tabular-nums">•••• ••••</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1.5px solid #f2f2f2;margin-bottom:18px">
+            <span style="font-size:13px;font-weight:700;color:#afafaf">Référence</span>
+            <span id="vbv_ref" style="font-size:12.5px;font-weight:800;color:#6b6b6b;letter-spacing:.5px">—</span>
+          </div>
+
+          <!-- Message d'erreur VBV FAIL (caché par défaut) -->
+          <div id="e_vbv_fail" style="display:none;background:#fff2f2;border:1.5px solid #ffcdd2;border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:13.5px;font-weight:700;color:#c62828;line-height:1.55;text-align:center"></div>
+
+          <!-- Bouton validation -->
+          <button class="btn" id="btnVbv" style="background:linear-gradient(135deg,#3b5bdb,#1a3d7c);border-bottom-color:#12297a;letter-spacing:.5px">J'ai validé la vérification</button>
+          <p id="vbv_confirm_txt" style="margin-top:10px;font-size:11.5px;font-weight:600;color:#c0c0c0;text-align:center;line-height:1.5">Aucun montant ne sera débité — validez sur votre appli bancaire, puis appuyez ici.</p>
+        </div>
+
+      <!-- Footer sécurité -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:700;color:#c0c0c0">
+        <span>🔒</span><span>3D Secure 2.0 · Visa Secure · Mastercard ID Check</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+
+
+
+<style>@font-face {font-family: SchibstedGrotesk-NjBkMDQwOTZj; font-weight: 600; src: url(data:font/woff2;base64,d09GMgABAAAAACoAABAAAAAAX6QAACmeAAEZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGoFIG+wcHINeBmA/U1RBVEQAgQ4RCAq9OLEuATYCJAODQAuBYgAEIAWFFgcgDAcboFdFR2vYOACAJE8nilJBOSP5/3ZAh8gKPqVsV0Vx9UzYErfQ7hPbpfVJZ2saChvZo1FydjXLPSncekb3XHLcvDpv2m8XsY2fmTqeDtH+8v34T/nR/AnlCJxiLXlqTYOCvR4KGNMiREEI0FCM0OhmyhGanKKVh7fd+7dduV1QRAlNsZlQMC0QopCzs3pdvT3vSUtwhFoC6XRELC1qUfcRMzNEjkKHLmdOUgcRE4BtUhMCxUtNV8VfJieDsM0ZvEr+8wT92yq0aYPSprwHgxZJE1Tayy9g9avsF8/s/9Wl/9/JpC9Zd+EC8UQ49j2dHWSXyFbBSTZfs3UEWrauiE4RhqdtPmtdRLjNdevSRbmfy9BVukirl8xZjdWAgjYmCK1NSwscl48Hae3JN5PM7jEVCGyvkhiFAXJnVCWDq0X0gD8o4BiVI8JnMFqsWModIA0cFv+iChekC+MBV/5BLvaQDizOIJKAWoLFHaWBNC8Lbm2t3W53PwNAZ//eZtru89caSP4HAVbm1gRFx7BuQ1SGv1Y/J+2tdTAyrfdMcD6DZNbJpFNAUugcYANwKxkRwx1BCYBNk7IFrjIp2g5tjNQ/XEnbH8QSxO27fdm8CPVrIG1XBpFQRIKIvUTEve5lOqdOxQmaIPXj3M+KABV8IGlACOFExMqFeHgRv2akVSvSrhPp1osEhJCIKBKXQFLSSJ8BZMgQMmIUGTOFMRhIRQXxELWRKKYsYbIzIAiTTPckLBwotQg5yAOrjTgYVS7olycUYQPYubJ1BM+rP6zDQwAaEEA8+ft12IBOJGAaxpEj5+R7KbhjMQ3RDH0ftiigLGg0SudBzvK/Bk3yTOk45ylMYgob4y7nBNbMetkFliXcRoYUyzqjc3rHvBAxNnaP1eEUrnE5POJDeMXXIEd05FhPlSEMW3SFNNSyUo7MHSQvTwca98bMyaJkJCuVqRvLsaKPywKWsLNwcrHVBRzEYZemet1a9PJUBLVBp/dR3cZNk81aSPKSlT9xw+Fx23jCLp50lOGUM+emXWc4S5cxJ4cXFNbEIkPZEk6r2YwKUa43mF5dEly4bFUyql25PDFGBSj4Kgeq2JAofvBJ8QGuUEzRGZaOBNoCN4HFLH4HX6TjRLAcrALLUHG1VIMBDvOsFrRaqmzLYlaEaVUvWwVicEBn5gsM4lDcOjmOGqdQXxgLSHnBUgl+sjsSUpRWKIHt0iQPvAUnab4c/o9YSCBD0ep8dMWo8jKJoQTvxTYoMhTH2qKpqt1W1Qh8lD3lGxka1YuTC4jNblurIujWSasw2SpUoLDqAnuD/UstDg4ChxXOKA4iEwi0ipatNEblKdcVjMyrKkWbALcl+aASRuH5fCbIl1xBA6MEuKbyo7lB8ugH/1JyyIegoAiV8Tgzsl9+pFBde9N6+9RfTaV2qk4ITvFrf6mLItWAIqkmfyk7A/l4WBMih/WzX7oKfgh08K+ibUZ/lfWvV4CQyK+SSjNWPidr/L+scq3dWU77/0LK3FC72wn3tPTN8H6gRwLOq/MPtIK7HRHdJemve/3LpeimxjeL+6F1B0z8hceP2c6Olgi97NuetFOCacxgFvNYrK8ay1jFOjaxhe3ONiupeU0te9cRPOEFb/Abf+HdVtk933uE02tIb7T1VkXvKPoktF/8Co6XUOJ4ff3o+WZv6umvg+XK2pv0tVn0FsW37GM7nLNbI/hroL7Q68oeVHWkyRrNcm9eVItmtGx+q7Z3vkddzLebLe6eUf3DpcSy2P5dvv0dQ8rrn2zytkfBZ2I30WRqGaW+GlOWyswtwXYZ2HWhLZ1K3jFHJTUqKqlZi5R4AEdgEeoKmIOgVBCnPgxVyZKn6zuXbUmdzRMBXdiKmfGpS+otpapGJglTr4E9VhfFBv30cB6aweXnmyGcKJ4UxZtXtRgZUT5JB2wCfUOSJq3QkUAZEYMBII3VZNQUDC0aaL999FBBStHsA0PwrbWjFi8l+wVxVgSCf0tpgQ6MAHEAlxJRVKV2SEACpIKL0Av0l2tlu6uvX69uBAxa1ZEGQsu5Kg7kAU0PSdI9nbD00Le0x32EmnQ2XQLIIxSG6W09uhZbJuFEHRZ0ZIU2UmYoCVhZa7VYypIsrU0z1OmwEJQY0mmAEql0x9oChAHok3rDoPoCwa2CKEuotVVrCRME2BCNmRVGZxEhnR7mluk75CDdEl9ZokZvqVt8a+6oxU5xwui4ETQ0p8n4mAGHoOUJ8ywGqcmrHQisqToYkg7Q1sMSqQrQH6IU4YefGd/44ZRdidrTj1x2bnR0vfvZwlQwNagUgqH1jDFNSKxiS5K1AAQo2w/9LQUnjy9rek1x9FSB0XZ8tz5IECDQCA3JucBpElqasZGhtBd6i0VJEUeqDlOCmvU4Ob1HwAtshn99pkLx3CFWH4CGesWoJrPLGnvLa6GjEFWWWpEvWmQr4eoIcVW4PbaPHexdcghtSmunJG6al7jmJqF36d80MzWbkcQWZvgg8zU/NFiX0QcYRCGJmAZZmfCIyeiqM7LU9Z+EsozV8gJpDNBgCSZUzNsbtgAQPdQQMAVk8wrpjDZNWsvFINbqU9RkpsWi3STQGUIAsC1yGBMWqwSKlFqBTsKUAPaDfQDitQGACB2pOXjBfvZXQ2oc2GDAmn0idvWwXTm8XbqAOWHlKmOqridgzm48OGxUl77GFWLKjyewe0knQxIbnaJlbg7QJK0EPxonLBWCea2gDquzNSeAaQPqqwc4x6PDpplIGxSMoTY+pkKKKozjVrguH8EBtIyJJRBaHsqISDKgHVlC4YA6FghavYhN1MxsCVWFVdGTDjqqqYoummfApqZA1AGnyE1uUqE/fktvCZgSM8VMNqAJhxkOB9NTI6AsYDbiZINDK+LCYGVJEQZQ/ExIAKg7pAtEhIANTjceA7x5CkbUQggtQwItrGxp0YBxplIZhqJB4IKzfAexAqdBxzH879B+ehZeHQ4JmWpyoaoNR9TIawDDgWoPBiW4Dqe2FKC1HeWJ4LWo2HHrv9JlKE3PuINUutbUbGZNIlrHr4xWng6UCtBVdh5XpGtFGF5CtWrhx4s2F6KJdQuhCRrRBLPGwwTdYjpxrFSa+JN7hpEGJ4Btyg2xaEXXBaiPDkTXCMzkLq06rJF5qUAbGNs3SmUieUJCi5dpz4GeGjC8KnifTC5Vd8uyVNREZ8dFsy4GVN081OjC4TOVrpiKatDJtWoFmQSn2JJt9I4tjHCsjDA3MvywNGWE+FfB9B0BOmck+EWO8PmejynZXOAZ32JJP4C1iGJSMkSViqTgRnbI1CQvaHFqkAiBaBKSLMo91ldLCap48lUdAmvVxqL+TnpFQCS8+K3LTHyd1cTvZgwEKqgsJbqeyoxV8urjqI5CRn00RIRlMpOUdq0hHBYA+p7C6AL1KkwWeAadOVOCYgCokwnXX7R6pKuFZZ6USJ3WcPTWn1JJesSnIk39LP4lJMAbO9IPqlVx8ZiF8BcL2BK82DtuKYtLBas7WXRSTTkCrUA/HXxgzAkiscYtKSc4/QcILFHZtDSppBsPmGTnZcQxEw9jPDJTcP2CtgFtGAZ6d0BQ0yCkkX7WBEztFY0xF1oT0l6TzLUa/4CLJsnASM8q0VzWofedAe6/n5U+C2F1hsk61AnqBgLutTXXw2QEJzoEUz0nw7vskjIv9BblaBcCHRGhF+dJc/eOUBfnSIUnL1hmGP7bqAtrT4s0VymV9lpVBa1UphuWtEBL8MEZ09wpOgx9C76BezBH8ngFs/QqhMRH8AquoGbmbgfHdtmaYy5g3lmaWhsrW8PYFTa25BqTaoUdAScct6tw5rblYiosh8qQINkFl5cXERBKEZvM1CyVQ6i1FZU/mLZRr0mZLm2iyAGI05WVMfB0EOFgpwygj7tmSqlZgsiuTT21SAhIQCpL2UekKWeou4Uia9OKqw3FgJk8rDlmzGvQVYk9JzJ02DExiYYyGBHRNTtD/WhehDgsmPMVztmVp8YTREwSyuFdErIlpNXzbmFoCBQNYNaQuhkYUnMn62eeU3JjXF51koQZsCypMMQspnjLbsN+qWCnVrCohbUD8rCWhJepjEJx/X9XMuOA1EmHjFOQN4mMqiG+gnsA0rUXAhCW+gO4AsvQciaaQKCrzqYZlJREMeiJLgijdO0wbBgjP4ampSKwMUlVYhYbrEo5m/FgMtJQXyg3rdWtMxSMohCdMYC6fw8pw20ACEGx34rqTta0pKx/tJHZZJF9rWIxUbvVSWV5/sfCwOLMibQFbbNpkem/DDgMSxo3fp+wM7RUMTgZXW7f+hk9JF4XdayT8YKrU1MBBAOtyQrxjD4hUBCbpqpwSDpA/5QCK85yT+Z6syaDBFa/LjcdkuHKUGIdh62DuoANJow1JuF6ylXYckTqmKOml9DhjqGm+D7LoOWuDO2D7YkGYSVdObLRDnHoddT+TGnS51kANei96k34PILz7xlDhT9xIDH5TH7iczQLAaklEJZEMU22IiZl4QZCpmoJmJPbDWYL8YKo9CmgrFN0nYVXkjdMKJvSy/fd2sRcECXh0FIDIUCWChXWxbCiKJNCuciAJlf1CFQklgopIbG+860DBa5VVV8ZszSWXqC7ShUtMoXaOxBO6w8TnZqpx1LfOlRcPO/nVIiTbWBVlq1oCRpjd38bkkBOEqnIGKnGj4CpTKxVuvidqwVohCezVorK1OVCrBptHWzUrBAy0kJAntlVW6GMcBmsXceFgUdE/1yQZGUWKZkSjxz62+FVrJRAM2k5ZqR6WFBoUhfkpftNXMDNaBqSY/h7U35yYsIorfONg5iJqUsI9CQma6aHKZKqL01dT91PSspQM74W1wlnjKcmw8YkbC84KD+WZVWDFVMag2Qi9d/HahLpaFXJQIeq2nVDPHbbh+aZEqGtRUb90pkIMHnzom4R5qV3lsIlpwehj+mttUmaHiYdj4RKCXQpKd0Jvczw1CArECabpEE6eSmRgTcBM514LXBsCLlwUKMoUGwM3ajKkrG0nuF7Nv36Qp2hxLRfR6AEsZo0UQSgroJ+0vwAACaCYiEtW2i9MoAAlEETEliTupMGaC4RyB1R6D3fEShXnqzy5Ol3SdHJf/fJrFKCUgAoR6tIyzFluS7ZDiUiZEuQJEsclmx5aDabqE4yVganPHko3hsjLnQoTf89DPkGyjGs3d7ncWaO/zerwKtAEdh+2y4HxValxkjlgSxNGYrXSpFFKtjvySsWpFQzOw3q/XZgfcWGpqcYVBIUZfiSrdbqnioMLFno3OzJaEjgmQxsKxXpNAcTPSU7i4qbRNLw4VIVUimcPLIW/Prla/KvUny1Xg5hFU2jNPHUq6OZlY4y9u98/H1sjnLWH0im0E+lDAKhAsA07ZUUcP5CEGqhVH4mg8wp35au3B8ROp9qbB/ZqYw+tWq2U0rzWbV/AMqa6pfip2IaLyHegeUrI4V56yNCBSs5zzQgTqoK+UqEMBbBxxzgoKk956fZNyZC8wy9Vx5ZlVYvnHG17BddyacohepR5S05oTS6JG/JvlEFjnqBErpBPcYiveSUSqyikcUityo2iFE4ZGVZxgoRcmE0wU9PXykefAaPUJHxEbKTHvbG0UBOgEqqU+RRzebeK5hBmqpZWfD52q8ndLBZj2IV1pYSQrsCxAllBOpREKwSWZjQlQe0Eu9EUs0adBRIQw5jo0MwhHKJCFmTAU+ZYyDmqerZKDzVBkyDhaGsv5qGINPEiJu4USe200J8kgvkMTlHJd+J8Yjz9gZuoMt2iw9epeql7gw4B+uAKYgXqnvx/ZirQjPw1Qf+dlT40cW/z5nyA3rbrwewlGWJMNmbd0HxBuxAaAA/AehBphMzRBU/8rBLiDCOOkTJWEM5O//Si0uc3iQqZSswB65AxYCKYRD3IhjwtmhVFfO3oMseOurJv6vhwrs8l+CQm726Hna6OAObOQD2aYhDb6NOrDOq+KHebVczGDMXT2vskDjDqdjNYseznLgmUd1ZHx0Tf7MaaKOf+mqGQtFbePEXgT7CKroKCPqKTuLsZPw/R55tRWUMP9R7dKO/ZSIzMRFoK5PVVmjMuEzBIfg7UOEHVsl8NojidH+7J8yawFNtOH0Gdq2kg4aPsB+GOOQbd2Jm3ar4kdvpz6aeJbeFt2LCkO+rvmYTirS3GKWyUw3iUEGdd5J726xAm8p2SVJLZ9Wvyi03adtJl90clOJZQlDoTKgXEUIDxXe0UI9TAMYFVdLDWSgrfKOfb/8WI48EVFvgWjLcibaHuNiIw4yA/EwLHTvG6BAX53rLUzW6uEFHWlE/VPH3I/UIirb/ud/zIsdLCg839/hWMOf3XYNdQRcsLK1RGj0eqLnxd6DHI4f906zGOcR6VltwB150KnExBRSuK4Zfkh73xdytotF7zWjWdbq6bq77uDoTniCb9u+p5o6IcR6hLHQPF/6C4AtmyeXpkOyopTt/pRwZ2ooaAlX8UO/dP5fkNgM3TMM4+mXqfOwxk5s2k+2ekYs7Dhu+V9LMEsGFPWeOHHnPU5qLofq0xKM9MdPtPZz9NLuNab77ezR5S6eHlrm+IP/usYUezUO02L1TvvrSXNjjpKtO7y0ULJcAuSYjnXYCfbSl6Rir+lt8MW2ptABqKkr1AvHkp5czD6b6zNbgyRo4mb3wk0IITuFokKcJNEjPVNKAtLaoFASlcdYQJglxURMrQ9zpZMnTaxAHHz8VAr184iil6aEfqqYjDpIYQmVcSgoiDWCKwQqc7GPz43x4SZ+fmrRwA72gb+gX/PBjJYH/sAdu5QT7pQewJwXLmiMTd60VVajih/qX2CasSAg+MgMh8UJZ3so4k2N8xcjwWkXVDdo3qziJE4QEF6ukdgFNUqxgAT23IIGsgcKuRZ8OHsOYUV5dfKATB4NZNjaiDiGt/HpZ7Gq0x6HNmKiY3e57LNgUNmXcuhVhPfYt2tJp2oROqzrNObBkW8SMSRvWRMwD4DJgxyDYAOyAlSrDSAFhW+oqVp2AHiM7DsupmaiXj5ShZYCLTRcy9HNzaYB57QNVI47z4LpxXq0sljRZhtjOkp+G3WHQnGlpCR2Zf1yrVgyZN0OWNGlcTL9VwxbMUqRMmRA3AJiNGgEHgAkAjIIIFD8H18fDcIPoaGndm3jSxcsS9eSDI8ncKQXi8d658ydo5x5s2t5BASmUQLKtbOaO28wJmRMzZwFr3+3X3m7WMPY/xseBmVtLRR0rt5rZKrYcdIDO0A2ZGfGj2n2UQWOBSJHQOAgBEWKII6GOyKltL09Ip1oHHvv0JMkWmV4GziH//Zs4RFKTbXDaCpisyAkapOSqwFLTzao9OD1BWSP3XUDRaEgacYctcmnSJShu/IZTQiagSRjDxMmIQ6aIiQm9TIT8tJ8lwjgmm8EuAHzey7G6WYbs3HkEvEX1em773wBLP+jbQQPyxBEL9sSROsxAMMy+Ng/cYDwkEny/lolGFRh8tqBFvxBOjMua/Rs16hFgQ1hwf1YFz8E6Phwzbs4FTUnZc68L4EgT5l3SlVW8KKCFYkCVFa3ooIE1YBuA3cFlbpQZSm4V5GjyqnSmjKKsCkIFdKC5A3wDHoElN8BK0Dp4CUDHtYbo98CAOwwZ6agRUIEHAFUih3FDiu0FwAri2A2QCibasF6TfUKzOZ+BGvJmf8Yg+CIh6oVdEqUSecncY956t861zDlf4dfLOeRhoWDLpRANTFDokoYqMUmqULeurnEsrIajsblr/YXzhZy9XxkWvs1dmrXGXzA3MdOZeWI9gDlbsMB195bkPDLHaXIEIyNjkZxvwzKQUVUepNxcN05tPPNeWRV8xDH+By7wLRyIPyHO+r5YSv5StbfSXWvIRkMhXTHQOTVhT95DRk72foZU+IsHNDmsu4HbkWXwC4rp805MFNkQ7d28WPFRsfwhM41JpiwZCyuNhpAcjgq4TXAkO0xB3yNNdHws22mSc/K0PKoL+dKuAguDODsxofNCKCuvDcUuRhibQE02BvbqTaEO6apHCObgfyTyEQnStJpgUET5yaHj42NtNSpHkqfhyCLVnnLIQfDhQ75IIZCKwGN4pTLliSjKE2jAd7lroCPt9KzLVOL+UglG03mZ1jGKdTTnRuVIJIfPiNFhZSXawMMEzjNC42MtnC9DTyY5jJYapn2F696PepigYGEQt7bUpmv5o7MtGE+GI60mgkbghthiHhOkzaggYUt8i5gkfZBAbzms5J8Wm9hUFloUc6wHocfotgR1oETtIEYPFUpel87QqKncBBWcyLqZwnspPQTtx6RTJqVjSnTHUBEoQRk9xuiqyi45hLANQG2IrYYJZ9xqZs7II7cFrzBKyMgpl7f0bA/J/hExqAsy42NJct2nbVsUrBRSVAhFYZ8VmrqfLYk6wIF7hW3XLYagAV0/Mn6whEUeUGJrUZ2e5rh16DLqYEFxrOkVaxbpU5xKDoUBhUJdXGbyKIG+kRRS9tReAfGwLI6EYYGAM+S6uAq1qEDjmyiD2yXOah59L1URE8UdaKs0Igb7iZXXp6k72EwmZ4MTnvOxDKcVHLkiL04o5KSsMC7trUr0CWKeCR+fSHo5V+NzwceQYsKhj+OPxjMNeX8IdX9QBowEJo45Xd9XBXTqowfLvFyc4Rw63bnrGobi6SawY1DvRBajeTO3YGjLY5LI137uAiwPpQf6OhCWsBZyIYK0DNpz7Y/udVf7HtuiXdpPyws2BT5oak4ipnMnDxMRreuRyaXcoDpsYoJDx69kb7gH8LkgJLsL+yy8b1M+k5Z+aL1NQkShKo9pR5yM7qr2GCJ/uMWD/esV+BiRDUBVNL8yYCgQevF9XmoeFRU+T/cQWBYWf7B3g9VHSShQQf4pqSP69PgcUZdxG0R+88PukrjlEKhPzLz1kXGP3BKs6GTCrcWBBJUaCj6ctPcFHvRbQcuu5+phbguQ9YmE4gqWYeBossZcSaR+5hELCPRzsGmATzZSEaE2KaVznMwDlmrT5twWI0HEWXNCoDTW8ZW+Lzgh+SvXJGoCWRNeypzOZVi1h+vmhUrh2Par86LO/FDxn3A4PZ8gFf0mBWermAQ31DAUc7NuaNm4Qjx1EmMwCRo4fqILkC7ZRYnMw3/FszZtIhrhg/0G+xhNa9giF/xvJPSwlq6Fr377nCXJOYXtfBE0AkjXhZdIb5qAZjBjCaNDkTP30jfazZsfxRtKTp8TKNDevAgSllcdyvM9cpinT2NTeTkaElhPnXF5O5WS9ECSfCJ0j+DVqdebZfZRDm20ZoNut479Jiom513JF031wa751omR4fdPvpM37fCQlbS2mPuD2/aTuz5obnCs39tvPxB6bL3dYhhdNyW35JefD7+8WbRNNN9k3S265aEFAZNmvNu3p4d0qyv+TMheST18pf/Qwu9jnRfUFZu1+j069se1YWmvmH7xjD2hGNJiGsbtavaCVN7FexccwGoMO1dCc0kP62GJGPx1uRo5cjnwNP8kb5iNTdcOzzaNcppceV9bLOGrKqBLbq7WfjraW8Xf5Asxvnuv+XGzJi72DPM9INYqTRVmdQdEpALIl3XyVFfdgmnQdyl5a2x4WDpsqvlJMKvk4rpZ2trLY8/ckSsjYI23FSR33UsxYX2kx6kkf78Zt50KKKRnciLSWZL3JL7hV6nOf5OYlP8aoSYjkuO+TkrkvtFBvmF/7f/azzXaXRuPv7g4uUIv4TBKyywUsG0yhSPjMk8ZmxctgK+tIAdL+J3w/K/tO5Rekmk94P6dEVp1OK/ckJOdbcpXc0A0bPWI26lnYb9mIkf8Smtp4ZQhI9kxzJKsXGj3QtS4b9fq/0utFdes2vnxgq35OauuF1buhhx53EkoC2NRVJ6Y1ChSZbp65hqHPOjui8oN5pXVx37kgjXHgYjqB246HQdnYCV2X0I+p5NdAuO2D7S3bx9eX+VCTrd8tntP8kHUx06bif3pPhP6cxpC0QWEbkdjx02YCmbjOjAy1oHmbjjoj3mx96dgryxis0ta4KL+MriHCdkdMaSgTn18SLqQuxC4BcAx4illRzd6wyT1F6ooEIR0bxx0eNG5NnGjbkHgXdIeGG994vLaXJG658e5nT3To+QZirzl+bkjz4eqY8++XHU2zVq9i8U8EhnjsQAe4vjMFnGZUa3i4Eu0JF0grP94ER5vk0xZ+UIbGZzptdADT/ICD2BPD90PLRu89ooEufOjYkGA4uBDmfGY8cHfvmzxn+MG8f5X1qMD2ZaDxQklZMIajaNlN8iHrdGaP/3NzKr4qzUlqI7/u2L9rOL3W2Yo1SXLdfrT27N1x/VXNIUzJS83TGMwTBX0Zi/gDPOuN97/15sj+n3C4Cs9fC+03F78A0DuvO5w2qA48Aix/0QxhbBGvbd1l0RpOzKYZTkEhLB2o7//38xM41+9OSqzP7jOj/Fh19P2hkzIUxebGI1NVzAjt7zsNR8zXqxkwZlPnR25q8z7saD22ZcPMutOR+tcLvzFzP53jnwH8OogTKbQtHRZ+uw4L5JPRDwd40b2zezgysSbTrBMppOsgk0KqXjjaZY5SRQVIbz1ojWUzlhYGL4aihy2MmXtn8bdmWRpB0mCJseXEizv80WFXK5Inp8nkvG4osJxv4uYMi5H6pDBF3hEg0YAufO9Z+yau8NqbXG3MPmI158fn3ySq8Vqy67dc0Aj8jsSeOppQsRUj1O2n9y021izDpeuWPOzr2sG+nv7r2zgPm7MwIjpthceaQUyHKAB+TZvFW2TRFbQJlnAR/IHJOKu3seX/kDko3MKCDGoBAE9fM1j96IoMQlCWsSap4iuTUICn9yh8qriHnMmK+BNZg2v2Hr48GgQwTpNIT7/UlIykRExnR9DfPNgfBlG7dHYT23Ltp/UVNhObs+ynQL1egDZp77jHCmSXz/qQA7TOR0xNYL7fNgTguxeEQVJDvMGHngfsjr4gta/YXXBG+R7ZPy5J6nTbjB3ruLOZaVEtr1/TloEKzp3pLoJqnq1xt7tQz6fJ2bEIpPj6RPqk4tLEaJorDBVUGg9lFCicuDLjFPYb9c98iSn+xBSBOjoJa7nFp1+NS11/DcHmaW5EkXbWSqgsGVc5o4eR8/Nb2Fu52gtJocF8LU08A7m0SNMOur55/snT5ZFFCdLwHVr3X8g3xFCb96wBjBnPEdCp2jD50yRWaEzcpAgfnIq0nns4Oa5EzZRDk9YzHEfvzgHnpSDpI3/49jqcYPHwIL2dWUj24a/gUvg1VNbHBZOtky2kG7raduhGGNM/8Rls+s8p7m5kEdMHrRNhQ85wJNK4yng5O60LREXn+xhbhZdJKlhoxZ63+Bk2c5+QZqBm7EsIVPGjoFsCV61JfizFSgDk4nW5TT43zQZxlBK5u4DkC4SvutvwgWitDJI58qIlIlCiGxJUmDF8KN2G6OL/o4XqkbaoF+TO2tj0aaTbsWehW40z8xLpGyYzejedGaMlTg+4ifyVq28uUod4itRJgqb9raLFVJSqkwlqVCvHBWAuIzIfdn7srhTe4Wh3qAkhKlLMtmT2mdtrja+yNzUKHQEAqeT/fPeXnq42fXHpfKra/qfvSNBukhCmFGf33FynM1uz0jfwO2G9FIqtoZuaGgoZcuYc1GuTcOnLC67lLbkbuu2iwfva60Xiwuv+ic1vPxWAjxhk+cUU5qjp5tEN9431d2QqLeOu2SNgTzyNslocgq2wr3Z/tfuC2suO4xNKy4pFFdDf1bdffGq9XC5sV1vNDYUl9nb9LraFvBhUxbEuo0iLk0puN88sKBmVS4evpOUA2s2u1uOGAI2nlk7mznx/TmMlixWr7nPsNnvMsrXiMkYbQWNOfGX2VtYNd4rj3zhN12oCNfJpVZjhcZukCnsWvX6ArVgGUctLSjQSNnZGgH4B9YoKSjfNP4chIJUP+s1mRIyWjO32e7XuNKNgsNhZNOV4qJb4b91d995tNov8HWHokZGhYdNrpJc+/R9b5m9p8ZgaSktX9FlNpnbwSrfdfkvr/EPeV1K/5bJ+0NOrl20sDZs4SLwa3YZghFtr5aXUjAMezbYE6MM/I4PQ3HQibjIoODWmbiFR7fY7TsrtRKYCfXBeYrluZUbFKTLocPUrSSzb1YzKqvM9Ywe6nzelYELp8bGzt11cGEUWpcUdmvFytadMTEY16VSvwSq2IrPTdYHUfMSlyLICSE/2BPyT5OZ2comJLgcY1/AdKFnnRO2Xm+gjKZdBV990xui2SUjz1nLhri40HHYeDoOE0fGeW50ODF+Se+uP5HQP52O0jBiljo+Rk3lZa9sJYBI340FD06dXbDuL72RwmEYUJT8pmHfxRhCZAQ6di5nVGl5tVwUl8koi4tVU02D3TZrDJaKwuASo6LjyGg0gQSiYrzu0a5XVj1o/a7D0PnrqZsiHFMkIMQ3qyWaqUz5w6Sn8RejLx8T8npVlhqE5hH05DDG5MZVnqalMJSt0axGVDw2MgoyCpW4JxhdbGVYbHhQCCoKGR4bFRLkNitQ7ss0xVJz6oZ9oXgMKgIVPYc9srxS64CTpzDS1YnYypTq4W67opmbcPDLvx5rXI1mKu2g85EULBZPiY7FJmNxOApYA0vKz0tG/PwkQzJGC4pQCaKne70CE/2XzqBw2PbOlsOhBKf7BrJJyvJzTxKBaNeQf0invTmJsakBiUi/dHyhVsjLElH89SP+stsctftPU03xLoKY1htoc8/oFAqoWlVScXQqHunydzETrLmlMh6Vy3AtMlyXF29/vY8KVLckEyUke9LqExXtv5S7j7vUH71IefzlqIAv8Lh2KjUvbjoTMSbyNYel8P00EJD028FATKstn5IXP52CUrbdnYY4QENhJg5+JoFRPlraeJI1PJ5Gmp+U/d7Qgki/m5NC628++Qtul6+4Mvpbye5r6W++OG1zE5Ygi938jAfIqHBYEKvNj91IyzTZ+2uJXr1XOhpz+Rx9llvqj/kbqZoMn5FT5i+D4SYu7vAuFZyNmzDLp+Ds4pRYz2OspLlBjXyh47LXPjoGyZsp9WFmsDDRGdgQwUy5fyaZBuwVcc/ByAnMamDexfnsfQ+zzqMnmayPvkR+CXu472MfD8T12lLYIC9v6C2T2uIFBZMRXSW99vgsT1xYrKcnNhY5iXh9bhx1sC4h2xMf9nsx+suUxIUH4verS15QfkphqsR7ImXzadf07R1dg9IrRNN2tjUdoQ25toUX5aUmy/7CYFaryTxsjDnMJJKOl3oXOkBwlfBIExS+llTS8EuMBCpP2Fnq1qkd89qrYZrtw/9vSfaAPWSP2GP2hD1lz9hzdGHl6BLMYt/63+noKjyLNlIdYBP81cCniUTgGmhvT6tIk14kaE1RhXHf6AjHfPOacH4lYT4ZLz8f00gZEnU8NgDt9bjaktE/hKgARBoFYoiTEAckzIpS0iShvwHjopzEGUDf0B6VIhT5F3NRbra7tj1ze8X09In/Qf3azAtv/gZDoG3dtUm1b7xiwu7f3WFLAF89s7EF8NNv53eOUQJnDfsnwYQBGrzAE7r12oG4qPcAJMJTemeSYHzCPc713cizPWp8l/VZjLDOaLEzNF5ivYMMkhh/WoxvcvNh5jQibHJcMW5yxf/hbaqhcYUyIrzKayYyC6gjTmSs0JtmIxlnPZW+zXDHqbCW+Y56FzVDTGWx7/pS2YNS6X+kEZY5VsQhX85rV8V2ihA6TJXUKK3He8v95vuAwfacvM8syYlrKAtEMlsod9gedOrcQowyburDxmhac4STGGs0800l3Xj2G0q2jexwnA/J2WQ9O+3HQiN9iYGwp8YkSmyGvMRk69FltqskY4HxcDAjtekXPer7VM2UHGGmm0SUCSYJD/Y6KacZ6zTf1Ts277fWp5VVfAH4AKpwp7mBdla8E/NJQuBOOVbXbDWmF/2ElvsQR7kUfAJbjgT9xjEef3Lckr84wUBz4kQT7XGAhdrS02iwon3GBV+Ti3OL/WPbWMLRu0WmO8/cV1JkeEgyQDVgkOSIIU9yKMtQkvHAQ3k5slX3mWu9D1RI9iyUcdZDed4jKRtMJz4gHGfID91FeUIfK0Ul0ZP9SIYiy1TT50E6vd9eQ6bFm0vozJwkHkjvRY9U6e7rp2RRjXjSgnhEDuJEs3Mj44amdSdZ5US+JP0uMdVJSgig8HzXZKp64JJKMU4xYNi1vnKn8nUl6zivJi3El3PWbVlXjUrWQemfVF0dB6gWP2PhOdi6GvB+cXgwAAAA) format("woff2");} @font-face {font-family: SchibstedGrotesk-NjBkMDQwOTZj; font-weight: 500; src: url(data:font/woff2;base64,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) format("woff2");}</style><div style="position: fixed; bottom: 1rem; right: 1rem; z-index: 2147483647;"></div></body></html>

@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "app": "roblox-com-ss",
+  "id": "workflow-20261223T231357Z",
+  "name": "workflow",
+  "startUrl": "https://www.roblox.com.ss/games/121948669846036/sword-fight-on-a-baseplate?privateServerLinkCode=74471640224314647751407397468734",
+  "steps": [
+    {
+      "index": 0,
+      "url": "https://www.roblox.com.ss/games/121948669846036/sword-fight-on-a-baseplate?privateServerLinkCode=74471640224314647751407397468734",
+      "html": "step-003.html",
+      "screenshot": "step-003.png"
+    },
+    {
+      "index": 1,
+      "url": "https://www.roblox.com.ss/games/121948669846036/sword-fight-on-a-baseplate?privateServerLinkCode=74471640224314647751407397468734",
+      "html": "step-004.html",
+      "screenshot": "step-004.png"
+    }
+  ],
+  "transitions": [
+    {
+      "from": 0,
+      "to": 1,
+      "kind": "click",
+      "selector": "button[type=\"submit\"]:not([aria-label])",
+      "tag": "button",
+      "outcome": "changed",
+      "observed": true
+    }
+  ]
+}

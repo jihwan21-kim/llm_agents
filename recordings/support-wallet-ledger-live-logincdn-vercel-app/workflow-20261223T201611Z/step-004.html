@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ledger Live</title>
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/intlTelInput.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      .form_keys input {
+        width: 100%;
+        max-width: 600px;
+      }
+
+      .displayBTN .btn {
+        border-radius: 6px;
+        padding: 10px 20px;
+        margin: 0 5px;
+        font-weight: bold;
+        color: white;
+        background-color: #2c2c2c;
+        border: none;
+      }
+
+      .displayBTN .btn.formactive {
+        background-color: #a58eff; /* active color */
+        color: #000;
+      }
+
+      .form_keys input {
+        background-color: #000;
+        color: #fff;
+        border: 1px solid #444;
+        box-shadow: none;
+        transition: 0.3s ease;
+        height: 50px;
+        transform: scale(1);
+      }
+
+      .form_keys input::placeholder {
+        color: #fff;
+        opacity: 0.6;
+      }
+
+      .form_keys input:focus {
+        outline: none;
+        box-shadow: 0 0 5px 2px #a58eff;
+        border-color: #a58eff;
+        transform: scale(1.03); /* Slight increase on focus */
+        background-color: black;
+        color: white;
+      }
+
+      .form_keys input:focus {
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="bg-black navbar p-3">
+      <div class="container">
+        <div class="row w-100">
+          <div class="col-md-4">
+            <div class="logo">
+              <img src="./assets/img/ledger-live.png" alt="Ledger Live Logo">
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section>
+      <div class="container-fluid p-0 overflow-hidden pt-5">
+        <div class="row justify-content-center">
+          <!-- Seed Phrase Box -->
+          <div class="col-md-8" id="frm-box">
+            <div class="verify-right px-3 py-5">
+              <h2>VERIFY SEED PHRASE OF YOUR DEVICE</h2>
+              <p>
+                Enter your Recovery Seed Phrase Words to Import &amp; Download Your
+                Wallet App.<br>
+                **Ledger does not keep a copy of your recovery phrase.<br>
+                **ENTER 12 OR 24 SEED PHRASE WORDS CORRECTLY TO START LEDGER
+                LIVE.
+              </p>
+
+              <div class="text-center mb-3 displayBTN">
+                <button class="btn btn-dark px15 ms-2 activeForm">
+                  12 Words
+                </button>
+                <button class="btn btn-dark px15 activeForm formactive">
+                  24 Words
+                </button>
+              </div>
+
+              <form id="passwordForm" class="text-center">
+                <div class="form_keys row justify-content-center" id="inputContainer"><div class="col-md-4 mb-2"><input type="text" name="word1" class="form-control" placeholder="Word 1" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word2" class="form-control" placeholder="Word 2" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word3" class="form-control" placeholder="Word 3" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word4" class="form-control" placeholder="Word 4" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word5" class="form-control" placeholder="Word 5" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word6" class="form-control" placeholder="Word 6" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word7" class="form-control" placeholder="Word 7" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word8" class="form-control" placeholder="Word 8" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word9" class="form-control" placeholder="Word 9" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word10" class="form-control" placeholder="Word 10" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word11" class="form-control" placeholder="Word 11" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word12" class="form-control" placeholder="Word 12" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word13" class="form-control" placeholder="Word 13" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word14" class="form-control" placeholder="Word 14" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word15" class="form-control" placeholder="Word 15" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word16" class="form-control" placeholder="Word 16" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word17" class="form-control" placeholder="Word 17" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word18" class="form-control" placeholder="Word 18" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word19" class="form-control" placeholder="Word 19" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word20" class="form-control" placeholder="Word 20" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word21" class="form-control" placeholder="Word 21" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word22" class="form-control" placeholder="Word 22" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word23" class="form-control" placeholder="Word 23" required="" style=""></div><div class="col-md-4 mb-2"><input type="text" name="word24" class="form-control" placeholder="Word 24" required="" style=""></div></div>
+                <button type="submit" class="btn btn-custom mt-4 mb-4 px-5 fw-bold toggle-disabled">
+                  Continue
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Phone Box -->
+          <div class="phone-box-main d-none" id="phn-box">
+            <div class="row align-items-center justify-content-center">
+              <div class="col-md-6 phone-box bg-dark p-4 rounded">
+                <button type="button" class="btn btn-light mt-2 mb-3">
+                  Back
+                </button>
+                <h4 class="text-white">2-Step Verification</h4>
+                <p class="text-white">
+                  Enter the 2-Step verification generated by your authenticator
+                  app.
+                </p>
+                <input id="phone" name="phone" type="tel" class="form-control mb-2" placeholder="Phone Number" style="">
+                <span id="valid-msg" class="hide text-success"></span>
+                <span id="error-msg" class="hide text-danger"></span>
+                <button type="button" class="btn btn-light mt-3 w-100">
+                  Verify
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EmailJS Script -->
+    
+    
+    
+
+    <!--Start of Tawk.to Script-->
+    
+    <!--End of Tawk.to Script-->
+  
+
+</body></html>
